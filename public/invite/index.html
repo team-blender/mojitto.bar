@@ -96,8 +96,17 @@
       .glass.mine { left: 49.2cqw; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
       .glass.mine.dragging { cursor: grabbing; }
       .glass.mine:focus-visible svg { filter: drop-shadow(0 0 3px #fff); }
-      .glass.mine.idle svg { animation: nudge 3.4s ease-in-out 1.2s infinite; transform-origin: 50% 100%; }
-      @keyframes nudge { 0%, 70%, 100% { transform: none; } 78% { transform: translateX(-1.2cqw) rotate(-5deg); } 86% { transform: none; } 92% { transform: translateX(-0.8cqw) rotate(-3deg); } }
+      /* 처음 들어오면 내 잔이 바닥을 축으로 좌우로 달그락 흔들린다 — '이 잔을 움직일 수 있다'는 힌트(빅터 12-04).
+         0.6초 뒤 첫 흔들림 · 그 뒤 3초마다 · 끌거나 누르면 멈춘다 */
+      .glass.mine.idle svg { animation: wobble 3s ease-in-out 0.6s infinite; transform-origin: 50% 100%; }
+      @keyframes wobble {
+        0%, 32%, 100% { transform: none; }
+        4% { transform: rotate(-8deg); }
+        10% { transform: rotate(7deg); }
+        16% { transform: rotate(-5deg); }
+        22% { transform: rotate(3deg); }
+        27% { transform: rotate(-1deg); }
+      }
       .drop { position: absolute; border-radius: 50%; pointer-events: none; }
       .scene.expired .mascot.friend, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 보낸 사람만 자리를 비웠다(나는 남는다) */
       .scene.expired .glass.mine { pointer-events: none; }
