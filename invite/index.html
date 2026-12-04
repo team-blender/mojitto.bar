@@ -26,12 +26,14 @@
     -->
     <style>
       :root {
-        --ground: #0c0c0c;
+        --ground: #111111;
         --ink: #ffffff;
         --soft: rgba(255, 255, 255, 0.68);
         --faint: rgba(255, 255, 255, 0.42);
-        --line: rgba(255, 255, 255, 0.12);
-        --card: rgba(255, 255, 255, 0.05);
+        --line: rgba(255, 255, 255, 0.10);
+        --card: #262626;
+        --drink: #b2e645; /* 보낸 사람 잔 색 — 지금은 모히토(앱 카탈로그 id 19) */
+        --mine: #ffb9b2; /* 내 잔 색 — 처음부터 차 있다(빅터 12-04). 같은 B 잔 칵테일 id 97 색 */
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -46,40 +48,175 @@
         overflow-wrap: anywhere;
       }
       a { color: inherit; text-underline-offset: 3px; }
-      .page { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; }
-      .top { height: 64px; display: flex; align-items: center; }
-      .top img { height: 20px; display: block; }
-      main { flex: 1; padding-top: 28px; }
-      .icon { width: 88px; height: 88px; border-radius: 22px; display: block; }
-      h1 { margin-top: 24px; font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-      .lead { margin-top: 12px; color: var(--soft); }
-      .actions { margin-top: 28px; display: grid; gap: 10px; }
+      .page { max-width: 440px; min-height: 100vh; margin: 0 auto; padding: 0 16px 32px; display: flex; flex-direction: column; text-align: center; }
+      .top { height: 60px; display: flex; align-items: center; justify-content: center; }
+      .top img { height: 18px; display: block; }
+      main { flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+      /* ── 라운지 카드 한 장 = 위 장면 + 아래 정보 카드(앱 라운지 홈 Cheers 뒤 화면과 같은 짜임) */
+      .lounge { width: 100%; border-radius: 20px; overflow: hidden; background: #1c1c1c; }
+
+      /* 위 장면 — 크기는 앱 CheersCardScene 비율(판 폭 W 대비)을 그대로 옮겼다:
+         잔 높이 0.32W · 모지또 몸통 폭 0.17W · 두 잔 액체 칸 사이 0.075W · 모지또와 잔 사이 0.05W. 1cqw = W 의 1% */
+      .scene {
+        position: relative; width: 100%; aspect-ratio: 806 / 820; overflow: hidden; isolation: isolate; container-type: inline-size;
+        background: #5d4b4b;
+      }
+      .scene::before { /* 감정 액체 벽 — 흐릿하게 섞인 두세 빛깔(앱 라운지 배경처럼) */
+        content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px);
+        background:
+          radial-gradient(42% 30% at 30% 22%, color-mix(in srgb, var(--drink) 38%, #4a4a2a), transparent 72%),
+          radial-gradient(50% 40% at 78% 45%, #8e4f74, transparent 70%),
+          radial-gradient(45% 35% at 22% 62%, #6d5a3c, transparent 70%),
+          radial-gradient(70% 40% at 60% 95%, #8f6464, transparent 70%),
+          #6a5050;
+      }
+      .scene::after { /* 결(그레인) */
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .scene .words { position: absolute; left: 16px; right: 16px; top: 40%; transform: translateY(-50%); transition: opacity 0.3s; }
+      .scene .words.fade { opacity: 0; }
+      .scene .eyebrow { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+      .scene .headline { margin-top: 2px; font-size: 24px; font-weight: 700; line-height: 1.32; white-space: pre-line; }
+      .scene .hint { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
+      /* 모지또 판 540×436 — 몸통은 x 117~420 · 아래 끝 391(그 아래는 빈 칸). 몸통 폭 17cqw → 판 폭 30.3cqw */
+      .mascot { position: absolute; bottom: -2.5cqw; width: 30.3cqw; aspect-ratio: 540 / 436; }
+      .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .mascot.friend { left: 8cqw; transform: scaleX(-1); } /* 보낸 사람은 왼쪽 · 안쪽(오른쪽)을 본다 — 앱도 친구 쪽을 뒤집는다 */
+      .mascot.me { left: 61.7cqw; } /* 내 모지또 — 처음부터 오른쪽에 선다(빅터 12-04 · 앱 Cheers 장면과 같은 자리). Cheers 하면 한 번 폴짝 */
+      .mascot.hop { animation: hop 0.5s cubic-bezier(0.3, 0.9, 0.4, 1); }
+      .mascot.friend.hop { animation-name: hopf; }
+      @keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-3.2cqw); } }
+      @keyframes hopf { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateY(-3.2cqw); } }
+      .glass { position: absolute; bottom: 0; height: 32cqw; width: 19.6cqw; display: block; transform-origin: 50% 100%; }
+      .glass svg { width: 100%; height: 100%; display: block; }
+      .glass.friend { left: 32.1cqw; }
+      /* 내 잔 — 끌어서 보낸 사람 잔에 부딪힌다(누르기만 해도 된다). 처음엔 가끔 그쪽으로 고개를 까딱여 끌 방향을 알린다 */
+      .glass.mine { left: 49.2cqw; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
+      .glass.mine.dragging { cursor: grabbing; }
+      .glass.mine:focus-visible svg { filter: drop-shadow(0 0 3px #fff); }
+      /* 처음 들어오면 내 잔이 바닥을 축으로 좌우로 달그락 흔들린다 — '이 잔을 움직일 수 있다'는 힌트(빅터 12-04).
+         0.6초 뒤 첫 흔들림 · 그 뒤 3초마다 · 끌거나 누르면 멈춘다 */
+      .glass.mine.idle svg { animation: wobble 3s ease-in-out 0.6s infinite; transform-origin: 50% 100%; }
+      @keyframes wobble {
+        0%, 32%, 100% { transform: none; }
+        5% { transform: rotate(-3.5deg); }
+        12% { transform: rotate(3deg); }
+        19% { transform: rotate(-1.8deg); }
+        26% { transform: rotate(0.8deg); }
+      }
+      .drop { position: absolute; border-radius: 50%; pointer-events: none; }
+      .scene.expired .mascot.friend, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 보낸 사람만 자리를 비웠다(나는 남는다) */
+      .scene.expired .glass.mine { pointer-events: none; }
+      .scene.expired .glass.mine svg { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .glass.mine.idle svg { animation: none; } }
+
+      /* 아래 정보 카드 — 라운지 칵테일 카드(이름 → 큰 글 → 줄 → 날짜·남은 시간) + 표 자르는 점선과 양옆 홈 */
+      .ticket {
+        position: relative; display: block; margin: 16px; border-radius: 14px; background: #2a2a2a; text-align: left;
+        color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+        transition: transform 0.12s ease, background-color 0.12s ease;
+        -webkit-mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 8px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
+                mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 8px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
+      }
+      .ticket .body { display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
+      .ticket .text { flex: 1; min-width: 0; }
+      .ticket .label { font-size: 12px; color: var(--faint); }
+      .ticket .title { margin-top: 2px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+      .ticket .sub { margin-top: 4px; font-size: 13px; color: var(--soft); line-height: 1.5; }
+      .ticket .mini { width: 28px; height: 46px; flex: none; }
+      .ticket .foot {
+        height: 46px; margin: 0 18px; border-top: 1.5px dashed rgba(255, 255, 255, 0.14);
+        display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--faint);
+      }
+      .ticket .left { color: var(--soft); font-variant-numeric: tabular-nums; }
+      /* 누를 수 있다는 표시 — 앱 라운지 띠의 '라운지 들어가기 >'와 같은 흰 글 + 꺾쇠(ic_right_arrow) */
+      .ticket .go { display: inline-flex; align-items: center; gap: 1px; color: #fff; font-weight: 600; }
+      .ticket .go svg { width: 16px; height: 16px; }
+      a.ticket[href] { cursor: pointer; }
+      a.ticket[href]:hover { background: #303030; }
+      a.ticket[href]:active { transform: scale(0.98); background: #333; }
+      a.ticket:not([href]) .go { display: none; }
+      .ticket .left.soon { color: #ff8a65; }
+      .ticket.expired .title, .ticket.expired .left { color: var(--faint); }
+      .ticket.expired .mini { opacity: 0.28; }
+
+      .actions { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
       .btn {
         display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px;
         border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
-        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); background: #1c1c1c; color: var(--ink);
       }
       .btn.primary { background: var(--ink); color: #111; border-color: var(--ink); }
       .btn:active { opacity: 0.8; }
       .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-      h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-      p, li { color: var(--soft); }
-      ol { padding-left: 22px; display: grid; gap: 6px; }
-      .ui { color: var(--ink); font-weight: 600; }
-      .note { margin-top: 12px; font-size: 14px; color: var(--faint); }
+      section { width: 100%; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+      h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+      p, li { color: var(--soft); font-size: 15px; }
+      ol { list-style: none; display: grid; gap: 4px; counter-reset: step; }
+      ol li { counter-increment: step; }
+      ol li::before { content: counter(step) ". "; color: var(--faint); }
+      .note { margin-top: 10px; font-size: 13px; color: var(--faint); text-wrap: pretty; }
       [hidden] { display: none !important; }
       footer { padding-top: 32px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
       footer a { color: inherit; }
     </style>
   </head>
   <body>
+    <!-- 앱 B 잔(ic_result_cocktail_b_cup) — 바깥 가림 판만 빼고 안쪽 모양을 음료로 칠한다 -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="glass-b" viewBox="0 0 71 116">
+          <path class="drink" d="M49.01,103.49 L51.27,41.82a3.71,3.71 0,0 0,-3.71 -3.85h-27.13a3.71,3.71 0,0 0,-3.71 3.82l1.81,61.67a3.85,3.85 0,0 0,3.84 3.73h22.8a3.85,3.85 0,0 0,3.84 -3.7z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M48.01,102.49a3.85,3.85 0,0 1,-3.84 3.7L23.37,106.19a3.85,3.85 0,0 1,-3.84 -3.73l-1.81,-59.67a3.71,3.71 0,0 1,3.71 -3.82h25.13a3.71,3.71 0,0 1,3.71 3.85zM48.96,34.43L19.03,34.43a4.42,4.42 0,0 0,-4.42 4.55l2.16,72.5a4.58,4.58 0,0 0,4.58 4.44L46.11,115.93a4.58,4.58 0,0 0,4.58 -4.41l2.69,-72.5a4.42,4.42 0,0 0,-4.42 -4.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m34.34,101.45 l6.95,-81.5"/>
+          <path fill="#fff" d="M28.21,41.79c1.02,-2.1 1.6,-4.64 1.47,-6.97 -0.15,-2.59 -1.58,-4.81 -3.82,-6.08 -2.3,-1.29 -5.7,-1.84 -8.22,-0.96 -0.26,0.09 -0.51,0.2 -0.75,0.34 -0.68,0.39 0.05,2.33 0.25,2.88 0.56,1.56 1.45,2.98 2.5,4.25 0.99,1.2 2.14,2.27 3.36,3.23 0.45,0.35 5.14,3.48 5.22,3.32"/>
+          <path fill="#fff" d="M35.83,27.52c0.32,0.04 0.57,0.21 0.67,0.6 0.31,1.25 0.24,2.57 0.14,3.84 -0.18,2.46 -1.02,5.06 -3.14,6.52 -0.78,0.54 -1.67,0.88 -2.6,1.06 -0.21,0.04 -1.88,0.38 -1.96,0.23 -0.88,-1.76 -1.19,-3.99 -0.76,-5.91 0.34,-1.55 1.22,-2.91 2.43,-3.93 0.8,-0.67 1.72,-1.19 2.68,-1.61 0.57,-0.24 1.77,-0.89 2.54,-0.8"/>
+        </symbol>
+      </defs>
+    </svg>
     <div class="page">
       <div class="top"><a href="/" aria-label="Mojitto"><img src="/delete-account/logo.png" alt="Mojitto" /></a></div>
       <main>
-        <img class="icon" src="/favicon.png" alt="" />
-        <h1 data-t="title">칵테일 라운지 초대장</h1>
-        <p class="lead" id="lead" data-t="lead">친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요.</p>
+        <div class="lounge">
+          <div class="scene" id="scene">
+            <div class="words" id="words">
+              <div class="eyebrow" id="eyebrow">칵테일 라운지에서</div>
+              <div class="headline" id="headline">친구와 Cheers를 해 보세요</div>
+              <div class="hint" id="hint">내 잔을 친구의 잔에 부딪혀 보세요</div>
+            </div>
+            <div class="mascot friend" id="mascot" role="img" aria-label="Mojitto">
+              <img src="mojitto/BASE.png" alt="" />
+              <img src="mojitto/EYE_BASIC.png" alt="" />
+              <img src="mojitto/MOUTH_BASIC.png" alt="" />
+            </div>
+            <div class="mascot me" id="meMascot" aria-hidden="true">
+              <img src="mojitto/BASE.png" alt="" />
+              <img src="mojitto/EYE_BASIC.png" alt="" />
+              <img src="mojitto/MOUTH_BASIC.png" alt="" />
+            </div>
+            <div class="glass friend" id="friendGlass" aria-hidden="true"><svg viewBox="0 0 71 116"><use href="#glass-b" fill="var(--drink)" /></svg></div>
+            <div class="glass mine idle" id="mine" role="button" tabindex="0"><svg viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--mine)" /></svg></div>
+          </div>
+
+          <a class="ticket" id="ticket">
+            <div class="body">
+              <div class="text">
+                <div class="label" data-t="title">칵테일 라운지 초대장</div>
+                <div class="title" id="cardTitle" data-t="cardTitle">같이 Cheers 해요</div>
+                <div class="sub" id="lead">모지또에서 열면 바로 친구가 돼요</div>
+              </div>
+              <svg class="mini" viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
+            </div>
+            <div class="foot">
+              <span class="left" id="left" data-t="validFor">7일 동안 쓸 수 있어요</span>
+              <span class="go"><span data-t="go">초대장 열기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.063,3.655 l3.964,4.363 -4,4.437" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+        </div>
 
         <div class="actions" id="actions">
           <a class="btn primary" id="open" href="#" hidden data-t="open">모지또에서 열기</a>
@@ -99,7 +236,7 @@
           <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받은 뒤, 칵테일 라운지 › 친구 추가에 함께 받은 초대 코드를 넣어 주세요.</p>
           <p id="steps-desktop" hidden data-t="desktop">폰에서 이 링크를 열어 주세요.</p>
           <p class="note" id="fallback" hidden data-t="fallback">초대장이 이어지지 않으면 이 쪽의 링크를 복사해 칵테일 라운지 › 친구 추가에 붙여 넣거나, 함께 받은 초대 코드를 넣어 주세요.</p>
-          <p class="note" data-t="expiry">초대장은 보낸 날부터 7일 동안 쓸 수 있어요. 칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
+          <p class="note" data-t="loginNote">칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
         </section>
       </main>
       <footer>
@@ -111,6 +248,12 @@
         var TEXT = {
           ko: {},
           en: {
+            go: "Open invitation",
+            eyebrow: "In the Cocktail Lounge", headline: "Your friend is waiting for you", cardTitle: "Let’s Cheers together", cardSub: "Open it in Mojitto and you become friends right away", validFor: "Valid for 7 days", loginNote: "The Cocktail Lounge is available after signing in with Kakao, Google or Apple.", expiredHeadline: "Your friend stepped away", leftFmt: "{t} left", expiredLeft: "Expired",
+            left: "Time left on this invitation",
+            day: "d",
+            expiredTitle: "This invitation has expired",
+            expiredLead: "Ask your friend for a new link.",
             title: "Cocktail Lounge invitation",
             lead: "A friend invited you to the Mojitto Cocktail Lounge. Open it in Mojitto and you become friends right away.",
             open: "Open in Mojitto",
@@ -127,6 +270,12 @@
             brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
           },
           ja: {
+            go: "招待状を開く",
+            eyebrow: "カクテルラウンジで", headline: "友だちが待っています", cardTitle: "一緒にCheersしよう", cardSub: "モジットで開くと、すぐに友だちになれます", validFor: "7日間使えます", loginNote: "カクテルラウンジはカカオ・Google・Appleでログインすると使えます。", expiredHeadline: "友だちは席を外しました", leftFmt: "残り {t}", expiredLeft: "期限切れ",
+            left: "招待状の残り時間",
+            day: "日",
+            expiredTitle: "期限が切れた招待状です",
+            expiredLead: "友だちに新しいリンクをお願いしてね。",
             title: "カクテルラウンジへの招待状",
             lead: "友だちがモジットのカクテルラウンジに招待しています。モジットで開くと、すぐに友だちになれます。",
             open: "モジットで開く",
@@ -143,6 +292,12 @@
             brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
           },
           "zh-Hans": {
+            go: "打开邀请函",
+            eyebrow: "在鸡尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中打开，就能马上成为好友", validFor: "7 天内有效", loginNote: "鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。", expiredHeadline: "朋友已经离开了", leftFmt: "剩余 {t}", expiredLeft: "已过期",
+            left: "邀请函剩余时间",
+            day: "天",
+            expiredTitle: "这张邀请函已过期",
+            expiredLead: "请朋友再发一个新的链接。",
             title: "鸡尾酒酒廊邀请函",
             lead: "朋友邀请你来魔吉多的鸡尾酒酒廊。在魔吉多中打开，就能马上成为好友。",
             open: "在魔吉多中打开",
@@ -159,6 +314,12 @@
             brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
           },
           "zh-Hant": {
+            go: "開啟邀請函",
+            eyebrow: "在雞尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中開啟，就能馬上成為好友", validFor: "7 天內有效", loginNote: "雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。", expiredHeadline: "朋友已經離開了", leftFmt: "剩餘 {t}", expiredLeft: "已過期",
+            left: "邀請函剩餘時間",
+            day: "天",
+            expiredTitle: "這張邀請函已過期",
+            expiredLead: "請朋友再傳一個新的連結。",
             title: "雞尾酒酒廊邀請函",
             lead: "朋友邀請你來魔吉多的雞尾酒酒廊。在魔吉多中開啟，就能馬上成為好友。",
             open: "在魔吉多中開啟",
@@ -176,11 +337,22 @@
           }
         };
         var KO_EXTRA = {
+          day: "일",
+          leftFmt: "{t} 남음",
+          expiredLeft: "기한 지남",
+          expiredHeadline: "친구가 자리를 비웠어요",
+          expiredTitle: "기한이 지난 초대장이에요",
+          expiredLead: "친구에게 새 링크를 부탁해 주세요.",
           copied: "복사했어요",
           invalidLead: "초대장 주소가 올바르지 않아요. 받은 링크를 다시 눌러 보거나, 친구에게 새 링크를 부탁해 주세요."
         };
 
         function pickLang() {
+          // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?lang=en|ja|zh-Hans|zh-Hant 로 언어를 고른다
+          if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+            var forced = new URLSearchParams(location.search).get("lang");
+            if (forced && /^(ko|en|ja|zh-Hans|zh-Hant)$/.test(forced)) return forced;
+          }
           var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ko"]);
           for (var i = 0; i < list.length; i++) {
             var l = String(list[i]).toLowerCase();
@@ -205,6 +377,183 @@
           }
         }
         function t(key, fallback) { return (T && T[key]) || fallback; }
+        var $ = function (id) { return document.getElementById(id); };
+
+        // ── 보낸 사람 닉네임이 들어가는 문구(빅터 12-04 '친구라 하지 말고 닉네임으로') ─────────────
+        // {n} = 닉네임 · 한국어만 조사를 받침에 맞춘다: {n와} → 와/과 · {n이} → 가/이. 닉네임을 모르면 '친구'(그 언어 말).
+        var NAMED = {
+          ko: {
+            fallback: "친구",
+            eyebrow: "칵테일 라운지에서", headline: "{n와} Cheers를 해 보세요", hint: "내 잔을 {n}의 잔에 부딪혀 보세요",
+            doneEyebrow: "{n}, 나의", doneHeadline: "첫 Cheers", doneHint: "모지또에서 열면 진짜 Cheers가 돼요",
+            cardSub: "모지또에서 열면 {n와} 바로 친구가 돼요", cardSubAnon: "모지또에서 열면 바로 친구가 돼요",
+            expiredHeadline: "{n이} 자리를 비웠어요", expiredLead: "{n}에게 새 링크를 부탁해 주세요."
+          },
+          en: {
+            fallback: "your friend",
+            eyebrow: "In the Cocktail Lounge", headline: "Cheers with {n}", hint: "Clink your glass with {n}’s glass",
+            doneEyebrow: "{n} & me", doneHeadline: "First Cheers", doneHint: "Open Mojitto to make it a real Cheers",
+            cardSub: "Open it in Mojitto and you and {n} become friends right away", cardSubAnon: "Open it in Mojitto and you become friends right away",
+            expiredHeadline: "{n} stepped away", expiredLead: "Ask {n} for a new link."
+          },
+          ja: {
+            fallback: "友だち",
+            eyebrow: "カクテルラウンジで", headline: "{n}とCheersしてみよう", hint: "わたしのグラスを{n}のグラスに合わせてみて",
+            doneEyebrow: "{n}とわたしの", doneHeadline: "はじめての Cheers", doneHint: "モジットで開くと本当の Cheers になります",
+            cardSub: "モジットで開くと、すぐに{n}と友だちになれます", cardSubAnon: "モジットで開くと、すぐに友だちになれます",
+            expiredHeadline: "{n}は席を外しました", expiredLead: "{n}に新しいリンクをお願いしてね。"
+          },
+          "zh-Hans": {
+            fallback: "朋友",
+            eyebrow: "在鸡尾酒酒廊", headline: "和{n}一起 Cheers 吧", hint: "把你的酒杯碰一碰{n}的酒杯吧",
+            doneEyebrow: "{n}和我的", doneHeadline: "第一次 Cheers", doneHint: "在魔吉多中打开，就是真正的 Cheers",
+            cardSub: "在魔吉多中打开，就能马上和{n}成为好友", cardSubAnon: "在魔吉多中打开，就能马上成为好友",
+            expiredHeadline: "{n}已经离开了", expiredLead: "请{n}再发一个新的链接。"
+          },
+          "zh-Hant": {
+            fallback: "朋友",
+            eyebrow: "在雞尾酒酒廊", headline: "和{n}一起 Cheers 吧", hint: "把你的酒杯碰一碰{n}的酒杯吧",
+            doneEyebrow: "{n}和我的", doneHeadline: "第一次 Cheers", doneHint: "在魔吉多中開啟，就是真正的 Cheers",
+            cardSub: "在魔吉多中開啟，就能馬上和{n}成為好友", cardSubAnon: "在魔吉多中開啟，就能馬上成為好友",
+            expiredHeadline: "{n}已經離開了", expiredLead: "請{n}再傳一個新的連結。"
+          }
+        }[lang];
+        var nick = null; // 서버 초대장 엿보기가 주는 보낸 사람 닉네임(아직 없음 — 시안은 ?name=)
+
+        function hasBatchim(word) {
+          var c = word.charCodeAt(word.length - 1);
+          if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28 !== 0;
+          return "013678".indexOf(word[word.length - 1]) >= 0; // 숫자: 영·일·삼·육·칠·팔
+        }
+        function fill(tpl) {
+          var n = nick || NAMED.fallback;
+          return tpl.replace(/\{n(와|이)?\}/g, function (_, j) {
+            if (!j) return n;
+            var b = hasBatchim(n);
+            return n + (j === "와" ? (b ? "과" : "와") : (b ? "이" : "가"));
+          });
+        }
+        // 장면 글 세 줄 + 카드 설명 — 상태: wait(기다림) · done(Cheers 뒤) · expired(기한 지남)
+        var sceneState = "wait";
+        function renderScene() {
+          var k = sceneState === "done" ? ["doneEyebrow", "doneHeadline", "doneHint"]
+            : sceneState === "expired" ? ["eyebrow", "expiredHeadline", null] : ["eyebrow", "headline", "hint"];
+          $("eyebrow").textContent = fill(NAMED[k[0]]);
+          $("headline").textContent = fill(NAMED[k[1]]);
+          $("hint").textContent = k[2] ? fill(NAMED[k[2]]) : "";
+          $("hint").hidden = !k[2];
+          $("mine").setAttribute("aria-label", fill(NAMED.hint));
+          if (sceneState === "expired") $("lead").textContent = fill(NAMED.expiredLead);
+          else $("lead").textContent = fill(nick ? NAMED.cardSub : NAMED.cardSubAnon); // 닉네임을 모르면 '친구와 바로 친구가'가 되지 않게
+        }
+
+        // ── Cheers 체험: 내 잔을 끌어 보낸 사람 잔에 부딪힌다(누르거나 Enter 만 해도 된다) ──────────
+        // 움직임은 앱 LoungeCheersStage 를 줄여 옮겼다: 다가가며 들기(280ms) → 서로 기울여 짠(친구 11° · 나 13°) → 220ms 머문 뒤
+        // 출렁이며 제자리 → 내 모지또가 들어선다. 짠 순간 소리(앱 lounge_clink)·진동·방울(앱 FAN -128°~-52°).
+        var scene = $("scene"), mine = $("mine"), friendGlass = $("friendGlass");
+        var clinkSound = null;
+        try { clinkSound = new Audio("clink.m4a"); clinkSound.preload = "auto"; } catch (e) {}
+        var busy = false, drag = null;
+        function cq() { return scene.clientWidth / 100; }
+        function liquid(el) { // 잔 그림(71×116) 안 음료 칸 — 화면 좌표
+          var r = el.getBoundingClientRect();
+          return { l: r.left + r.width * 16.7 / 71, r: r.left + r.width * 51.3 / 71, t: r.top + r.height * 38 / 116, b: r.top + r.height * 107 / 116 };
+        }
+        function touching() {
+          var a = liquid(mine), f = liquid(friendGlass);
+          var vert = Math.min(a.b, f.b) - Math.max(a.t, f.t);
+          return a.l <= f.r + cq() * 1.5 && a.r >= f.l && vert > (f.b - f.t) * 0.3;
+        }
+        function setT(el, x, y, deg, ms, ease) {
+          el.style.transition = ms ? "transform " + ms + "ms " + (ease || "cubic-bezier(0.2, 0.8, 0.2, 1)") : "none";
+          el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (deg || 0) + "deg)";
+        }
+        function drops() {
+          var u = cq(), sr = scene.getBoundingClientRect(), f = friendGlass.getBoundingClientRect(), m = mine.getBoundingClientRect();
+          var x0 = (f.right + m.left) / 2 - sr.left, y0 = f.top + f.height * 0.28 - sr.top;
+          var css = getComputedStyle(document.documentElement);
+          var colors = [css.getPropertyValue("--drink").trim() || "#b2e645", css.getPropertyValue("--mine").trim() || "#ffb9b2", "#ffffff"];
+          var list = [];
+          for (var i = 0; i < 12; i++) {
+            var d = document.createElement("div");
+            var r = u * (1.1 + Math.random() * 0.7), a = (-128 + Math.random() * 76) * Math.PI / 180, v = u * 100 * (0.75 + Math.random() * 0.4);
+            d.className = "drop";
+            d.style.width = d.style.height = 2 * r + "px";
+            d.style.background = colors[i % 3];
+            scene.appendChild(d);
+            list.push({ el: d, x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: r });
+          }
+          var start = performance.now(), last = start;
+          (function step(now) {
+            var dt = Math.min(0.05, (now - last) / 1000), life = (now - start) / 950; last = now;
+            list.forEach(function (p) {
+              p.vy += u * 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+              p.el.style.transform = "translate(" + (p.x - p.r) + "px," + (p.y - p.r) + "px)";
+              p.el.style.opacity = String(Math.max(0, 1 - life));
+            });
+            if (life < 1) requestAnimationFrame(step); else list.forEach(function (p) { p.el.remove(); });
+          })(start);
+        }
+        function clink(fromX, fromY) {
+          if (busy || sceneState === "expired") return;
+          busy = true;
+          mine.classList.remove("idle", "dragging");
+          var u = cq();
+          setT(mine, fromX || 0, fromY || 0, 0, 0);
+          void mine.offsetWidth;
+          setT(friendGlass, 0, -3 * u, 11, 280);
+          setT(mine, -0.4 * u, -3 * u, -13, 280);
+          setTimeout(function () {
+            if (clinkSound) { try { clinkSound.currentTime = 0; var pr = clinkSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+            if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+            drops();
+          }, 280);
+          setTimeout(function () {
+            var spring = "cubic-bezier(0.34, 1.6, 0.5, 1)";
+            setT(friendGlass, 0, 0, 0, 520, spring);
+            setT(mine, 0, 0, 0, 520, spring);
+          }, 500);
+          setTimeout(function () {
+            if (sceneState !== "done") {
+              $("words").classList.add("fade");
+              setTimeout(function () { sceneState = "done"; renderScene(); $("words").classList.remove("fade"); }, 300);
+              ["mascot", "meMascot"].forEach(function (id) { var m = $(id); m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop"); });
+            }
+            busy = false;
+          }, 900);
+        }
+        mine.addEventListener("pointerdown", function (e) {
+          if (busy || sceneState === "expired") return;
+          drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, moved: false };
+          try { mine.setPointerCapture(e.pointerId); } catch (err) {}
+          mine.classList.remove("idle");
+          mine.classList.add("dragging");
+          // 터치는 손을 뗄 때에야 '사용자 동작'이 돼 소리가 막힐 수 있다 — 누르는 순간 한 번 깨워 둔다
+          if (clinkSound) { try { clinkSound.muted = true; var pr = clinkSound.play(); if (pr && pr.then) pr.then(function () { clinkSound.pause(); clinkSound.muted = false; }, function () { clinkSound.muted = false; }); else clinkSound.muted = false; } catch (err) {} }
+        });
+        mine.addEventListener("pointermove", function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var u = cq(), sr = scene.getBoundingClientRect(), m0 = mine.offsetLeft, w = mine.offsetWidth, h = mine.offsetHeight;
+          drag.dx = Math.max(-m0, Math.min(scene.clientWidth - m0 - w, e.clientX - drag.x));
+          drag.dy = Math.max(-(scene.clientHeight - h), Math.min(0, e.clientY - drag.y));
+          if (Math.abs(drag.dx) + Math.abs(drag.dy) > 6) drag.moved = true;
+          var tilt = Math.max(-14, Math.min(14, (e.movementX || 0) * 0.6));
+          setT(mine, drag.dx, drag.dy, tilt, 0);
+          if (touching()) { var d = drag; drag = null; clink(d.dx, d.dy); }
+        });
+        function endDrag(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var d = drag; drag = null;
+          mine.classList.remove("dragging");
+          if (!d.moved) { clink(0, 0); return; } // 누르기만 했다 — 알아서 부딪힌다
+          setT(mine, 0, 0, 0, 420, "cubic-bezier(0.34, 1.5, 0.5, 1)"); // 못 닿았다 — 제자리로
+        }
+        mine.addEventListener("pointerup", endDrag);
+        mine.addEventListener("pointercancel", endDrag);
+        mine.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clink(0, 0); }
+        });
+        renderScene();
 
         // 🚨 서버 lounge/invite.py 와 같은 글자표·길이. 소문자로 내리는 것 말고는 고치지 않는다.
         var ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -221,7 +570,6 @@
         var isAndroid = /android/i.test(ua);
         var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
         var token = readToken();
-        var $ = function (id) { return document.getElementById(id); };
 
         var PLAY = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto";
         var link = "https://mojitto.bar/invite/#" + (token || "");
@@ -242,6 +590,7 @@
             "#Intent;scheme=mojitto;package=co.teamblender.mojitto;S.browser_fallback_url=" +
             encodeURIComponent(playWithReferrer) + ";end";
           $("open").hidden = false;
+          $("ticket").href = $("open").href;
           $("appstore").hidden = true;
           $("play").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-android").hidden = false;
@@ -249,10 +598,108 @@
           $("copy").hidden = false;
         } else if (isIOS) {
           $("play").hidden = true;
+          $("ticket").href = $("appstore").href;
           $("appstore").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-ios").hidden = false;
         } else {
           $("steps-desktop").hidden = false;
+        }
+
+        // ── 보낸 사람 모지또 + 남은 시간 ────────────────────────────────────────────
+        // 앱 MascotItem 과 같은 이름(서버 users/{uid}.garnish — 지금 입은 옷). 부위마다 하나, 모르는 이름은 버린다.
+        // 빈 눈·입은 기본 얼굴로 채운다(무표정 몸통이라 얼굴이 통째로 빈다). 그리는 순서 = 눈 → 입 → 머리 → 몸(앱 drawOrder).
+        var SLOTS = ["EYE", "MOUTH", "HEAD", "BODY"];
+        var ITEMS = "EYE_BASIC,EYE_WINK,EYE_HEART,EYE_YELLOW,EYE_PINK,EYE_SUN,EYE_JACK,EYE_GHOST,EYE_CARROT,EYE_RUDOLPH," +
+          "MOUTH_BASIC,MOUTH_THREE,MOUTH_RAINBOW,MOUTH_MUSTACHE,MOUTH_JACK,MOUTH_GHOST," +
+          "HEAD_HEADPHONES,HEAD_PARTY,HEAD_BEANIE,HEAD_COCKTAIL,HEAD_MOJITO,HEAD_ICECREAM,HEAD_COVER,HEAD_POPCORN,HEAD_ANGRY," +
+          "HEAD_ROCKET,HEAD_ANGEL,HEAD_UNICORN,HEAD_CROWN,HEAD_WITCH,HEAD_GHOST,HEAD_CAT,HEAD_SNOW,HEAD_KNIT,HEAD_TREE,HEAD_ANTLER," +
+          "BODY_BURGER,BODY_LAPTOP,BODY_DJ,BODY_MIC,BODY_ROSE,BODY_BARTENDER,BODY_GOLD,BODY_PUMPKIN,BODY_CANDY,BODY_SCARF,BODY_GIFT";
+        var KNOWN = {};
+        ITEMS.split(",").forEach(function (n) { KNOWN[n] = true; });
+
+        function dress(garnish) {
+          var bySlot = {};
+          (garnish || []).forEach(function (n) {
+            n = String(n);
+            var slot = n.split("_")[0];
+            if (KNOWN[n] && !bySlot[slot]) bySlot[slot] = n;
+          });
+          if (!bySlot.EYE) bySlot.EYE = "EYE_BASIC";
+          if (!bySlot.MOUTH) bySlot.MOUTH = "MOUTH_BASIC";
+          var box = $("mascot");
+          var html = '<img src="mojitto/BASE.png" alt="" />';
+          SLOTS.forEach(function (slot) {
+            if (bySlot[slot]) html += '<img src="mojitto/' + bySlot[slot] + '.png" alt="" />';
+          });
+          box.innerHTML = html;
+        }
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function startCountdown(expiresAt) {
+          var box = $("left");
+          function tick() {
+            var left = Math.floor((expiresAt - Date.now()) / 1000);
+            if (left <= 0) { expire(); return false; }
+            var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
+            var clock = (d > 0 ? d + t("day", KO_EXTRA.day) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+            box.textContent = t("leftFmt", KO_EXTRA.leftFmt).replace("{t}", clock);
+            box.classList.toggle("soon", left < 86400);
+            return true;
+          }
+          if (!tick()) return;
+          var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+        }
+
+        // 기한이 지났다 — 열기·복사·'이어져요' 안내는 쓸모가 없다. 앱이 없는 사람에게 스토어 버튼만 남긴다(모지또는 그대로 써 볼 수 있다).
+        function expire() {
+          $("ticket").classList.add("expired");
+          $("ticket").removeAttribute("href");
+          $("scene").classList.add("expired");
+          $("left").classList.remove("soon");
+          $("left").textContent = t("expiredLeft", KO_EXTRA.expiredLeft);
+          sceneState = "expired";
+          renderScene();
+          $("cardTitle").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
+          $("howto").hidden = true;
+          $("open").hidden = true;
+          $("copy").hidden = true;
+          $("fallback").hidden = true;
+        }
+
+        // ── 보낸 사람 닉네임·옷·기한 — 서버 '초대장 엿보기'(로그인 없음 · 토큰만 · uid 는 안 준다 · CORS mojitto.bar 만) ──
+        // text/plain 으로 보내 사전 확인(OPTIONS) 없이 부른다. 실패하면 기본 모지또 + '친구' + '7일 동안 쓸 수 있어요' 그대로.
+        var PEEK = "https://lounge-api-giyxgubu4q-du.a.run.app/peekInviteLink";
+        function applyPeek(p) {
+          if (typeof p.displayName === "string" && p.displayName) { nick = p.displayName.slice(0, 20); renderScene(); }
+          if (Array.isArray(p.garnish)) dress(p.garnish);
+          if (typeof p.expiresAt === "number") startCountdown(p.expiresAt);
+        }
+        // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?preview=HEAD_ANTLER,EYE_RUDOLPH&left=초&name=닉네임 으로 서버 없이 본다
+        //    (운영 주소에서 ?name= 으로 남의 닉네임을 사칭한 초대장을 못 만들게 — 보안 검토)
+        var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+        var q = local ? new URLSearchParams(location.search) : new URLSearchParams("");
+        if (q.has("preview") || q.has("left") || q.has("name")) {
+          applyPeek({
+            displayName: q.get("name") || "",
+            garnish: (q.get("preview") || "").split(",").filter(Boolean),
+            expiresAt: Date.now() + Number(q.get("left") || 7 * 86400) * 1000
+          });
+        } else if (window.fetch) {
+          fetch(PEEK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ token: token }), credentials: "omit" })
+            .then(function (r) {
+              if (r.status === 410) { expire(); return null; }          // 기한·세대 지남 — '새 링크를 부탁해 주세요'
+              if (r.status === 404) { gone(); return null; }            // 없는·쓸 수 없는 초대장(사유는 서버가 감춘다)
+              return r.ok ? r.json() : null;
+            })
+            .then(function (p) { if (p) applyPeek(p); })
+            .catch(function () {});
+        }
+
+        // 쓸 수 없는 초대장 — 기한 지난 화면과 같은 꼴, 안내만 '주소가 올바르지 않아요'
+        function gone() {
+          expire();
+          $("cardTitle").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
+          $("lead").textContent = t("invalidLead", KO_EXTRA.invalidLead);
         }
 
         $("copy").addEventListener("click", function () {
