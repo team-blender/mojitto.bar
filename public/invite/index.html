@@ -636,7 +636,8 @@ Cheers를 해 보세요</div>
 
         // 🚧 시안: 서버의 '초대장 엿보기'(로그인 없이 토큰 → 옷·기한만, 이름 없음)는 아직 없다.
         //    그동안 ?preview=HEAD_ANTLER,EYE_RUDOLPH,BODY_SCARF&left=초&name=닉네임 으로 화면만 본다. 🚨 운영에 올리기 전에 이 미리보기를 걷을 것.
-        var q = new URLSearchParams(location.search);
+        // 🚨 미리보기 값은 내 맥(localhost)에서만 받는다 — 운영 주소에서 ?name= 으로 남의 닉네임을 사칭한 초대장을 못 만들게
+        var q = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search) : new URLSearchParams("");
         if (q.has("name")) { nick = q.get("name").slice(0, 20); renderScene(); }
         if (q.has("preview") || q.has("left")) {
           dress((q.get("preview") || "").split(",").filter(Boolean));
