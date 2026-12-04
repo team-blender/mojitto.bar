@@ -46,14 +46,29 @@
         overflow-wrap: anywhere;
       }
       a { color: inherit; text-underline-offset: 3px; }
-      .page { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; }
-      .top { height: 64px; display: flex; align-items: center; }
+      .page { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; text-align: center; }
+      .top { height: 64px; display: flex; align-items: center; justify-content: center; }
       .top img { height: 20px; display: block; }
-      main { flex: 1; padding-top: 28px; }
-      .icon { width: 88px; height: 88px; border-radius: 22px; display: block; }
-      h1 { margin-top: 24px; font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-      .lead { margin-top: 12px; color: var(--soft); }
-      .actions { margin-top: 28px; display: grid; gap: 10px; }
+      main { flex: 1; padding-top: 12px; display: flex; flex-direction: column; align-items: center; }
+      /* 모지또 — 무표정 몸통 위에 눈·입·머리·몸 아이템을 같은 크기 판으로 겹친다(앱 MascotOutfit 과 같은 순서) */
+      .stage { position: relative; width: 100%; display: flex; justify-content: center; padding: 8px 0 4px; }
+      .stage::before {
+        content: ""; position: absolute; left: 50%; top: 52%; width: 260px; height: 260px; transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0)); pointer-events: none;
+      }
+      .mascot { position: relative; width: 240px; aspect-ratio: 540 / 436; animation: float 3.2s ease-in-out infinite; }
+      .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+      h1 { margin-top: 16px; font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+      .lead { margin-top: 10px; color: var(--soft); text-wrap: balance; }
+      /* 남은 시간 — 자리를 먼저 잡아 두고(값이 와도 아래가 밀리지 않게) 값이 오면 보인다 */
+      .countdown { margin-top: 24px; min-height: 66px; visibility: hidden; }
+      .countdown.on { visibility: visible; }
+      .countdown .label { font-size: 13px; color: var(--faint); }
+      .countdown .time { margin-top: 2px; font-size: 30px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+      .countdown.soon .time { color: #ff8a65; }
+      .actions { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
       .btn {
         display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px;
         border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
@@ -62,12 +77,13 @@
       .btn.primary { background: var(--ink); color: #111; border-color: var(--ink); }
       .btn:active { opacity: 0.8; }
       .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+      section { width: 100%; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
       h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
       p, li { color: var(--soft); }
-      ol { padding-left: 22px; display: grid; gap: 6px; }
-      .ui { color: var(--ink); font-weight: 600; }
-      .note { margin-top: 12px; font-size: 14px; color: var(--faint); }
+      ol { list-style: none; display: grid; gap: 6px; counter-reset: step; }
+      ol li { counter-increment: step; }
+      ol li::before { content: counter(step) ". "; color: var(--faint); }
+      .note { margin-top: 12px; font-size: 14px; color: var(--faint); text-wrap: pretty; }
       [hidden] { display: none !important; }
       footer { padding-top: 32px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
       footer a { color: inherit; }
@@ -77,9 +93,19 @@
     <div class="page">
       <div class="top"><a href="/" aria-label="Mojitto"><img src="/delete-account/logo.png" alt="Mojitto" /></a></div>
       <main>
-        <img class="icon" src="/favicon.png" alt="" />
-        <h1 data-t="title">칵테일 라운지 초대장</h1>
+        <div class="stage">
+          <div class="mascot" id="mascot" role="img" aria-label="Mojitto">
+            <img src="mojitto/BASE.png" alt="" />
+            <img src="mojitto/EYE_BASIC.png" alt="" />
+            <img src="mojitto/MOUTH_BASIC.png" alt="" />
+          </div>
+        </div>
+        <h1 id="title" data-t="title">칵테일 라운지 초대장</h1>
         <p class="lead" id="lead" data-t="lead">친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요.</p>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div class="label" data-t="left">초대장 남은 시간</div>
+          <div class="time" id="time">&nbsp;</div>
+        </div>
 
         <div class="actions" id="actions">
           <a class="btn primary" id="open" href="#" hidden data-t="open">모지또에서 열기</a>
@@ -91,7 +117,7 @@
         </div>
 
         <section id="howto">
-          <h2 data-t="noAppTitle">모지또가 없다면</h2>
+          <h2 id="noAppTitle" data-t="noAppTitle">모지또가 없다면</h2>
           <ol id="steps-android" hidden>
             <li data-t="a1">Google Play에서 모지또를 받아요.</li>
             <li data-t="a2">받은 뒤 모지또를 열면 초대장이 이어져요.</li>
@@ -111,6 +137,10 @@
         var TEXT = {
           ko: {},
           en: {
+            left: "Time left on this invitation",
+            day: "d",
+            expiredTitle: "This invitation has expired",
+            expiredLead: "Ask your friend for a new link.",
             title: "Cocktail Lounge invitation",
             lead: "A friend invited you to the Mojitto Cocktail Lounge. Open it in Mojitto and you become friends right away.",
             open: "Open in Mojitto",
@@ -127,6 +157,10 @@
             brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
           },
           ja: {
+            left: "招待状の残り時間",
+            day: "日",
+            expiredTitle: "期限が切れた招待状です",
+            expiredLead: "友だちに新しいリンクをお願いしてね。",
             title: "カクテルラウンジへの招待状",
             lead: "友だちがモジットのカクテルラウンジに招待しています。モジットで開くと、すぐに友だちになれます。",
             open: "モジットで開く",
@@ -143,6 +177,10 @@
             brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
           },
           "zh-Hans": {
+            left: "邀请函剩余时间",
+            day: "天",
+            expiredTitle: "这张邀请函已过期",
+            expiredLead: "请朋友再发一个新的链接。",
             title: "鸡尾酒酒廊邀请函",
             lead: "朋友邀请你来魔吉多的鸡尾酒酒廊。在魔吉多中打开，就能马上成为好友。",
             open: "在魔吉多中打开",
@@ -159,6 +197,10 @@
             brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
           },
           "zh-Hant": {
+            left: "邀請函剩餘時間",
+            day: "天",
+            expiredTitle: "這張邀請函已過期",
+            expiredLead: "請朋友再傳一個新的連結。",
             title: "雞尾酒酒廊邀請函",
             lead: "朋友邀請你來魔吉多的雞尾酒酒廊。在魔吉多中開啟，就能馬上成為好友。",
             open: "在魔吉多中開啟",
@@ -176,6 +218,9 @@
           }
         };
         var KO_EXTRA = {
+          day: "일",
+          expiredTitle: "기한이 지난 초대장이에요",
+          expiredLead: "친구에게 새 링크를 부탁해 주세요.",
           copied: "복사했어요",
           invalidLead: "초대장 주소가 올바르지 않아요. 받은 링크를 다시 눌러 보거나, 친구에게 새 링크를 부탁해 주세요."
         };
@@ -253,6 +298,70 @@
           $("steps-ios").hidden = false;
         } else {
           $("steps-desktop").hidden = false;
+        }
+
+        // ── 보낸 사람 모지또 + 남은 시간 ────────────────────────────────────────────
+        // 앱 MascotItem 과 같은 이름(서버 users/{uid}.garnish — 지금 입은 옷). 부위마다 하나, 모르는 이름은 버린다.
+        // 빈 눈·입은 기본 얼굴로 채운다(무표정 몸통이라 얼굴이 통째로 빈다). 그리는 순서 = 눈 → 입 → 머리 → 몸(앱 drawOrder).
+        var SLOTS = ["EYE", "MOUTH", "HEAD", "BODY"];
+        var ITEMS = "EYE_BASIC,EYE_WINK,EYE_HEART,EYE_YELLOW,EYE_PINK,EYE_SUN,EYE_JACK,EYE_GHOST,EYE_CARROT,EYE_RUDOLPH," +
+          "MOUTH_BASIC,MOUTH_THREE,MOUTH_RAINBOW,MOUTH_MUSTACHE,MOUTH_JACK,MOUTH_GHOST," +
+          "HEAD_HEADPHONES,HEAD_PARTY,HEAD_BEANIE,HEAD_COCKTAIL,HEAD_MOJITO,HEAD_ICECREAM,HEAD_COVER,HEAD_POPCORN,HEAD_ANGRY," +
+          "HEAD_ROCKET,HEAD_ANGEL,HEAD_UNICORN,HEAD_CROWN,HEAD_WITCH,HEAD_GHOST,HEAD_CAT,HEAD_SNOW,HEAD_KNIT,HEAD_TREE,HEAD_ANTLER," +
+          "BODY_BURGER,BODY_LAPTOP,BODY_DJ,BODY_MIC,BODY_ROSE,BODY_BARTENDER,BODY_GOLD,BODY_PUMPKIN,BODY_CANDY,BODY_SCARF,BODY_GIFT";
+        var KNOWN = {};
+        ITEMS.split(",").forEach(function (n) { KNOWN[n] = true; });
+
+        function dress(garnish) {
+          var bySlot = {};
+          (garnish || []).forEach(function (n) {
+            n = String(n);
+            var slot = n.split("_")[0];
+            if (KNOWN[n] && !bySlot[slot]) bySlot[slot] = n;
+          });
+          if (!bySlot.EYE) bySlot.EYE = "EYE_BASIC";
+          if (!bySlot.MOUTH) bySlot.MOUTH = "MOUTH_BASIC";
+          var box = $("mascot");
+          var html = '<img src="mojitto/BASE.png" alt="" />';
+          SLOTS.forEach(function (slot) {
+            if (bySlot[slot]) html += '<img src="mojitto/' + bySlot[slot] + '.png" alt="" />';
+          });
+          box.innerHTML = html;
+        }
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function startCountdown(expiresAt) {
+          var box = $("countdown"), time = $("time");
+          function tick() {
+            var left = Math.floor((expiresAt - Date.now()) / 1000);
+            if (left <= 0) { expire(); return false; }
+            var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
+            time.textContent = (d > 0 ? d + t("day", KO_EXTRA.day) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+            box.classList.toggle("soon", left < 86400);
+            return true;
+          }
+          box.classList.add("on");
+          if (!tick()) return;
+          var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+        }
+
+        // 기한이 지났다 — 열기·복사·'이어져요' 안내는 쓸모가 없다. 앱이 없는 사람에게 스토어 버튼만 남긴다(모지또는 그대로 써 볼 수 있다).
+        function expire() {
+          $("countdown").hidden = true;
+          $("howto").hidden = true;
+          $("title").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
+          $("lead").textContent = t("expiredLead", KO_EXTRA.expiredLead);
+          $("open").hidden = true;
+          $("copy").hidden = true;
+          $("fallback").hidden = true;
+        }
+
+        // 🚧 시안: 서버의 '초대장 엿보기'(로그인 없이 토큰 → 옷·기한만, 이름 없음)는 아직 없다.
+        //    그동안 ?preview=HEAD_ANTLER,EYE_RUDOLPH,BODY_SCARF&left=초 로 화면만 본다. 🚨 운영에 올리기 전에 이 미리보기를 걷을 것.
+        var q = new URLSearchParams(location.search);
+        if (q.has("preview") || q.has("left")) {
+          dress((q.get("preview") || "").split(",").filter(Boolean));
+          startCountdown(Date.now() + Number(q.get("left") || 7 * 86400) * 1000);
         }
 
         $("copy").addEventListener("click", function () {
