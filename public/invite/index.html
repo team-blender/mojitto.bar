@@ -26,12 +26,13 @@
     -->
     <style>
       :root {
-        --ground: #0c0c0c;
+        --ground: #111111;
         --ink: #ffffff;
         --soft: rgba(255, 255, 255, 0.68);
         --faint: rgba(255, 255, 255, 0.42);
-        --line: rgba(255, 255, 255, 0.12);
-        --card: rgba(255, 255, 255, 0.05);
+        --line: rgba(255, 255, 255, 0.10);
+        --card: #262626;
+        --drink: #b2e645; /* 보낸 사람 잔 색 — 지금은 모히토(앱 카탈로그 id 19) */
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -46,65 +47,115 @@
         overflow-wrap: anywhere;
       }
       a { color: inherit; text-underline-offset: 3px; }
-      .page { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; text-align: center; }
-      .top { height: 64px; display: flex; align-items: center; justify-content: center; }
-      .top img { height: 20px; display: block; }
-      main { flex: 1; padding-top: 12px; display: flex; flex-direction: column; align-items: center; }
-      /* 모지또 — 무표정 몸통 위에 눈·입·머리·몸 아이템을 같은 크기 판으로 겹친다(앱 MascotOutfit 과 같은 순서) */
-      .stage { position: relative; width: 100%; display: flex; justify-content: center; padding: 8px 0 4px; }
-      .stage::before {
-        content: ""; position: absolute; left: 50%; top: 52%; width: 260px; height: 260px; transform: translate(-50%, -50%);
-        background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0)); pointer-events: none;
+      .page { max-width: 440px; min-height: 100vh; margin: 0 auto; padding: 0 16px 32px; display: flex; flex-direction: column; text-align: center; }
+      .top { height: 60px; display: flex; align-items: center; justify-content: center; }
+      .top img { height: 18px; display: block; }
+      main { flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+      /* ── 위: 라운지 장면 — 친구 모지또가 잔을 들고 기다린다(라운지 홈 카드처럼 결 있는 색 바탕 · 잔은 바닥에 선다) */
+      .scene {
+        position: relative; width: 100%; height: 300px; border-radius: 20px; overflow: hidden; isolation: isolate;
+        background:
+          radial-gradient(60% 55% at 28% 30%, color-mix(in srgb, var(--drink) 55%, transparent), transparent 70%),
+          radial-gradient(55% 60% at 78% 62%, rgba(222, 110, 150, 0.45), transparent 70%),
+          radial-gradient(80% 70% at 50% 100%, rgba(60, 40, 30, 0.6), transparent 70%),
+          #3a3a32;
       }
-      .mascot { position: relative; width: 240px; aspect-ratio: 540 / 436; animation: float 3.2s ease-in-out infinite; }
+      .scene::after { /* 결(그레인) */
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .scene .eyebrow { position: absolute; left: 0; right: 0; top: 34%; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+      .scene .headline { position: absolute; left: 16px; right: 16px; top: calc(34% + 20px); font-size: 24px; font-weight: 700; line-height: 1.3; }
+      .row { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+      /* 모지또 판(540×436)은 몸통 둘레가 비어 있다 — 바닥 여백만큼 내려 잔과 같은 바닥에 세운다 */
+      .mascot { position: relative; width: 120px; aspect-ratio: 540 / 436; margin-bottom: -10px; }
       .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-      @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
-      h1 { margin-top: 16px; font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-      .lead { margin-top: 10px; color: var(--soft); text-wrap: balance; }
-      /* 남은 시간 — 자리를 먼저 잡아 두고(값이 와도 아래가 밀리지 않게) 값이 오면 보인다 */
-      .countdown { margin-top: 24px; min-height: 66px; visibility: hidden; }
-      .countdown.on { visibility: visible; }
-      .countdown .label { font-size: 13px; color: var(--faint); }
-      .countdown .time { margin-top: 2px; font-size: 30px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-      .countdown.soon .time { color: #ff8a65; }
-      .actions { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
+      .glass { width: 46px; height: 75px; display: block; margin-bottom: 2px; }
+      .seat { margin-left: 22px; opacity: 0.32; }
+      .scene.expired .mascot, .scene.expired .glass:not(.seat) { visibility: hidden; } /* 기한 지남 = 친구가 자리를 비웠다 */
+
+      /* ── 아래: 초대장 카드(라운지 정보 카드 + 표 자르는 선) */
+      .ticket {
+        position: relative; width: 100%; margin-top: 12px; border-radius: 16px; background: var(--card); text-align: left;
+        -webkit-mask: radial-gradient(circle 10px at 0 calc(100% - 52px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 10px at 100% calc(100% - 52px), transparent 98%, #000) right / 51% 100% no-repeat;
+                mask: radial-gradient(circle 10px at 0 calc(100% - 52px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 10px at 100% calc(100% - 52px), transparent 98%, #000) right / 51% 100% no-repeat;
+      }
+      .ticket .body { padding: 18px 20px 18px; }
+      .ticket .label { font-size: 13px; color: var(--faint); }
+      .ticket .title { margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+      .ticket .sub { margin-top: 4px; font-size: 14px; color: var(--soft); }
+      .ticket .foot {
+        height: 52px; margin: 0 20px; border-top: 1.5px dashed rgba(255, 255, 255, 0.16);
+        display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--faint);
+      }
+      .ticket .left { color: var(--soft); font-variant-numeric: tabular-nums; }
+      .ticket .left.soon { color: #ff8a65; }
+      .ticket.expired .title, .ticket.expired .left { color: var(--faint); }
+
+      .actions { width: 100%; margin-top: 16px; display: grid; gap: 10px; }
       .btn {
         display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px;
         border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
-        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); background: #1c1c1c; color: var(--ink);
       }
       .btn.primary { background: var(--ink); color: #111; border-color: var(--ink); }
       .btn:active { opacity: 0.8; }
       .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      section { width: 100%; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-      h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-      p, li { color: var(--soft); }
-      ol { list-style: none; display: grid; gap: 6px; counter-reset: step; }
+      section { width: 100%; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+      h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+      p, li { color: var(--soft); font-size: 15px; }
+      ol { list-style: none; display: grid; gap: 4px; counter-reset: step; }
       ol li { counter-increment: step; }
       ol li::before { content: counter(step) ". "; color: var(--faint); }
-      .note { margin-top: 12px; font-size: 14px; color: var(--faint); text-wrap: pretty; }
+      .note { margin-top: 10px; font-size: 13px; color: var(--faint); text-wrap: pretty; }
       [hidden] { display: none !important; }
       footer { padding-top: 32px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
       footer a { color: inherit; }
     </style>
   </head>
   <body>
+    <!-- 앱 B 잔(ic_result_cocktail_b_cup) — 바깥 가림 판만 빼고 안쪽 모양을 음료로 칠한다 -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="glass-b" viewBox="0 0 71 116">
+          <path class="drink" d="M49.01,103.49 L51.27,41.82a3.71,3.71 0,0 0,-3.71 -3.85h-27.13a3.71,3.71 0,0 0,-3.71 3.82l1.81,61.67a3.85,3.85 0,0 0,3.84 3.73h22.8a3.85,3.85 0,0 0,3.84 -3.7z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M48.01,102.49a3.85,3.85 0,0 1,-3.84 3.7L23.37,106.19a3.85,3.85 0,0 1,-3.84 -3.73l-1.81,-59.67a3.71,3.71 0,0 1,3.71 -3.82h25.13a3.71,3.71 0,0 1,3.71 3.85zM48.96,34.43L19.03,34.43a4.42,4.42 0,0 0,-4.42 4.55l2.16,72.5a4.58,4.58 0,0 0,4.58 4.44L46.11,115.93a4.58,4.58 0,0 0,4.58 -4.41l2.69,-72.5a4.42,4.42 0,0 0,-4.42 -4.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m34.34,101.45 l6.95,-81.5"/>
+          <path fill="#fff" d="M28.21,41.79c1.02,-2.1 1.6,-4.64 1.47,-6.97 -0.15,-2.59 -1.58,-4.81 -3.82,-6.08 -2.3,-1.29 -5.7,-1.84 -8.22,-0.96 -0.26,0.09 -0.51,0.2 -0.75,0.34 -0.68,0.39 0.05,2.33 0.25,2.88 0.56,1.56 1.45,2.98 2.5,4.25 0.99,1.2 2.14,2.27 3.36,3.23 0.45,0.35 5.14,3.48 5.22,3.32"/>
+          <path fill="#fff" d="M35.83,27.52c0.32,0.04 0.57,0.21 0.67,0.6 0.31,1.25 0.24,2.57 0.14,3.84 -0.18,2.46 -1.02,5.06 -3.14,6.52 -0.78,0.54 -1.67,0.88 -2.6,1.06 -0.21,0.04 -1.88,0.38 -1.96,0.23 -0.88,-1.76 -1.19,-3.99 -0.76,-5.91 0.34,-1.55 1.22,-2.91 2.43,-3.93 0.8,-0.67 1.72,-1.19 2.68,-1.61 0.57,-0.24 1.77,-0.89 2.54,-0.8"/>
+        </symbol>
+      </defs>
+    </svg>
     <div class="page">
       <div class="top"><a href="/" aria-label="Mojitto"><img src="/delete-account/logo.png" alt="Mojitto" /></a></div>
       <main>
-        <div class="stage">
-          <div class="mascot" id="mascot" role="img" aria-label="Mojitto">
-            <img src="mojitto/BASE.png" alt="" />
-            <img src="mojitto/EYE_BASIC.png" alt="" />
-            <img src="mojitto/MOUTH_BASIC.png" alt="" />
+        <div class="scene" id="scene">
+          <div class="eyebrow" data-t="eyebrow">칵테일 라운지에서</div>
+          <div class="headline" id="headline" data-t="headline">친구가 기다리고 있어요</div>
+          <div class="row">
+            <div class="mascot" id="mascot" role="img" aria-label="Mojitto">
+              <img src="mojitto/BASE.png" alt="" />
+              <img src="mojitto/EYE_BASIC.png" alt="" />
+              <img src="mojitto/MOUTH_BASIC.png" alt="" />
+            </div>
+            <svg class="glass" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
+            <svg class="glass seat" aria-hidden="true"><use href="#glass-b" fill="transparent" /></svg>
           </div>
         </div>
-        <h1 id="title" data-t="title">칵테일 라운지 초대장</h1>
-        <p class="lead" id="lead" data-t="lead">친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요.</p>
-        <div class="countdown" id="countdown" aria-live="off">
-          <div class="label" data-t="left">초대장 남은 시간</div>
-          <div class="time" id="time">&nbsp;</div>
+
+        <div class="ticket" id="ticket">
+          <div class="body">
+            <div class="label" data-t="title">칵테일 라운지 초대장</div>
+            <div class="title" id="cardTitle" data-t="cardTitle">같이 Cheers 해요</div>
+            <div class="sub" id="lead" data-t="cardSub">모지또에서 열면 바로 친구가 돼요</div>
+          </div>
+          <div class="foot">
+            <span data-t="validFor">7일 동안 쓸 수 있어요</span>
+            <span class="left" id="left"></span>
+          </div>
         </div>
 
         <div class="actions" id="actions">
@@ -117,7 +168,7 @@
         </div>
 
         <section id="howto">
-          <h2 id="noAppTitle" data-t="noAppTitle">모지또가 없다면</h2>
+          <h2 data-t="noAppTitle">모지또가 없다면</h2>
           <ol id="steps-android" hidden>
             <li data-t="a1">Google Play에서 모지또를 받아요.</li>
             <li data-t="a2">받은 뒤 모지또를 열면 초대장이 이어져요.</li>
@@ -125,7 +176,7 @@
           <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받은 뒤, 칵테일 라운지 › 친구 추가에 함께 받은 초대 코드를 넣어 주세요.</p>
           <p id="steps-desktop" hidden data-t="desktop">폰에서 이 링크를 열어 주세요.</p>
           <p class="note" id="fallback" hidden data-t="fallback">초대장이 이어지지 않으면 이 쪽의 링크를 복사해 칵테일 라운지 › 친구 추가에 붙여 넣거나, 함께 받은 초대 코드를 넣어 주세요.</p>
-          <p class="note" data-t="expiry">초대장은 보낸 날부터 7일 동안 쓸 수 있어요. 칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
+          <p class="note" data-t="loginNote">칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
         </section>
       </main>
       <footer>
@@ -137,6 +188,7 @@
         var TEXT = {
           ko: {},
           en: {
+            eyebrow: "In the Cocktail Lounge", headline: "Your friend is waiting for you", cardTitle: "Let’s Cheers together", cardSub: "Open it in Mojitto and you become friends right away", validFor: "Valid for 7 days", loginNote: "The Cocktail Lounge is available after signing in with Kakao, Google or Apple.", expiredHeadline: "Your friend stepped away", leftFmt: "{t} left", expiredLeft: "Expired",
             left: "Time left on this invitation",
             day: "d",
             expiredTitle: "This invitation has expired",
@@ -157,6 +209,7 @@
             brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
           },
           ja: {
+            eyebrow: "カクテルラウンジで", headline: "友だちが待っています", cardTitle: "一緒にCheersしよう", cardSub: "モジットで開くと、すぐに友だちになれます", validFor: "7日間使えます", loginNote: "カクテルラウンジはカカオ・Google・Appleでログインすると使えます。", expiredHeadline: "友だちは席を外しました", leftFmt: "残り {t}", expiredLeft: "期限切れ",
             left: "招待状の残り時間",
             day: "日",
             expiredTitle: "期限が切れた招待状です",
@@ -177,6 +230,7 @@
             brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
           },
           "zh-Hans": {
+            eyebrow: "在鸡尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中打开，就能马上成为好友", validFor: "7 天内有效", loginNote: "鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。", expiredHeadline: "朋友已经离开了", leftFmt: "剩余 {t}", expiredLeft: "已过期",
             left: "邀请函剩余时间",
             day: "天",
             expiredTitle: "这张邀请函已过期",
@@ -197,6 +251,7 @@
             brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
           },
           "zh-Hant": {
+            eyebrow: "在雞尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中開啟，就能馬上成為好友", validFor: "7 天內有效", loginNote: "雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。", expiredHeadline: "朋友已經離開了", leftFmt: "剩餘 {t}", expiredLeft: "已過期",
             left: "邀請函剩餘時間",
             day: "天",
             expiredTitle: "這張邀請函已過期",
@@ -219,6 +274,9 @@
         };
         var KO_EXTRA = {
           day: "일",
+          leftFmt: "{t} 남음",
+          expiredLeft: "기한 지남",
+          expiredHeadline: "친구가 자리를 비웠어요",
           expiredTitle: "기한이 지난 초대장이에요",
           expiredLead: "친구에게 새 링크를 부탁해 주세요.",
           copied: "복사했어요",
@@ -331,26 +389,30 @@
 
         function pad(n) { return (n < 10 ? "0" : "") + n; }
         function startCountdown(expiresAt) {
-          var box = $("countdown"), time = $("time");
+          var box = $("left");
           function tick() {
             var left = Math.floor((expiresAt - Date.now()) / 1000);
             if (left <= 0) { expire(); return false; }
             var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
-            time.textContent = (d > 0 ? d + t("day", KO_EXTRA.day) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+            var clock = (d > 0 ? d + t("day", KO_EXTRA.day) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(sec);
+            box.textContent = t("leftFmt", KO_EXTRA.leftFmt).replace("{t}", clock);
             box.classList.toggle("soon", left < 86400);
             return true;
           }
-          box.classList.add("on");
           if (!tick()) return;
           var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
         }
 
         // 기한이 지났다 — 열기·복사·'이어져요' 안내는 쓸모가 없다. 앱이 없는 사람에게 스토어 버튼만 남긴다(모지또는 그대로 써 볼 수 있다).
         function expire() {
-          $("countdown").hidden = true;
-          $("howto").hidden = true;
-          $("title").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
+          $("ticket").classList.add("expired");
+          $("scene").classList.add("expired");
+          $("left").classList.remove("soon");
+          $("left").textContent = t("expiredLeft", KO_EXTRA.expiredLeft);
+          $("headline").textContent = t("expiredHeadline", KO_EXTRA.expiredHeadline);
+          $("cardTitle").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
           $("lead").textContent = t("expiredLead", KO_EXTRA.expiredLead);
+          $("howto").hidden = true;
           $("open").hidden = true;
           $("copy").hidden = true;
           $("fallback").hidden = true;
