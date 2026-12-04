@@ -52,50 +52,64 @@
       .top img { height: 18px; display: block; }
       main { flex: 1; display: flex; flex-direction: column; align-items: center; }
 
-      /* ── 위: 라운지 장면 — 친구 모지또가 잔을 들고 기다린다(라운지 홈 카드처럼 결 있는 색 바탕 · 잔은 바닥에 선다) */
+      /* ── 라운지 카드 한 장 = 위 장면 + 아래 정보 카드(앱 라운지 홈 Cheers 뒤 화면과 같은 짜임) */
+      .lounge { width: 100%; border-radius: 20px; overflow: hidden; background: #1c1c1c; }
+
+      /* 위 장면 — 크기는 앱 CheersCardScene 비율(판 폭 W 대비)을 그대로 옮겼다:
+         잔 높이 0.32W · 모지또 몸통 폭 0.17W · 두 잔 액체 칸 사이 0.075W · 모지또와 잔 사이 0.05W. 1cqw = W 의 1% */
       .scene {
-        position: relative; width: 100%; height: 300px; border-radius: 20px; overflow: hidden; isolation: isolate;
+        position: relative; width: 100%; aspect-ratio: 806 / 820; overflow: hidden; isolation: isolate; container-type: inline-size;
+        background: #5d4b4b;
+      }
+      .scene::before { /* 감정 액체 벽 — 흐릿하게 섞인 두세 빛깔(앱 라운지 배경처럼) */
+        content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px);
         background:
-          radial-gradient(60% 55% at 28% 30%, color-mix(in srgb, var(--drink) 55%, transparent), transparent 70%),
-          radial-gradient(55% 60% at 78% 62%, rgba(222, 110, 150, 0.45), transparent 70%),
-          radial-gradient(80% 70% at 50% 100%, rgba(60, 40, 30, 0.6), transparent 70%),
-          #3a3a32;
+          radial-gradient(42% 30% at 30% 22%, color-mix(in srgb, var(--drink) 38%, #4a4a2a), transparent 72%),
+          radial-gradient(50% 40% at 78% 45%, #8e4f74, transparent 70%),
+          radial-gradient(45% 35% at 22% 62%, #6d5a3c, transparent 70%),
+          radial-gradient(70% 40% at 60% 95%, #8f6464, transparent 70%),
+          #6a5050;
       }
       .scene::after { /* 결(그레인) */
-        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      .scene .eyebrow { position: absolute; left: 0; right: 0; top: 34%; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-      .scene .headline { position: absolute; left: 16px; right: 16px; top: calc(34% + 20px); font-size: 24px; font-weight: 700; line-height: 1.3; }
-      .row { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
-      /* 모지또 판(540×436)은 몸통 둘레가 비어 있다 — 바닥 여백만큼 내려 잔과 같은 바닥에 세운다 */
-      .mascot { position: relative; width: 120px; aspect-ratio: 540 / 436; margin-bottom: -10px; }
+      .scene .words { position: absolute; left: 16px; right: 16px; top: 44%; transform: translateY(-50%); }
+      .scene .eyebrow { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+      .scene .headline { margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.3; }
+      /* 모지또 판 540×436 — 몸통은 x 117~420 · 아래 끝 391(그 아래는 빈 칸). 몸통 폭 17cqw → 판 폭 30.3cqw */
+      .mascot { position: absolute; bottom: -2.5cqw; width: 30.3cqw; aspect-ratio: 540 / 436; }
       .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .glass { width: 46px; height: 75px; display: block; margin-bottom: 2px; }
-      .seat { margin-left: 22px; opacity: 0.32; }
-      .scene.expired .mascot, .scene.expired .glass:not(.seat) { visibility: hidden; } /* 기한 지남 = 친구가 자리를 비웠다 */
+      .mascot.friend { left: 8cqw; transform: scaleX(-1); } /* 친구는 왼쪽 · 안쪽(오른쪽)을 본다 — 앱도 친구 쪽을 뒤집는다 */
+      .glass { position: absolute; bottom: 0; height: 32cqw; width: 19.6cqw; display: block; }
+      .glass.friend { left: 32.1cqw; }
+      .glass.seat { left: 49.2cqw; opacity: 0.28; } /* 내 자리 — 아직 빈 잔 */
+      .scene.expired .mascot, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 친구가 자리를 비웠다 */
 
-      /* ── 아래: 초대장 카드(라운지 정보 카드 + 표 자르는 선) */
+      /* 아래 정보 카드 — 라운지 칵테일 카드(이름 → 큰 글 → 줄 → 날짜·남은 시간) + 표 자르는 점선과 양옆 홈 */
       .ticket {
-        position: relative; width: 100%; margin-top: 12px; border-radius: 16px; background: var(--card); text-align: left;
-        -webkit-mask: radial-gradient(circle 10px at 0 calc(100% - 52px), transparent 98%, #000) left / 51% 100% no-repeat,
-                      radial-gradient(circle 10px at 100% calc(100% - 52px), transparent 98%, #000) right / 51% 100% no-repeat;
-                mask: radial-gradient(circle 10px at 0 calc(100% - 52px), transparent 98%, #000) left / 51% 100% no-repeat,
-                      radial-gradient(circle 10px at 100% calc(100% - 52px), transparent 98%, #000) right / 51% 100% no-repeat;
+        position: relative; margin: 16px; border-radius: 14px; background: #2a2a2a; text-align: left;
+        -webkit-mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 8px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
+                mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+                      radial-gradient(circle 8px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
       }
-      .ticket .body { padding: 18px 20px 18px; }
-      .ticket .label { font-size: 13px; color: var(--faint); }
-      .ticket .title { margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.35; }
-      .ticket .sub { margin-top: 4px; font-size: 14px; color: var(--soft); }
+      .ticket .body { display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
+      .ticket .text { flex: 1; min-width: 0; }
+      .ticket .label { font-size: 12px; color: var(--faint); }
+      .ticket .title { margin-top: 2px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+      .ticket .sub { margin-top: 4px; font-size: 13px; color: var(--soft); line-height: 1.5; }
+      .ticket .mini { width: 28px; height: 46px; flex: none; }
       .ticket .foot {
-        height: 52px; margin: 0 20px; border-top: 1.5px dashed rgba(255, 255, 255, 0.16);
-        display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--faint);
+        height: 46px; margin: 0 18px; border-top: 1.5px dashed rgba(255, 255, 255, 0.14);
+        display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--faint);
       }
       .ticket .left { color: var(--soft); font-variant-numeric: tabular-nums; }
       .ticket .left.soon { color: #ff8a65; }
       .ticket.expired .title, .ticket.expired .left { color: var(--faint); }
+      .ticket.expired .mini { opacity: 0.28; }
 
-      .actions { width: 100%; margin-top: 16px; display: grid; gap: 10px; }
+      .actions { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
       .btn {
         display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px;
         border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
@@ -132,29 +146,34 @@
     <div class="page">
       <div class="top"><a href="/" aria-label="Mojitto"><img src="/delete-account/logo.png" alt="Mojitto" /></a></div>
       <main>
-        <div class="scene" id="scene">
-          <div class="eyebrow" data-t="eyebrow">칵테일 라운지에서</div>
-          <div class="headline" id="headline" data-t="headline">친구가 기다리고 있어요</div>
-          <div class="row">
-            <div class="mascot" id="mascot" role="img" aria-label="Mojitto">
+        <div class="lounge">
+          <div class="scene" id="scene">
+            <div class="words">
+              <div class="eyebrow" data-t="eyebrow">칵테일 라운지에서</div>
+              <div class="headline" id="headline" data-t="headline">친구가 기다리고 있어요</div>
+            </div>
+            <div class="mascot friend" id="mascot" role="img" aria-label="Mojitto">
               <img src="mojitto/BASE.png" alt="" />
               <img src="mojitto/EYE_BASIC.png" alt="" />
               <img src="mojitto/MOUTH_BASIC.png" alt="" />
             </div>
-            <svg class="glass" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
+            <svg class="glass friend" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
             <svg class="glass seat" aria-hidden="true"><use href="#glass-b" fill="transparent" /></svg>
           </div>
-        </div>
 
-        <div class="ticket" id="ticket">
-          <div class="body">
-            <div class="label" data-t="title">칵테일 라운지 초대장</div>
-            <div class="title" id="cardTitle" data-t="cardTitle">같이 Cheers 해요</div>
-            <div class="sub" id="lead" data-t="cardSub">모지또에서 열면 바로 친구가 돼요</div>
-          </div>
-          <div class="foot">
-            <span data-t="validFor">7일 동안 쓸 수 있어요</span>
-            <span class="left" id="left"></span>
+          <div class="ticket" id="ticket">
+            <div class="body">
+              <div class="text">
+                <div class="label" data-t="title">칵테일 라운지 초대장</div>
+                <div class="title" id="cardTitle" data-t="cardTitle">같이 Cheers 해요</div>
+                <div class="sub" id="lead" data-t="cardSub">모지또에서 열면 바로 친구가 돼요</div>
+              </div>
+              <svg class="mini" viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
+            </div>
+            <div class="foot">
+              <span data-t="validFor">7일 동안 쓸 수 있어요</span>
+              <span class="left" id="left"></span>
+            </div>
           </div>
         </div>
 
