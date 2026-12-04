@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>칵테일 라운지 초대장 | 모지또</title>
+    <meta name="description" content="친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요." />
+    <!-- 초대장은 사람마다 다른 주소라 검색에 올리지 않는다 -->
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="모지또" />
+    <meta property="og:title" content="모지또 칵테일 라운지 초대장" />
+    <meta property="og:description" content="모지또에서 열면 바로 친구가 돼요. 같이 Cheers 해요!" />
+    <meta property="og:image" content="https://mojitto.bar/ogimg.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+    <!--
+      칵테일 라운지 초대장(2026-12-04, 빅터 '7일 초대장, 바로 친구').
+      주소 = https://mojitto.bar/invite/#<토큰>  — 토큰은 '#' 뒤라 이 서버(깃허브 페이지)로 보내지지 않는다(접속 기록에 안 남음).
+      · 앱이 깔린 안드로이드는 App Links(/.well-known/assetlinks.json)로 이 쪽을 거치지 않고 바로 앱이 열린다.
+        카카오톡 안 브라우저처럼 App Links 가 안 도는 곳에서 이 쪽이 뜨면 '모지또에서 열기'가 intent:// 로 앱을 연다.
+      · 앱이 없는 안드로이드는 Play 링크에 referrer=lounge_invite=<토큰> 을 실어 보낸다 — 설치 뒤 앱이 Install Referrer 로 받는다.
+      · 아이폰 앱은 아직 링크를 모른다 → 함께 받은 초대 코드로 안내(아이폰 이식 때 이 쪽도 함께 바꾼다).
+      🚨 토큰 글자표·길이는 서버 lounge/invite.py(LINK_ALPHABET·LINK_LENGTH)와 같다.
+    -->
+    <style>
+      :root {
+        --ground: #0c0c0c;
+        --ink: #ffffff;
+        --soft: rgba(255, 255, 255, 0.68);
+        --faint: rgba(255, 255, 255, 0.42);
+        --line: rgba(255, 255, 255, 0.12);
+        --card: rgba(255, 255, 255, 0.05);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--ground);
+        color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+          "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "PingFang SC", "Malgun Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-text-size-adjust: 100%;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      a { color: inherit; text-underline-offset: 3px; }
+      .page { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; }
+      .top { height: 64px; display: flex; align-items: center; }
+      .top img { height: 20px; display: block; }
+      main { flex: 1; padding-top: 28px; }
+      .icon { width: 88px; height: 88px; border-radius: 22px; display: block; }
+      h1 { margin-top: 24px; font-size: 26px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+      .lead { margin-top: 12px; color: var(--soft); }
+      .actions { margin-top: 28px; display: grid; gap: 10px; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px;
+        border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      }
+      .btn.primary { background: var(--ink); color: #111; border-color: var(--ink); }
+      .btn:active { opacity: 0.8; }
+      .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+      h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+      p, li { color: var(--soft); }
+      ol { padding-left: 22px; display: grid; gap: 6px; }
+      .ui { color: var(--ink); font-weight: 600; }
+      .note { margin-top: 12px; font-size: 14px; color: var(--faint); }
+      [hidden] { display: none !important; }
+      footer { padding-top: 32px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
+      footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="top"><a href="/" aria-label="Mojitto"><img src="/delete-account/logo.png" alt="Mojitto" /></a></div>
+      <main>
+        <img class="icon" src="/favicon.png" alt="" />
+        <h1 data-t="title">칵테일 라운지 초대장</h1>
+        <p class="lead" id="lead" data-t="lead">친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요.</p>
+
+        <div class="actions" id="actions">
+          <a class="btn primary" id="open" href="#" hidden data-t="open">모지또에서 열기</a>
+          <div class="stores">
+            <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=co.teamblender.mojitto">Google Play</a>
+            <a class="btn" id="appstore" href="https://apps.apple.com/app/id1631717082">App Store</a>
+          </div>
+          <button class="btn" id="copy" type="button" hidden data-t="copy">초대장 링크 복사</button>
+        </div>
+
+        <section id="howto">
+          <h2 data-t="noAppTitle">모지또가 없다면</h2>
+          <ol id="steps-android" hidden>
+            <li data-t="a1">Google Play에서 모지또를 받아요.</li>
+            <li data-t="a2">받은 뒤 모지또를 열면 초대장이 이어져요.</li>
+          </ol>
+          <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받은 뒤, 칵테일 라운지 › 친구 추가에 함께 받은 초대 코드를 넣어 주세요.</p>
+          <p id="steps-desktop" hidden data-t="desktop">폰에서 이 링크를 열어 주세요.</p>
+          <p class="note" id="fallback" hidden data-t="fallback">초대장이 이어지지 않으면 이 쪽의 링크를 복사해 칵테일 라운지 › 친구 추가에 붙여 넣거나, 함께 받은 초대 코드를 넣어 주세요.</p>
+          <p class="note" data-t="expiry">초대장은 보낸 날부터 7일 동안 쓸 수 있어요. 칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
+        </section>
+      </main>
+      <footer>
+        <span data-t="brand">모지또</span> · <a href="/#/privacy" data-t="privacy">개인정보처리방침</a> · <a href="/terms/" data-t="terms">이용약관</a>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var TEXT = {
+          ko: {},
+          en: {
+            title: "Cocktail Lounge invitation",
+            lead: "A friend invited you to the Mojitto Cocktail Lounge. Open it in Mojitto and you become friends right away.",
+            open: "Open in Mojitto",
+            copy: "Copy invitation link",
+            copied: "Copied",
+            noAppTitle: "Don’t have Mojitto?",
+            a1: "Get Mojitto on Google Play.",
+            a2: "Open Mojitto after installing, and the invitation carries over.",
+            ios: "Get Mojitto on the App Store, then enter the invite code you received in Cocktail Lounge › Add friend.",
+            desktop: "Please open this link on your phone.",
+            fallback: "If the invitation doesn’t carry over, copy the link on this page and paste it in Cocktail Lounge › Add friend, or enter the invite code you received.",
+            expiry: "An invitation works for 7 days from the day it was sent. The Cocktail Lounge is available after signing in with Kakao, Google or Apple.",
+            invalidLead: "This invitation link doesn’t look right. Tap the link you received again, or ask your friend for a new one.",
+            brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
+          },
+          ja: {
+            title: "カクテルラウンジへの招待状",
+            lead: "友だちがモジットのカクテルラウンジに招待しています。モジットで開くと、すぐに友だちになれます。",
+            open: "モジットで開く",
+            copy: "招待リンクをコピー",
+            copied: "コピーしました",
+            noAppTitle: "モジットをお持ちでない方",
+            a1: "Google Playでモジットをダウンロードしてね。",
+            a2: "インストール後にモジットを開くと、招待状が引き継がれます。",
+            ios: "App Storeでモジットをダウンロードして、カクテルラウンジ › 友だち追加で一緒に届いた招待コードを入力してね。",
+            desktop: "このリンクはスマホで開いてね。",
+            fallback: "招待状が引き継がれないときは、このページのリンクをコピーしてカクテルラウンジ › 友だち追加に貼り付けるか、一緒に届いた招待コードを入力してね。",
+            expiry: "招待状は送った日から7日間使えます。カクテルラウンジはカカオ・Google・Appleでログインすると使えます。",
+            invalidLead: "招待リンクが正しくないようです。届いたリンクをもう一度タップするか、友だちに新しいリンクをお願いしてね。",
+            brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
+          },
+          "zh-Hans": {
+            title: "鸡尾酒酒廊邀请函",
+            lead: "朋友邀请你来魔吉多的鸡尾酒酒廊。在魔吉多中打开，就能马上成为好友。",
+            open: "在魔吉多中打开",
+            copy: "复制邀请链接",
+            copied: "已复制",
+            noAppTitle: "还没有魔吉多？",
+            a1: "在 Google Play 下载魔吉多。",
+            a2: "安装后打开魔吉多，邀请函会自动接上。",
+            ios: "在 App Store 下载魔吉多后，请在 鸡尾酒酒廊 › 添加好友 中输入一起收到的邀请码。",
+            desktop: "请在手机上打开这个链接。",
+            fallback: "如果邀请函没有接上，请复制本页的链接，粘贴到 鸡尾酒酒廊 › 添加好友，或输入一起收到的邀请码。",
+            expiry: "邀请函自发送之日起 7 天内有效。鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。",
+            invalidLead: "这个邀请链接好像不对。请再点一次收到的链接，或请朋友发一个新的链接。",
+            brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
+          },
+          "zh-Hant": {
+            title: "雞尾酒酒廊邀請函",
+            lead: "朋友邀請你來魔吉多的雞尾酒酒廊。在魔吉多中開啟，就能馬上成為好友。",
+            open: "在魔吉多中開啟",
+            copy: "複製邀請連結",
+            copied: "已複製",
+            noAppTitle: "還沒有魔吉多？",
+            a1: "在 Google Play 下載魔吉多。",
+            a2: "安裝後開啟魔吉多，邀請函會自動接上。",
+            ios: "在 App Store 下載魔吉多後，請在 雞尾酒酒廊 › 新增好友 中輸入一起收到的邀請碼。",
+            desktop: "請在手機上開啟這個連結。",
+            fallback: "如果邀請函沒有接上，請複製本頁的連結，貼到 雞尾酒酒廊 › 新增好友，或輸入一起收到的邀請碼。",
+            expiry: "邀請函自寄出之日起 7 天內有效。雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。",
+            invalidLead: "這個邀請連結好像不對。請再點一次收到的連結，或請朋友傳一個新的連結。",
+            brand: "魔吉多", privacy: "隱私權政策", terms: "使用條款"
+          }
+        };
+        var KO_EXTRA = {
+          copied: "복사했어요",
+          invalidLead: "초대장 주소가 올바르지 않아요. 받은 링크를 다시 눌러 보거나, 친구에게 새 링크를 부탁해 주세요."
+        };
+
+        function pickLang() {
+          var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ko"]);
+          for (var i = 0; i < list.length; i++) {
+            var l = String(list[i]).toLowerCase();
+            if (l.indexOf("ko") === 0) return "ko";
+            if (l.indexOf("ja") === 0) return "ja";
+            if (l.indexOf("zh") === 0) {
+              return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
+            }
+            if (l.indexOf("en") === 0) return "en";
+          }
+          return "en";
+        }
+        var lang = pickLang();
+        var T = lang === "ko" ? KO_EXTRA : TEXT[lang];
+        if (lang !== "ko") {
+          document.documentElement.lang = lang;
+          document.title = T.title + " | " + T.brand;
+          var nodes = document.querySelectorAll("[data-t]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-t");
+            if (T[key]) nodes[i].textContent = T[key];
+          }
+        }
+        function t(key, fallback) { return (T && T[key]) || fallback; }
+
+        // 🚨 서버 lounge/invite.py 와 같은 글자표·길이. 소문자로 내리는 것 말고는 고치지 않는다.
+        var ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
+        function readToken() {
+          var raw = location.hash.replace(/^#/, "");
+          try { raw = decodeURIComponent(raw); } catch (e) {}
+          raw = raw.trim().toLowerCase().replace(/^t=/, "");
+          if (raw.length !== 20) return null;
+          for (var i = 0; i < raw.length; i++) if (ALPHABET.indexOf(raw[i]) < 0) return null;
+          return raw;
+        }
+
+        var ua = navigator.userAgent || "";
+        var isAndroid = /android/i.test(ua);
+        var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var token = readToken();
+        var $ = function (id) { return document.getElementById(id); };
+
+        var PLAY = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto";
+        var link = "https://mojitto.bar/invite/#" + (token || "");
+
+        if (!token) {
+          $("lead").textContent = t("invalidLead", KO_EXTRA.invalidLead);
+          $("steps-desktop").hidden = true;
+          return;
+        }
+
+        // 설치 뒤 앱이 Install Referrer 로 토큰을 받는다(안드 LoungeInviteReferrer 와 같은 키)
+        var playWithReferrer = PLAY + "&referrer=" + encodeURIComponent("lounge_invite=" + token);
+        $("play").href = playWithReferrer;
+
+        if (isAndroid) {
+          // App Links 가 안 도는 곳(카카오톡 안 브라우저 등)에서도 앱을 연다. 앱이 없으면 Play(토큰 실은 주소)로 간다.
+          $("open").href = "intent://invite?t=" + token +
+            "#Intent;scheme=mojitto;package=co.teamblender.mojitto;S.browser_fallback_url=" +
+            encodeURIComponent(playWithReferrer) + ";end";
+          $("open").hidden = false;
+          $("appstore").hidden = true;
+          $("play").parentNode.style.gridTemplateColumns = "1fr";
+          $("steps-android").hidden = false;
+          $("fallback").hidden = false;
+          $("copy").hidden = false;
+        } else if (isIOS) {
+          $("play").hidden = true;
+          $("appstore").parentNode.style.gridTemplateColumns = "1fr";
+          $("steps-ios").hidden = false;
+        } else {
+          $("steps-desktop").hidden = false;
+        }
+
+        $("copy").addEventListener("click", function () {
+          var done = function () {
+            var b = $("copy");
+            b.textContent = t("copied", KO_EXTRA.copied);
+            setTimeout(function () { b.textContent = lang === "ko" ? "초대장 링크 복사" : T.copy; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(done, function () {});
+          } else {
+            var area = document.createElement("textarea");
+            area.value = link; document.body.appendChild(area); area.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(area);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

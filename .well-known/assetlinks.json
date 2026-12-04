@@ -1,0 +1,33 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.teamblender.mojitto",
+      "sha256_cert_fingerprints": [
+        "2E:B6:E1:FA:93:A1:C0:65:A1:8A:36:0F:13:FD:FF:ED:46:64:0D:9F:4E:23:01:46:B0:07:FC:C7:65:58:9F:EC",
+        "B2:45:C4:D8:7F:BE:91:8F:3B:D9:A1:7B:9A:C7:57:04:F2:97:E8:F6:D9:09:64:11:8D:1A:AF:7B:38:BB:8C:8F"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.teamblender.mojitto.debug",
+      "sha256_cert_fingerprints": [
+        "B2:45:C4:D8:7F:BE:91:8F:3B:D9:A1:7B:9A:C7:57:04:F2:97:E8:F6:D9:09:64:11:8D:1A:AF:7B:38:BB:8C:8F"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.teamblender.mojitto.lounge",
+      "sha256_cert_fingerprints": [
+        "B2:45:C4:D8:7F:BE:91:8F:3B:D9:A1:7B:9A:C7:57:04:F2:97:E8:F6:D9:09:64:11:8D:1A:AF:7B:38:BB:8C:8F"
+      ]
+    }
+  }
+]
