@@ -74,17 +74,32 @@
         content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      .scene .words { position: absolute; left: 16px; right: 16px; top: 44%; transform: translateY(-50%); }
+      .scene .words { position: absolute; left: 16px; right: 16px; top: 40%; transform: translateY(-50%); transition: opacity 0.3s; }
+      .scene .words.fade { opacity: 0; }
       .scene .eyebrow { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-      .scene .headline { margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.3; }
+      .scene .headline { margin-top: 2px; font-size: 24px; font-weight: 700; line-height: 1.32; white-space: pre-line; }
+      .scene .hint { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
       /* 모지또 판 540×436 — 몸통은 x 117~420 · 아래 끝 391(그 아래는 빈 칸). 몸통 폭 17cqw → 판 폭 30.3cqw */
       .mascot { position: absolute; bottom: -2.5cqw; width: 30.3cqw; aspect-ratio: 540 / 436; }
       .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .mascot.friend { left: 8cqw; transform: scaleX(-1); } /* 친구는 왼쪽 · 안쪽(오른쪽)을 본다 — 앱도 친구 쪽을 뒤집는다 */
-      .glass { position: absolute; bottom: 0; height: 32cqw; width: 19.6cqw; display: block; }
+      .mascot.friend { left: 8cqw; transform: scaleX(-1); } /* 보낸 사람은 왼쪽 · 안쪽(오른쪽)을 본다 — 앱도 친구 쪽을 뒤집는다 */
+      .mascot.me { left: 61.7cqw; opacity: 0; } /* Cheers 뒤 내 모지또가 오른쪽에 들어선다(앱 Cheers 뒤 장면과 같은 자리) */
+      .mascot.me.in { animation: hop 0.56s cubic-bezier(0.3, 0.9, 0.4, 1) forwards; }
+      @keyframes hop { 0% { opacity: 0; transform: translateY(2cqw); } 45% { opacity: 1; transform: translateY(-3.2cqw); } 100% { opacity: 1; transform: none; } }
+      .glass { position: absolute; bottom: 0; height: 32cqw; width: 19.6cqw; display: block; transform-origin: 50% 100%; }
+      .glass svg { width: 100%; height: 100%; display: block; }
       .glass.friend { left: 32.1cqw; }
-      .glass.seat { left: 49.2cqw; opacity: 0.28; } /* 내 자리 — 아직 빈 잔 */
-      .scene.expired .mascot, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 친구가 자리를 비웠다 */
+      /* 내 잔 — 끌어서 보낸 사람 잔에 부딪힌다(누르기만 해도 된다). 처음엔 가끔 그쪽으로 고개를 까딱여 끌 방향을 알린다 */
+      .glass.mine { left: 49.2cqw; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
+      .glass.mine.dragging { cursor: grabbing; }
+      .glass.mine:focus-visible svg { filter: drop-shadow(0 0 3px #fff); }
+      .glass.mine.idle svg { animation: nudge 3.4s ease-in-out 1.2s infinite; transform-origin: 50% 100%; }
+      @keyframes nudge { 0%, 70%, 100% { transform: none; } 78% { transform: translateX(-1.2cqw) rotate(-5deg); } 86% { transform: none; } 92% { transform: translateX(-0.8cqw) rotate(-3deg); } }
+      .drop { position: absolute; border-radius: 50%; pointer-events: none; }
+      .scene.expired .mascot, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 보낸 사람이 자리를 비웠다 */
+      .scene.expired .glass.mine { opacity: 0.28; pointer-events: none; }
+      .scene.expired .glass.mine svg { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .glass.mine.idle svg { animation: none; } }
 
       /* 아래 정보 카드 — 라운지 칵테일 카드(이름 → 큰 글 → 줄 → 날짜·남은 시간) + 표 자르는 점선과 양옆 홈 */
       .ticket {
@@ -148,17 +163,24 @@
       <main>
         <div class="lounge">
           <div class="scene" id="scene">
-            <div class="words">
-              <div class="eyebrow" data-t="eyebrow">칵테일 라운지에서</div>
-              <div class="headline" id="headline" data-t="headline">친구가 기다리고 있어요</div>
+            <div class="words" id="words">
+              <div class="eyebrow" id="eyebrow">칵테일 라운지에서</div>
+              <div class="headline" id="headline">모지또에서 친구와
+Cheers를 해 보세요</div>
+              <div class="hint" id="hint">내 잔을 친구의 잔에 부딪혀 보세요</div>
             </div>
             <div class="mascot friend" id="mascot" role="img" aria-label="Mojitto">
               <img src="mojitto/BASE.png" alt="" />
               <img src="mojitto/EYE_BASIC.png" alt="" />
               <img src="mojitto/MOUTH_BASIC.png" alt="" />
             </div>
-            <svg class="glass friend" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
-            <svg class="glass seat" aria-hidden="true"><use href="#glass-b" fill="transparent" /></svg>
+            <div class="mascot me" id="meMascot" aria-hidden="true">
+              <img src="mojitto/BASE.png" alt="" />
+              <img src="mojitto/EYE_BASIC.png" alt="" />
+              <img src="mojitto/MOUTH_BASIC.png" alt="" />
+            </div>
+            <div class="glass friend" id="friendGlass" aria-hidden="true"><svg viewBox="0 0 71 116"><use href="#glass-b" fill="var(--drink)" /></svg></div>
+            <div class="glass mine idle" id="mine" role="button" tabindex="0"><svg viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="rgba(255,255,255,0.16)" /></svg></div>
           </div>
 
           <div class="ticket" id="ticket">
@@ -166,7 +188,7 @@
               <div class="text">
                 <div class="label" data-t="title">칵테일 라운지 초대장</div>
                 <div class="title" id="cardTitle" data-t="cardTitle">같이 Cheers 해요</div>
-                <div class="sub" id="lead" data-t="cardSub">모지또에서 열면 바로 친구가 돼요</div>
+                <div class="sub" id="lead">모지또에서 열면 바로 친구가 돼요</div>
               </div>
               <svg class="mini" viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
             </div>
@@ -327,6 +349,182 @@
           }
         }
         function t(key, fallback) { return (T && T[key]) || fallback; }
+        var $ = function (id) { return document.getElementById(id); };
+
+        // ── 보낸 사람 닉네임이 들어가는 문구(빅터 12-04 '친구라 하지 말고 닉네임으로') ─────────────
+        // {n} = 닉네임 · 한국어만 조사를 받침에 맞춘다: {n와} → 와/과 · {n이} → 가/이. 닉네임을 모르면 '친구'(그 언어 말).
+        var NAMED = {
+          ko: {
+            fallback: "친구",
+            eyebrow: "칵테일 라운지에서", headline: "모지또에서 {n와}\nCheers를 해 보세요", hint: "내 잔을 {n}의 잔에 부딪혀 보세요",
+            doneEyebrow: "{n}, 나의", doneHeadline: "첫 Cheers", doneHint: "모지또에서 열면 진짜 Cheers가 돼요",
+            cardSub: "모지또에서 열면 {n와} 바로 친구가 돼요",
+            expiredHeadline: "{n이} 자리를 비웠어요", expiredLead: "{n}에게 새 링크를 부탁해 주세요."
+          },
+          en: {
+            fallback: "your friend",
+            eyebrow: "In the Cocktail Lounge", headline: "Cheers with {n}\nin Mojitto", hint: "Clink your glass with {n}’s glass",
+            doneEyebrow: "{n} & me", doneHeadline: "First Cheers", doneHint: "Open Mojitto to make it a real Cheers",
+            cardSub: "Open it in Mojitto and you and {n} become friends right away",
+            expiredHeadline: "{n} stepped away", expiredLead: "Ask {n} for a new link."
+          },
+          ja: {
+            fallback: "友だち",
+            eyebrow: "カクテルラウンジで", headline: "モジットで{n}と\nCheersしてみよう", hint: "わたしのグラスを{n}のグラスに合わせてみて",
+            doneEyebrow: "{n}とわたしの", doneHeadline: "はじめての Cheers", doneHint: "モジットで開くと本当の Cheers になります",
+            cardSub: "モジットで開くと、すぐに{n}と友だちになれます",
+            expiredHeadline: "{n}は席を外しました", expiredLead: "{n}に新しいリンクをお願いしてね。"
+          },
+          "zh-Hans": {
+            fallback: "朋友",
+            eyebrow: "在鸡尾酒酒廊", headline: "在魔吉多和{n}\n一起 Cheers 吧", hint: "把你的酒杯碰一碰{n}的酒杯吧",
+            doneEyebrow: "{n}和我的", doneHeadline: "第一次 Cheers", doneHint: "在魔吉多中打开，就是真正的 Cheers",
+            cardSub: "在魔吉多中打开，就能马上和{n}成为好友",
+            expiredHeadline: "{n}已经离开了", expiredLead: "请{n}再发一个新的链接。"
+          },
+          "zh-Hant": {
+            fallback: "朋友",
+            eyebrow: "在雞尾酒酒廊", headline: "在魔吉多和{n}\n一起 Cheers 吧", hint: "把你的酒杯碰一碰{n}的酒杯吧",
+            doneEyebrow: "{n}和我的", doneHeadline: "第一次 Cheers", doneHint: "在魔吉多中開啟，就是真正的 Cheers",
+            cardSub: "在魔吉多中開啟，就能馬上和{n}成為好友",
+            expiredHeadline: "{n}已經離開了", expiredLead: "請{n}再傳一個新的連結。"
+          }
+        }[lang];
+        var nick = null; // 서버 초대장 엿보기가 주는 보낸 사람 닉네임(아직 없음 — 시안은 ?name=)
+
+        function hasBatchim(word) {
+          var c = word.charCodeAt(word.length - 1);
+          if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28 !== 0;
+          return "013678".indexOf(word[word.length - 1]) >= 0; // 숫자: 영·일·삼·육·칠·팔
+        }
+        function fill(tpl) {
+          var n = nick || NAMED.fallback;
+          return tpl.replace(/\{n(와|이)?\}/g, function (_, j) {
+            if (!j) return n;
+            var b = hasBatchim(n);
+            return n + (j === "와" ? (b ? "과" : "와") : (b ? "이" : "가"));
+          });
+        }
+        // 장면 글 세 줄 + 카드 설명 — 상태: wait(기다림) · done(Cheers 뒤) · expired(기한 지남)
+        var sceneState = "wait";
+        function renderScene() {
+          var k = sceneState === "done" ? ["doneEyebrow", "doneHeadline", "doneHint"]
+            : sceneState === "expired" ? ["eyebrow", "expiredHeadline", null] : ["eyebrow", "headline", "hint"];
+          $("eyebrow").textContent = fill(NAMED[k[0]]);
+          $("headline").textContent = fill(NAMED[k[1]]);
+          $("hint").textContent = k[2] ? fill(NAMED[k[2]]) : "";
+          $("hint").hidden = !k[2];
+          $("mine").setAttribute("aria-label", fill(NAMED.hint));
+          if (sceneState === "expired") $("lead").textContent = fill(NAMED.expiredLead);
+          else $("lead").textContent = fill(NAMED.cardSub);
+        }
+
+        // ── Cheers 체험: 내 잔을 끌어 보낸 사람 잔에 부딪힌다(누르거나 Enter 만 해도 된다) ──────────
+        // 움직임은 앱 LoungeCheersStage 를 줄여 옮겼다: 다가가며 들기(280ms) → 서로 기울여 짠(친구 11° · 나 13°) → 220ms 머문 뒤
+        // 출렁이며 제자리 → 내 모지또가 들어선다. 짠 순간 소리(앱 lounge_clink)·진동·방울(앱 FAN -128°~-52°).
+        var scene = $("scene"), mine = $("mine"), friendGlass = $("friendGlass");
+        var clinkSound = null;
+        try { clinkSound = new Audio("clink.m4a"); clinkSound.preload = "auto"; } catch (e) {}
+        var busy = false, drag = null;
+        function cq() { return scene.clientWidth / 100; }
+        function liquid(el) { // 잔 그림(71×116) 안 음료 칸 — 화면 좌표
+          var r = el.getBoundingClientRect();
+          return { l: r.left + r.width * 16.7 / 71, r: r.left + r.width * 51.3 / 71, t: r.top + r.height * 38 / 116, b: r.top + r.height * 107 / 116 };
+        }
+        function touching() {
+          var a = liquid(mine), f = liquid(friendGlass);
+          var vert = Math.min(a.b, f.b) - Math.max(a.t, f.t);
+          return a.l <= f.r + cq() * 1.5 && a.r >= f.l && vert > (f.b - f.t) * 0.3;
+        }
+        function setT(el, x, y, deg, ms, ease) {
+          el.style.transition = ms ? "transform " + ms + "ms " + (ease || "cubic-bezier(0.2, 0.8, 0.2, 1)") : "none";
+          el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (deg || 0) + "deg)";
+        }
+        function drops() {
+          var u = cq(), sr = scene.getBoundingClientRect(), f = friendGlass.getBoundingClientRect(), m = mine.getBoundingClientRect();
+          var x0 = (f.right + m.left) / 2 - sr.left, y0 = f.top + f.height * 0.28 - sr.top;
+          var colors = [getComputedStyle(document.documentElement).getPropertyValue("--drink").trim() || "#b2e645", "#ffffff"];
+          var list = [];
+          for (var i = 0; i < 12; i++) {
+            var d = document.createElement("div");
+            var r = u * (1.1 + Math.random() * 0.7), a = (-128 + Math.random() * 76) * Math.PI / 180, v = u * 100 * (0.75 + Math.random() * 0.4);
+            d.className = "drop";
+            d.style.width = d.style.height = 2 * r + "px";
+            d.style.background = colors[i % 2];
+            scene.appendChild(d);
+            list.push({ el: d, x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: r });
+          }
+          var start = performance.now(), last = start;
+          (function step(now) {
+            var dt = Math.min(0.05, (now - last) / 1000), life = (now - start) / 950; last = now;
+            list.forEach(function (p) {
+              p.vy += u * 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+              p.el.style.transform = "translate(" + (p.x - p.r) + "px," + (p.y - p.r) + "px)";
+              p.el.style.opacity = String(Math.max(0, 1 - life));
+            });
+            if (life < 1) requestAnimationFrame(step); else list.forEach(function (p) { p.el.remove(); });
+          })(start);
+        }
+        function clink(fromX, fromY) {
+          if (busy || sceneState === "expired") return;
+          busy = true;
+          mine.classList.remove("idle", "dragging");
+          var u = cq();
+          setT(mine, fromX || 0, fromY || 0, 0, 0);
+          void mine.offsetWidth;
+          setT(friendGlass, 0, -3 * u, 11, 280);
+          setT(mine, -0.4 * u, -3 * u, -13, 280);
+          setTimeout(function () {
+            if (clinkSound) { try { clinkSound.currentTime = 0; var pr = clinkSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+            if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+            drops();
+          }, 280);
+          setTimeout(function () {
+            var spring = "cubic-bezier(0.34, 1.6, 0.5, 1)";
+            setT(friendGlass, 0, 0, 0, 520, spring);
+            setT(mine, 0, 0, 0, 520, spring);
+          }, 500);
+          setTimeout(function () {
+            if (sceneState !== "done") {
+              $("words").classList.add("fade");
+              setTimeout(function () { sceneState = "done"; renderScene(); $("words").classList.remove("fade"); }, 300);
+              $("meMascot").classList.add("in");
+            }
+            busy = false;
+          }, 900);
+        }
+        mine.addEventListener("pointerdown", function (e) {
+          if (busy || sceneState === "expired") return;
+          drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, moved: false };
+          try { mine.setPointerCapture(e.pointerId); } catch (err) {}
+          mine.classList.remove("idle");
+          mine.classList.add("dragging");
+          // 터치는 손을 뗄 때에야 '사용자 동작'이 돼 소리가 막힐 수 있다 — 누르는 순간 한 번 깨워 둔다
+          if (clinkSound) { try { clinkSound.muted = true; var pr = clinkSound.play(); if (pr && pr.then) pr.then(function () { clinkSound.pause(); clinkSound.muted = false; }, function () { clinkSound.muted = false; }); else clinkSound.muted = false; } catch (err) {} }
+        });
+        mine.addEventListener("pointermove", function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var u = cq(), sr = scene.getBoundingClientRect(), m0 = mine.offsetLeft, w = mine.offsetWidth, h = mine.offsetHeight;
+          drag.dx = Math.max(-m0, Math.min(scene.clientWidth - m0 - w, e.clientX - drag.x));
+          drag.dy = Math.max(-(scene.clientHeight - h), Math.min(0, e.clientY - drag.y));
+          if (Math.abs(drag.dx) + Math.abs(drag.dy) > 6) drag.moved = true;
+          var tilt = Math.max(-14, Math.min(14, (e.movementX || 0) * 0.6));
+          setT(mine, drag.dx, drag.dy, tilt, 0);
+          if (touching()) { var d = drag; drag = null; clink(d.dx, d.dy); }
+        });
+        function endDrag(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var d = drag; drag = null;
+          mine.classList.remove("dragging");
+          if (!d.moved) { clink(0, 0); return; } // 누르기만 했다 — 알아서 부딪힌다
+          setT(mine, 0, 0, 0, 420, "cubic-bezier(0.34, 1.5, 0.5, 1)"); // 못 닿았다 — 제자리로
+        }
+        mine.addEventListener("pointerup", endDrag);
+        mine.addEventListener("pointercancel", endDrag);
+        mine.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clink(0, 0); }
+        });
+        renderScene();
 
         // 🚨 서버 lounge/invite.py 와 같은 글자표·길이. 소문자로 내리는 것 말고는 고치지 않는다.
         var ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -343,7 +541,6 @@
         var isAndroid = /android/i.test(ua);
         var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
         var token = readToken();
-        var $ = function (id) { return document.getElementById(id); };
 
         var PLAY = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto";
         var link = "https://mojitto.bar/invite/#" + (token || "");
@@ -428,9 +625,9 @@
           $("scene").classList.add("expired");
           $("left").classList.remove("soon");
           $("left").textContent = t("expiredLeft", KO_EXTRA.expiredLeft);
-          $("headline").textContent = t("expiredHeadline", KO_EXTRA.expiredHeadline);
+          sceneState = "expired";
+          renderScene();
           $("cardTitle").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
-          $("lead").textContent = t("expiredLead", KO_EXTRA.expiredLead);
           $("howto").hidden = true;
           $("open").hidden = true;
           $("copy").hidden = true;
@@ -438,8 +635,9 @@
         }
 
         // 🚧 시안: 서버의 '초대장 엿보기'(로그인 없이 토큰 → 옷·기한만, 이름 없음)는 아직 없다.
-        //    그동안 ?preview=HEAD_ANTLER,EYE_RUDOLPH,BODY_SCARF&left=초 로 화면만 본다. 🚨 운영에 올리기 전에 이 미리보기를 걷을 것.
+        //    그동안 ?preview=HEAD_ANTLER,EYE_RUDOLPH,BODY_SCARF&left=초&name=닉네임 으로 화면만 본다. 🚨 운영에 올리기 전에 이 미리보기를 걷을 것.
         var q = new URLSearchParams(location.search);
+        if (q.has("name")) { nick = q.get("name").slice(0, 20); renderScene(); }
         if (q.has("preview") || q.has("left")) {
           dress((q.get("preview") || "").split(",").filter(Boolean));
           startCountdown(Date.now() + Number(q.get("left") || 7 * 86400) * 1000);
