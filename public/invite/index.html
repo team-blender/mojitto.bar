@@ -101,11 +101,10 @@
       .glass.mine.idle svg { animation: wobble 3s ease-in-out 0.6s infinite; transform-origin: 50% 100%; }
       @keyframes wobble {
         0%, 32%, 100% { transform: none; }
-        4% { transform: rotate(-8deg); }
-        10% { transform: rotate(7deg); }
-        16% { transform: rotate(-5deg); }
-        22% { transform: rotate(3deg); }
-        27% { transform: rotate(-1deg); }
+        5% { transform: rotate(-3.5deg); }
+        12% { transform: rotate(3deg); }
+        19% { transform: rotate(-1.8deg); }
+        26% { transform: rotate(0.8deg); }
       }
       .drop { position: absolute; border-radius: 50%; pointer-events: none; }
       .scene.expired .mascot.friend, .scene.expired .glass.friend { visibility: hidden; } /* 기한 지남 = 보낸 사람만 자리를 비웠다(나는 남는다) */
@@ -115,7 +114,9 @@
 
       /* 아래 정보 카드 — 라운지 칵테일 카드(이름 → 큰 글 → 줄 → 날짜·남은 시간) + 표 자르는 점선과 양옆 홈 */
       .ticket {
-        position: relative; margin: 16px; border-radius: 14px; background: #2a2a2a; text-align: left;
+        position: relative; display: block; margin: 16px; border-radius: 14px; background: #2a2a2a; text-align: left;
+        color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+        transition: transform 0.12s ease, background-color 0.12s ease;
         -webkit-mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
                       radial-gradient(circle 8px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
                 mask: radial-gradient(circle 8px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
@@ -132,6 +133,13 @@
         display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--faint);
       }
       .ticket .left { color: var(--soft); font-variant-numeric: tabular-nums; }
+      /* 누를 수 있다는 표시 — 앱 라운지 띠의 '라운지 들어가기 >'와 같은 흰 글 + 꺾쇠(ic_right_arrow) */
+      .ticket .go { display: inline-flex; align-items: center; gap: 1px; color: #fff; font-weight: 600; }
+      .ticket .go svg { width: 16px; height: 16px; }
+      a.ticket[href] { cursor: pointer; }
+      a.ticket[href]:hover { background: #303030; }
+      a.ticket[href]:active { transform: scale(0.98); background: #333; }
+      a.ticket:not([href]) .go { display: none; }
       .ticket .left.soon { color: #ff8a65; }
       .ticket.expired .title, .ticket.expired .left { color: var(--faint); }
       .ticket.expired .mini { opacity: 0.28; }
@@ -195,7 +203,7 @@ Cheers를 해 보세요</div>
             <div class="glass mine idle" id="mine" role="button" tabindex="0"><svg viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--mine)" /></svg></div>
           </div>
 
-          <div class="ticket" id="ticket">
+          <a class="ticket" id="ticket">
             <div class="body">
               <div class="text">
                 <div class="label" data-t="title">칵테일 라운지 초대장</div>
@@ -205,10 +213,10 @@ Cheers를 해 보세요</div>
               <svg class="mini" viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
             </div>
             <div class="foot">
-              <span data-t="validFor">7일 동안 쓸 수 있어요</span>
-              <span class="left" id="left"></span>
+              <span class="left" id="left" data-t="validFor">7일 동안 쓸 수 있어요</span>
+              <span class="go"><span data-t="go">초대장 열기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.063,3.655 l3.964,4.363 -4,4.437" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
-          </div>
+          </a>
         </div>
 
         <div class="actions" id="actions">
@@ -241,6 +249,7 @@ Cheers를 해 보세요</div>
         var TEXT = {
           ko: {},
           en: {
+            go: "Open invitation",
             eyebrow: "In the Cocktail Lounge", headline: "Your friend is waiting for you", cardTitle: "Let’s Cheers together", cardSub: "Open it in Mojitto and you become friends right away", validFor: "Valid for 7 days", loginNote: "The Cocktail Lounge is available after signing in with Kakao, Google or Apple.", expiredHeadline: "Your friend stepped away", leftFmt: "{t} left", expiredLeft: "Expired",
             left: "Time left on this invitation",
             day: "d",
@@ -262,6 +271,7 @@ Cheers를 해 보세요</div>
             brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
           },
           ja: {
+            go: "招待状を開く",
             eyebrow: "カクテルラウンジで", headline: "友だちが待っています", cardTitle: "一緒にCheersしよう", cardSub: "モジットで開くと、すぐに友だちになれます", validFor: "7日間使えます", loginNote: "カクテルラウンジはカカオ・Google・Appleでログインすると使えます。", expiredHeadline: "友だちは席を外しました", leftFmt: "残り {t}", expiredLeft: "期限切れ",
             left: "招待状の残り時間",
             day: "日",
@@ -283,6 +293,7 @@ Cheers를 해 보세요</div>
             brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
           },
           "zh-Hans": {
+            go: "打开邀请函",
             eyebrow: "在鸡尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中打开，就能马上成为好友", validFor: "7 天内有效", loginNote: "鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。", expiredHeadline: "朋友已经离开了", leftFmt: "剩余 {t}", expiredLeft: "已过期",
             left: "邀请函剩余时间",
             day: "天",
@@ -304,6 +315,7 @@ Cheers를 해 보세요</div>
             brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
           },
           "zh-Hant": {
+            go: "開啟邀請函",
             eyebrow: "在雞尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中開啟，就能馬上成為好友", validFor: "7 天內有效", loginNote: "雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。", expiredHeadline: "朋友已經離開了", leftFmt: "剩餘 {t}", expiredLeft: "已過期",
             left: "邀請函剩餘時間",
             day: "天",
@@ -574,6 +586,7 @@ Cheers를 해 보세요</div>
             "#Intent;scheme=mojitto;package=co.teamblender.mojitto;S.browser_fallback_url=" +
             encodeURIComponent(playWithReferrer) + ";end";
           $("open").hidden = false;
+          $("ticket").href = $("open").href;
           $("appstore").hidden = true;
           $("play").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-android").hidden = false;
@@ -581,6 +594,7 @@ Cheers를 해 보세요</div>
           $("copy").hidden = false;
         } else if (isIOS) {
           $("play").hidden = true;
+          $("ticket").href = $("appstore").href;
           $("appstore").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-ios").hidden = false;
         } else {
@@ -635,6 +649,7 @@ Cheers를 해 보세요</div>
         // 기한이 지났다 — 열기·복사·'이어져요' 안내는 쓸모가 없다. 앱이 없는 사람에게 스토어 버튼만 남긴다(모지또는 그대로 써 볼 수 있다).
         function expire() {
           $("ticket").classList.add("expired");
+          $("ticket").removeAttribute("href");
           $("scene").classList.add("expired");
           $("left").classList.remove("soon");
           $("left").textContent = t("expiredLeft", KO_EXTRA.expiredLeft);
