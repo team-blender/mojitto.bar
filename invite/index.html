@@ -21,7 +21,9 @@
       · 앱이 깔린 안드로이드는 App Links(/.well-known/assetlinks.json)로 이 쪽을 거치지 않고 바로 앱이 열린다.
         카카오톡 안 브라우저처럼 App Links 가 안 도는 곳에서 이 쪽이 뜨면 '모지또에서 열기'가 intent:// 로 앱을 연다.
       · 앱이 없는 안드로이드는 Play 링크에 referrer=lounge_invite=<토큰> 을 실어 보낸다 — 설치 뒤 앱이 Install Referrer 로 받는다.
-      · 아이폰 앱은 아직 링크를 모른다 → 함께 받은 초대 코드로 안내(아이폰 이식 때 이 쪽도 함께 바꾼다).
+      · 앱이 깔린 아이폰은 유니버설 링크(invite.mojitto.bar /i/*)로 바로 앱이 열린다. 안 도는 곳에서 이 쪽이 뜨면
+        '모지또에서 열기'가 mojitto://invite?t= 로 앱을 열고, 앱이 없으면 App Store 로 간다(2026-12-08).
+        앱이 없던 아이폰은 설치 뒤 초대장이 이어지지 않는다(애플에 설치 추천 정보가 없다) → 함께 받은 초대 코드로 안내.
       🚨 토큰 글자표·길이는 서버 lounge/invite.py(LINK_ALPHABET·LINK_LENGTH)와 같다.
     -->
     <style>
@@ -620,6 +622,15 @@
 
         var PLAY = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto";
         var link = "https://mojitto.bar/invite/#" + (token || "");
+        // 복사하는 주소도 앱이 공유하는 새 꼴(invite.mojitto.bar/i/<미리보기 번호>#<토큰>)로 — 옛 꼴을 다시 공유하면
+        // 사람마다 다른 미리보기가 사라진다(적대 리뷰 2026-12-08 W1). 번호 = sha256("mojitto-invite-card:"+토큰) 앞 24자(서버 friends.card_id 와 같다).
+        // 셈을 못 하는 브라우저면 옛 꼴 그대로(두 앱 모두 옛 꼴도 읽는다).
+        if (token && window.crypto && crypto.subtle && window.TextEncoder) {
+          crypto.subtle.digest("SHA-256", new TextEncoder().encode("mojitto-invite-card:" + token)).then(function (buf) {
+            var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+            link = "https://invite.mojitto.bar/i/" + hex.slice(0, 24) + "#" + token;
+          }, function () {});
+        }
 
         if (!token) {
           $("lead").textContent = t("invalidLead", KO_EXTRA.invalidLead);
@@ -644,10 +655,28 @@
           $("fallback").hidden = false;
           $("copy").hidden = false;
         } else if (isIOS) {
+          // 유니버설 링크가 안 도는 곳(카카오톡 안 브라우저 · 'Safari 로 열기'를 고른 뒤 등)에서 이 쪽이 뜨면
+          // '모지또에서 열기'가 mojitto://invite?t= 로 앱을 연다(아이폰 LoungeInviteLinkRouter — 적대 리뷰 2026-12-08 W2).
+          // 앱이 없으면(또는 이 스킴을 모르는 옛 판이면) 잠시 뒤에도 쪽이 그대로 보인다 → App Store 로.
+          var scheme = "mojitto://invite?t=" + token;
+          var openApp = function (e) {
+            if (e) e.preventDefault();
+            var started = Date.now();
+            location.href = scheme;
+            setTimeout(function () {
+              if (!document.hidden && Date.now() - started < 3000) location.href = $("appstore").href;
+            }, 1600);
+          };
+          $("open").href = scheme;
+          $("open").addEventListener("click", openApp);
+          $("open").hidden = false;
+          $("ticket").href = scheme;
+          $("ticket").addEventListener("click", function (e) { if ($("ticket").hasAttribute("href")) openApp(e); });
           $("play").hidden = true;
-          $("ticket").href = $("appstore").href;
           $("appstore").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-ios").hidden = false;
+          $("fallback").hidden = false;
+          $("copy").hidden = false;
         } else {
           $("steps-desktop").hidden = false;
         }
