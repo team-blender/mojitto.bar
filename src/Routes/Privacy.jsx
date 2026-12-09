@@ -4,18 +4,18 @@ import Container from "../Components/Container";
 import Cursor from "../Components/Cursor";
 import SiteHeader from "../Components/Header";
 import useInEffect from "../Hooks/useInEffect";
-import { POLICY_2026_11_22_EFFECTIVE_AT } from "../Assets/Data/policySchedule";
-import NOTICE from "../Assets/Policy/notice-2026-11-22.json";
-import privacyKo from "../Assets/Policy/privacy-2026-11-22.ko.html?raw";
-import privacyEn from "../Assets/Policy/privacy-2026-11-22.en.html?raw";
-import currentKo from "../Assets/Policy/privacy-2026-11-14.ko.html?raw";
-import currentEn from "../Assets/Policy/privacy-2026-11-14.en.html?raw";
+import { POLICY_2026_12_17_EFFECTIVE_AT } from "../Assets/Data/policySchedule";
+import NOTICE from "../Assets/Policy/notice-2026-12-17.json";
+import privacyKo from "../Assets/Policy/privacy-2026-12-17.ko.html?raw";
+import privacyEn from "../Assets/Policy/privacy-2026-12-17.en.html?raw";
+import currentKo from "../Assets/Policy/privacy-2026-11-22.ko.html?raw";
+import currentEn from "../Assets/Policy/privacy-2026-11-22.en.html?raw";
 
 // 라이브 앱(골드 화면·라운지 로그인 화면)이 https://mojitto.bar/#/privacy 로 여는 쪽.
 //
-// 2026-11-14 공고 ~ 2026-11-21: 맨 위 공고 상자 → 새 방침(2026-11-22 시행 — Cheers 댓글 항목) 한·영 → 지금 방침(2026-11-14 판) 한·영.
-// 2026-11-22 0시(한국 시각)부터: 새 방침 한·영만. 바뀌는 순간은 policySchedule.js 한 곳에서 정한다.
-// (앞 개정: 2026-11-06 공고 → 2026-11-14 시행. 그때의 옛 판 2026-07-16 은 /privacy/2026-07-16/ 정적 쪽에 있다.)
+// 2026-12-09 공고 ~ 2026-12-16: 맨 위 공고 상자 → 새 방침(2026-12-17 시행 — 칵테일 선물·앱 확인·초대장 링크 항목) 한·영 → 지금 방침(2026-11-22 판) 한·영.
+// 2026-12-17 0시(한국 시각)부터: 새 방침 한·영만. 바뀌는 순간은 policySchedule.js 한 곳에서 정한다.
+// (앞 개정: 2026-11-14 공고 → 2026-11-22 시행(Cheers 댓글) · 2026-11-06 공고 → 2026-11-14 시행. 옛 판은 /privacy/<시행일>/ 정적 쪽에 있다.)
 // 새 방침 글은 원고에서 만든 조각(src/Assets/Policy)을 그대로 넣는다 — 글을 여기서 고치지 않는다.
 
 const KO_HTML = { __html: privacyKo };
@@ -243,7 +243,7 @@ const withMailLink = (text) =>
   );
 
 const MojitoPrivacy = () => {
-  const inEffect = useInEffect(POLICY_2026_11_22_EFFECTIVE_AT);
+  const inEffect = useInEffect(POLICY_2026_12_17_EFFECTIVE_AT);
 
   useEffect(() => {
     document.title = "개인정보처리방침 | 모지또";
@@ -266,22 +266,22 @@ const MojitoPrivacy = () => {
 
           {!inEffect && (
             <Notice aria-labelledby="policy-notice-title" data-policy-notice="">
-              <NoticeTitle id="policy-notice-title">11월 22일부터 방침에 Cheers 댓글 항목이 더해져요</NoticeTitle>
+              <NoticeTitle id="policy-notice-title">12월 17일부터 방침에 칵테일 선물·초대장 링크 항목이 더해져요</NoticeTitle>
               <NoticeText>{withMailLink(NOTICE.ko)}</NoticeText>
               <NoticeLinks>
-                <a href="/privacy/changes-2026-11-22/">바뀌는 점 — 변경 전·후 비교표</a>
-                <LinkButton type="button" onClick={() => scrollToId("privacy-2026-11-22")}>
+                <a href="/privacy/changes-2026-12-17/">바뀌는 점 — 변경 전·후 비교표</a>
+                <LinkButton type="button" onClick={() => scrollToId("privacy-2026-12-17")}>
                   새 방침 전문
                 </LinkButton>
-                <LinkButton type="button" onClick={() => scrollToId("privacy-2026-11-14")}>
-                  지금 방침 전문(2026년 11월 14일 시행)
+                <LinkButton type="button" onClick={() => scrollToId("privacy-2026-11-22")}>
+                  지금 방침 전문(2026년 11월 22일 시행)
                 </LinkButton>
               </NoticeLinks>
               <NoticeEnglish lang="en">
-                <NoticeTitle>Cheers comments are added to the Privacy Policy from November 22</NoticeTitle>
+                <NoticeTitle>Cocktail gifts and invitation links are added to the Privacy Policy from December 17</NoticeTitle>
                 <NoticeText>{withMailLink(NOTICE.en)}</NoticeText>
                 <NoticeLinks>
-                  <a href="/privacy/changes-2026-11-22/">Comparison table (in Korean)</a>
+                  <a href="/privacy/changes-2026-12-17/">Comparison table (in Korean)</a>
                   <LinkButton type="button" onClick={() => scrollToId("privacy-en")}>
                     New Privacy Policy in English
                   </LinkButton>
@@ -293,20 +293,20 @@ const MojitoPrivacy = () => {
             </Notice>
           )}
 
-          {!inEffect && <SectionLabel>새 방침 · 2026년 11월 22일부터 시행</SectionLabel>}
-          <PolicyArticle id="privacy-2026-11-22" lang="ko" dangerouslySetInnerHTML={KO_HTML} />
+          {!inEffect && <SectionLabel>새 방침 · 2026년 12월 17일부터 시행</SectionLabel>}
+          <PolicyArticle id="privacy-2026-12-17" lang="ko" dangerouslySetInnerHTML={KO_HTML} />
 
           <Divider />
-          {!inEffect && <SectionLabel lang="en">New policy · effective November 22, 2026</SectionLabel>}
+          {!inEffect && <SectionLabel lang="en">New policy · effective December 17, 2026</SectionLabel>}
           <PolicyArticle id="privacy-en" lang="en" dangerouslySetInnerHTML={EN_HTML} />
 
           {!inEffect && (
-            <section id="privacy-2026-11-14" data-policy-current="">
+            <section id="privacy-2026-11-22" data-policy-current="">
               <Divider />
-              <SectionLabel>지금 시행 중인 방침 · 2026년 11월 14일 ~ 2026년 11월 21일</SectionLabel>
+              <SectionLabel>지금 시행 중인 방침 · 2026년 11월 22일 ~ 2026년 12월 16일</SectionLabel>
               <PolicyArticle lang="ko" dangerouslySetInnerHTML={CURRENT_KO_HTML} />
               <Divider />
-              <SectionLabel lang="en">Current policy · November 14 – 21, 2026</SectionLabel>
+              <SectionLabel lang="en">Current policy · November 22 – December 16, 2026</SectionLabel>
               <PolicyArticle id="privacy-current-en" lang="en" dangerouslySetInnerHTML={CURRENT_EN_HTML} />
             </section>
           )}
