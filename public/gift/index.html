@@ -304,6 +304,9 @@
   .gone h1 { margin: 0; font-family: "MojittoStylish", var(--font); font-size: 22px; font-weight: 500; line-height: 1.4; }
   .gone p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
   .gone a { margin-top: 18px; color: #fff; font-size: 14px; }
+  /* 일본어·중국어 — 한국어용 '어절 안에서 줄을 바꾸지 않기'(keep-all)를 푼다. 그대로 두면 긴 글(칵테일 스토리)이 구두점에서만 끊겨
+     문장마다 줄이 바뀐다. 줄 머리·끝 금칙은 브라우저 규칙(strict)으로 */
+  html:lang(ja) body, html:lang(zh-Hans) body, html:lang(zh-Hant) body { word-break: normal; line-break: strict; }
 </style>
 </head>
 <body>
@@ -394,19 +397,19 @@
       </div>
 
       <div class="actions">
-        <button class="btn primary" id="reply" type="button">모지또에서 답잔 보내기</button>
-        <button class="btn" id="shareImage" type="button" hidden>이미지로 공유하기</button>
+        <button class="btn primary" id="reply" type="button" data-t="reply">모지또에서 답잔 보내기</button>
+        <button class="btn" id="shareImage" type="button" data-t="shareImage" hidden>이미지로 공유하기</button>
       </div>
 
       <section class="about">
-        <h2>모지또가 처음이라면</h2>
-        <p><span>칵테일로 표현하는 오늘의 기분</span><span>오늘 느낀 감정을 누르고 <span class="nb">쉐-킷하면</span> 나만의 한 잔이 나와요</span><span>감정일기 모지또에서 오늘의 칵테일을 만나 보세요!</span></p>
+        <h2 data-t="newTitle">모지또가 처음이라면</h2>
+        <p><span data-t="intro1">칵테일로 표현하는 오늘의 기분</span><span data-t="intro2">오늘 느낀 감정을 누르고 <span class="nb">쉐-킷하면</span> 나만의 한 잔이 나와요</span><span data-t="intro3">감정일기 모지또에서 오늘의 칵테일을 만나 보세요!</span></p>
         <div class="stores">
           <a class="btn" href="https://play.google.com/store/apps/details?id=co.teamblender.mojitto">Google Play</a>
           <a class="btn" href="https://apps.apple.com/app/id1631717082">App Store</a>
         </div>
       </section>
-      <div class="foot2">모지또 · <a href="/#/privacy">개인정보처리방침</a> · <a href="/terms/">이용약관</a></div>
+      <div class="foot2"><span data-t="brand">모지또</span> · <a href="/#/privacy" data-t="privacy">개인정보처리방침</a> · <a href="/terms/" data-t="terms">이용약관</a></div>
     </div>
   </div>
 
@@ -418,38 +421,82 @@
   <img src="logo.png" alt="Mojitto" />
   <h1 id="goneTitle">열 수 없는 선물이에요</h1>
   <p id="goneText">링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요.</p>
-  <a href="https://mojitto.bar/">모지또 알아보기</a>
+  <a href="https://mojitto.bar/" data-t="learn">모지또 알아보기</a>
 </div>
 <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     var PEEK = "https://lounge-api-giyxgubu4q-du.a.run.app/peekGift";
-    var TEXT = {
-      gone: ["열 수 없는 선물이에요", "링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요."],
-      expired: ["기한이 지난 선물이에요", "선물은 30일 동안 열 수 있어요."],
-      offline: ["선물을 불러오지 못했어요", "연결을 확인하고 잠시 뒤 다시 열어 주세요."]
+    var TEXT = {"ko":{"brand":"모지또","title":"칵테일 선물","bar":"모지또 바에서","sentNamed":"{n} 님이\n한 잔 보내셨어요","sentAnon":"한 잔이\n도착했어요","hint":"잔을 눌러 어떤 잔인지 확인해 보세요","fromNamed":"{n가} 보낸","headline":"{m} 한 잔","cardNamed":"{n가} 보낸 한 잔","cardAnon":"선물 받은 한 잔","cardTitle":"어떤 잔일까요?","cardSub":"잔을 눌러 확인해 보세요","letterNamed":"{n}의 한 마디","letterAnon":"한 마디","reply":"모지또에서 답잔 보내기","shareImage":"이미지로 공유하기","newTitle":"모지또가 처음이라면","intro1":"칵테일로 표현하는 오늘의 기분","intro2":"오늘 느낀 감정을 누르고 쉐-킷하면 나만의 한 잔이 나와요","intro3":"감정일기 모지또에서 오늘의 칵테일을 만나 보세요!","privacy":"개인정보처리방침","terms":"이용약관","learn":"모지또 알아보기","gone":["열 수 없는 선물이에요","링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요."],"expired":["기한이 지난 선물이에요","선물은 30일 동안 열 수 있어요."],"offline":["선물을 불러오지 못했어요","연결을 확인하고 잠시 뒤 다시 열어 주세요."],"moods":{"well_done":"수고했어","congrats":"축하해","cheer_up":"힘내","thanks":"고마워","miss_you":"보고 싶어","just":"그냥"}},"en":{"brand":"Mojitto","title":"Cocktail gift","bar":"From the Mojitto bar","sentNamed":"{n} sent you\na cocktail","sentAnon":"A cocktail\nhas arrived","hint":"Tap the glass to see which cocktail it is","fromNamed":"From {n}","headline":"A “{m}” glass","cardNamed":"A cocktail from {n}","cardAnon":"A cocktail for you","cardTitle":"Which cocktail is it?","cardSub":"Tap the glass to find out","letterNamed":"A few words from {n}","letterAnon":"A few words","reply":"Send one back in Mojitto","shareImage":"Share as image","newTitle":"New to Mojitto?","intro1":"Daily emotions with cocktails!","intro2":"Tap the emotions you felt today, SHAKE-IT, and get a cocktail of your own","intro3":"Meet today’s cocktail in Mojitto, the emotion diary!","privacy":"Privacy Policy","terms":"Terms of Use","learn":"Learn about Mojitto","gone":["This gift can’t be opened","The link may have been cut off. Ask your friend to send it again."],"expired":["This gift has expired","Gifts can be opened for 30 days."],"offline":["Couldn’t load the gift","Check your connection and try again in a moment."],"moods":{"well_done":"Well done","congrats":"Congrats","cheer_up":"Cheer up","thanks":"Thank you","miss_you":"Miss you","just":"Just because"}},"ja":{"brand":"モジット","title":"カクテルギフト","bar":"モジットのバーから","sentNamed":"{n}さんから\n一杯届きました","sentAnon":"一杯\n届きました","hint":"グラスをタップして、どんな一杯か確かめてみよう","fromNamed":"{n}さんから","headline":"「{m}」の一杯","cardNamed":"{n}さんからの一杯","cardAnon":"贈られた一杯","cardTitle":"どんな一杯でしょう？","cardSub":"グラスをタップして確かめてね","letterNamed":"{n}さんのひとこと","letterAnon":"ひとこと","reply":"モジットでお返しの一杯を贈る","shareImage":"画像でシェア","newTitle":"モジットがはじめてなら","intro1":"カクテルで表す今日の気分","intro2":"今日感じた気持ちをタップしてシェイクイットすると、自分だけの一杯ができあがります","intro3":"感情日記モジットで今日のカクテルに出会ってみてください！","privacy":"個人情報処理方針","terms":"利用規約","learn":"モジットについて","gone":["開けないギフトです","リンクが途中で切れているかもしれません。贈ってくれた友だちにもう一度もらってみてください。"],"expired":["期限が過ぎたギフトです","ギフトは30日間開けます。"],"offline":["ギフトを読み込めませんでした","接続を確認して、少ししてからもう一度開いてください。"],"moods":{"well_done":"おつかれさま","congrats":"おめでとう","cheer_up":"がんばって","thanks":"ありがとう","miss_you":"会いたい","just":"なんとなく"}},"zh-Hans":{"brand":"魔吉多","title":"鸡尾酒礼物","bar":"来自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"点一下杯子，看看是哪一杯","fromNamed":"来自 {n}","headline":"一杯“{m}”","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"会是哪一杯呢？","cardSub":"点一下杯子看看","letterNamed":"{n} 的一句话","letterAnon":"一句话","reply":"在魔吉多回送一杯","shareImage":"以图片分享","newTitle":"第一次用魔吉多？","intro1":"用鸡尾酒表达今天的心情","intro2":"点选今天感受到的情绪再SHAKE-IT，就能得到属于自己的一杯","intro3":"在情绪日记魔吉多，遇见今天的鸡尾酒吧！","privacy":"个人信息处理方针","terms":"使用条款","learn":"了解魔吉多","gone":["这份礼物打不开","链接可能不完整。请让朋友再发一次。"],"expired":["这份礼物已过期","礼物可在 30 天内打开。"],"offline":["没能加载礼物","请检查网络，稍后再打开。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"谢谢","miss_you":"想你了","just":"没什么理由"}},"zh-Hant":{"brand":"魔吉多","title":"雞尾酒禮物","bar":"來自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"點一下杯子，看看是哪一杯","fromNamed":"來自 {n}","headline":"一杯「{m}」","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"會是哪一杯呢？","cardSub":"點一下杯子看看","letterNamed":"{n} 的一句話","letterAnon":"一句話","reply":"在魔吉多回送一杯","shareImage":"以圖片分享","newTitle":"第一次用魔吉多？","intro1":"用雞尾酒表現出今天的心情","intro2":"點選今天感受到的情緒再SHAKE-IT，就能得到屬於自己的一杯","intro3":"在情緒日記魔吉多，遇見今天的雞尾酒吧！","privacy":"個人資料處理方針","terms":"使用條款","learn":"認識魔吉多","gone":["這份禮物打不開","連結可能不完整。請朋友再傳一次。"],"expired":["這份禮物已過期","禮物可在 30 天內開啟。"],"offline":["無法載入禮物","請檢查網路，稍後再開啟。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"謝謝","miss_you":"想你了","just":"沒什麼理由"}}};
+    // 받는 사람 브라우저 언어로 고른다(웹 초대장과 같은 규칙) — 모르는 언어는 영어
+    function pickLang() {
+      // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?lang=en|ja|zh-Hans|zh-Hant 로 언어를 고른다
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        var forced = new URLSearchParams(location.search).get("lang");
+        if (forced && TEXT[forced]) return forced;
+      }
+      var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ko"]);
+      for (var i = 0; i < list.length; i++) {
+        var l = String(list[i]).toLowerCase();
+        if (l.indexOf("ko") === 0) return "ko";
+        if (l.indexOf("ja") === 0) return "ja";
+        if (l.indexOf("zh") === 0) return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
+        if (l.indexOf("en") === 0) return "en";
+      }
+      return "en";
+    }
+    var lang = pickLang(), T = TEXT[lang];
+    window.__GIFT_T = T;
+    function hasBatchim(word) {
+      var c = word.charCodeAt(word.length - 1);
+      return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : false;
+    }
+    // 글 틀에 이름({n} · 한국어 {n가} = 지우가·민준이)과 마음({m})을 끼운다 — 한 번씩만 바꾼다(이름에 든 '{m}' 같은 글자는 그대로 둔다)
+    window.__giftFill = function (tpl, n, m) {
+      return String(tpl).replace(/\{n가\}|\{n\}|\{m\}/g, function (k) {
+        return k === "{m}" ? (m || "") : k === "{n}" ? n : n + (hasBatchim(n) ? "이" : "가");
+      });
     };
+    document.documentElement.lang = lang;
+    document.title = T.title + " | " + T.brand;
+    if (lang !== "ko") {   // 한국어는 페이지에 적힌 원문 그대로
+      var nodes = document.querySelectorAll("[data-t]");
+      for (var i = 0; i < nodes.length; i++) {
+        var v = T[nodes[i].getAttribute("data-t")];
+        if (typeof v === "string") nodes[i].textContent = v;
+      }
+    }
     window.__giftGone = function (kind) {
-      var t = TEXT[kind] || TEXT.gone;
+      var t = T[kind] || T.gone;
       $("goneTitle").textContent = t[0];
       $("goneText").textContent = t[1];
       $("loading").hidden = true;
       $("giftPage").hidden = true;
       $("gone").hidden = false;
     };
-    function open(gift) {
+    // 선물(서버)과 그 언어의 칵테일 이름·스토리(l/<언어>.js) 둘 다 와야 연다
+    var gift = null, opened = false;
+    function tryOpen() {
+      if (opened || !gift || !window.__GIFT_COCKTAILS) return;
+      opened = true;
       window.__GIFT__ = gift;
       $("loading").hidden = true;
       $("giftPage").hidden = false;
       window.__giftStart();
     }
     window.__giftBoot = function () {
+      var names = document.createElement("script");
+      names.src = "l/" + lang + ".js";
+      names.onload = tryOpen;
+      names.onerror = function () { if (!opened) window.__giftGone("offline"); };
+      document.head.appendChild(names);
       // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?mock=마음,칵테일id,이름,한마디 로 서버 없이 본다(운영 주소에서는 지어낸 선물을 못 띄운다)
       var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
       var mock = local ? new URLSearchParams(location.search).get("mock") : null;
       if (mock) {
         var parts = mock.split(",");
-        return open({ mood: parts[0] || "just", cocktailId: Number(parts[1] || 19), name: parts[2] || "", message: parts.slice(3).join(","), garnish: [] });
+        gift = { mood: parts[0] || "just", cocktailId: Number(parts[1] || 19), name: parts[2] || "", message: parts.slice(3).join(","), garnish: [] };
+        return tryOpen();
       }
       var m = /^#([A-Za-z0-9]{20})$/.exec(location.hash || "");
       if (!m || !window.fetch) return window.__giftGone("gone");
@@ -460,7 +507,7 @@
           if (!r.ok) { window.__giftGone("offline"); return null; }
           return r.json();
         })
-        .then(function (p) { if (p) open(p); })
+        .then(function (p) { if (p) { gift = p; tryOpen(); } })
         .catch(function () { window.__giftGone("offline"); });
     };
   })();
@@ -468,16 +515,19 @@
 <script>window.__giftStart = function () {
     var $ = function (id) { return document.getElementById(id); };
     // 선물 한 건 = 서버가 준 값(window.__GIFT__ — 아래 여는 스크립트가 주소의 '#토큰' 으로 peekGift 를 불러 넣는다)
-    var LABELS = { well_done: "수고했어", congrats: "축하해", cheer_up: "힘내", thanks: "고마워", miss_you: "보고 싶어", just: "그냥" };
-    // 칵테일 id → [이름, 잔 모양, 색, 스토리] — 앱 카탈로그·한국어 문구 원문 그대로
-    var CATALOG = {"1":["블러디 메리","b","E62E2E","금주법 시대에 만들어진 토마토 주스처럼 보이는 칵테일이에요. 몸에 좋은 토마토가 잔뜩 들어가 해장술로도 유명해요. 고된 하루 동안 고생한 마음을 이 칵테일이 풀어 줄 거예요."],"3":["상그리아","d","B31745","피를 흘린다는 상그리아의 어원은 강한 생명력을 의미해요. 마시면 취기와 함께 활기를 되찾을 수 있을 거예요."],"6":["오렌지 블로썸","c","FF7933","꽃과 열매가 동시에 열리는 오렌지의 풍요로움을 담은 칵테일이에요. 기쁨의 열매가 맺힌 오늘, 이 칵테일이 꽃이 되어 줄 거예요."],"7":["미모사","f","FFD43F","봄을 떠올리는 산뜻한 색채로 파티에서 자주 등장하는 칵테일이에요. 입 안에서 톡톡 터지는 상큼한 맛을 즐기다 보면 신이 날 거예요. 미모사로 오늘 하루 파티 기분을 내 볼까요?"],"9":["피냐콜라다","a","FDECB6","해적 선장이 선원들의 사기를 높이기 위해 만들었다는 유래가 있는 칵테일이에요. 파인애플의 상큼함과 코코넛 크림의 달콤함이 오늘 하루의 기분을 UP시켜 줄 거예요."],"11":["블루 먼데이","c","009AFF","월요일의 우울한 기분을 물리치기 위해 만들어진 칵테일이에요. 월요병도 물리치는 이 도수 높은 칵테일이 오늘의 마음을 위로해 줄 거예요."],"15":["에비에이션","c","93C8D6","비행이라는 의미를 가진 칵테일이에요. 무거운 마음의 부담을 덜어 주길 바라며 준비했어요. 상쾌한 레몬과 꽃 향기로 마음이 떠오를 거예요."],"19":["모히또","b","B2E645","모히또라는 이름은 마법의 부적을 의미하는 스페인 말 Mojo에서 비롯되었어요. 기분이 좋아지는 마법이 걸리길 바라며 이 청량한 칵테일을 준비했어요."],"33":["블루 사파이어","c","06C2EE","푸른 빛의 사파이어에 영감 받아 만들어진 칵테일이에요. 마음의 평화와 치유를 의미하는 사파이어 한 잔 어떠세요? 상큼달콤한 맛이 하루 동안 지친 마음을 달래 줄 거예요."],"35":["준 벅","a","D3E246","6월의 벌레를 의미하는 칵테일이에요. 초록빛 잔에 담긴 여름의 상쾌함과 활기를 맛보세요! 멜론과 코코넛의 달달함이 마음에 활력을 가져다 줄 거예요."],"36":["그래스호퍼","c","88D7AB","산뜻한 바람이 부는 풀밭의 메뚜기를 표현한 칵테일이에요. 상쾌하고 달콤한 민트 초코 맛에 기분이 펄쩍 뛰어오를 거예요."],"39":["진 토닉","b","DBE6D0","토닉은 전부터 약으로도 쓰였고 기운을 복돋우다라는 의미도 갖고 있어요. 알콜과 토닉이 어우러져 오늘의 다운된 기분을 치유해 줄 거예요."],"42":["미도리 사워","b","9FEE25","미도리는 일본어로 초록을 의미해요. 메론 맛이 가득한 미도리라는 술로 만든 칵테일이랍니다. 달달하고 상큼한 맛이 마음을 초록빛으로 물들여 줄 거예요."],"48":["아이리시 커피","h","B96B48","여정 중 추위에 지친 승객의 몸을 녹이기 위해 만들어진 칵테일이에요. 진하게 달콤하고 따뜻한 칵테일이 하루 동안 지친 마음을 녹여 줄 거예요."],"50":["X.Y.Z","c","EBDFC1","알파벳의 마지막 세 글자로 이루어진 이름은 '이 이상의 칵테일은 없다'라는 의미를 가졌어요. 기분 좋은 하루를 함께 마무리 할 더할나위 없이 좋은 칵테일이랍니다."],"51":["샴페인 칵테일","f","FFD881","축배의 자리에 함께하는 샴페인이 들어간 칵테일이에요. 잔 아래에서 계속 올라오는 거품은 '끊이지 않는 행복'을 의미한답니다. 앞으로도 행복이 끊이질 않길 바라며 준비했어요."],"52":["마이타이","e","FF5933","폴리네시아어로 '최고'라는 뜻을 가진 칵테일이에요. 열대 과일을 잔뜩 사용한 칵테일과 함께 휴양지에 온 기분을 내 보세요."],"53":["조엽수림","b","2A9154","조엽수림은 일년 내내 녹음이 무성한 삼림을 뜻해요. 조엽수림처럼 오늘의 즐거운 기분도 쭈욱 이어지길 바라요."],"54":["스위트 메모리","c","FF9C19","오늘의 즐거운 기분이 어디 가지 않도록 이 칵테일에 담아놓았어요. 오랫동안 잊히지 않을 달콤한 추억 한 잔 해 보세요!"],"55":["신데렐라","c","FFBF1C","알콜의 도움 없이도 충분히 즐거운 날을 위한 칵테일이에요. 걱정마세요! 알콜만 없을 뿐 상큼한 과일 맛은 풍부하거든요."],"56":["블루 하와이","a","30BBF2","1957년 하와이의 한 호텔 바에서 태어난 칵테일이에요. 4년 뒤 같은 이름의 엘비스 프레슬리 영화가 나오면서 더 유명해졌죠. 영화에서 엘비스 프레슬리가 부르는 노래 한 구절을 들어 볼래요?\n\"밤과 당신 그리고 블루 하와이. 오늘 밤은 천국과 같아요.\""],"57":["미즈와리","b","E6AC5C","위스키에 차가운 물을 몇 방울 타서 마시면 맛과 향이 더 풍부해진다고 해요. 오늘의 즐거움도 이 칵테일 한 잔으로 더 풍부해지면 좋겠어요."],"58":["스프리츠","d","FF4433","스프리츠라는 이름은 '솟아오르다'라는 독일어 어원에서 비롯되었어요. 이름 그대로 잔 아래에서 탄산 거품이 솟아오른답니다. 오늘의 좋은 기분이 더 솟아오르길 바라는 마음에 만들어 봤어요."],"59":["모스코 뮬","h","FFD56C","러시아어로 모스크바의 노새를 의미하는 칵테일이에요. 생강의 알싸함과 달콤함 그리고 라임의 상큼함이 가득 하답니다. 노새의 KICK에 눈이 번쩍 뜨일 거예요."],"60":["스타팅 오버","c","E6962E","새출발이라는 의미를 가진 칵테일이에요. 높은 도수의 칵테일로 오늘의 고난을 잊고 새출발하길 바라며 만들어 봤어요."],"61":["위스퍼","c","E67F2E","마음의 목소리는 속삭임(Whisper)과 같아 잘 들리지 않을 때가 있어요. 이 칵테일을 마시며 내 마음의 목소리에 귀를 기울여 볼까요?"],"62":["테이크 파이브","c","C9E673","데이브 브루벡이 작곡한 명곡 Take Five에 영감받아 만들어진 칵테일이에요. 만만치 않았던 하루. Take Five를 듣고 마시며 5분의 여유를 가져 볼까요?"],"63":["슬레지해머","c","E2E6A1","양손으로 힘껏 내리치는 큰 망치를 의미하는 칵테일이에요. 화끈한 술로 오늘 하루의 스트레스를 날려 버려요."],"64":["나이트 캡","c","FED785","쉽게 잠들지 못하는 밤을 위한 칵테일이에요. 향긋하고 달콤한 맛이 포근한 꿈으로 안내할 거예요. 계란 노른자가 있어 다음 날 기운도 난답니다."],"65":["테킬라 선라이즈","b","FF6C06","해가 떠오르는 풍경을 그려낸 주황빛 칵테일이에요. 우리의 마음을 따뜻하고 밝게 비춰 줄 태양이 떠오르길 바라며 이 칵테일을 준비했어요."],"66":["페니실린","e","E69B28","항생제라는 이름답게 몸에 좋은 재료들이 들어가요. 꿀, 레몬, 생강이 어우러진 상큼달콤하고 알싸한 맛은 마음도 치유해 줄 거예요."],"67":["프로즌 다이키리","c","D9E6A1","노벨문학상을 수상한 대작가 헤밍웨이의 슬럼프 시절을 함께 한 칵테일이에요. 헤밍웨이가 슬럼프를 극복하고 쓴 노인과 바다의 유명한 구절을 들어 볼래요?\n\"인간은 패배하기 위해 태어난 게 아니다. 인간은 파괴될 수는 있지만 패배하지는 않는다.\""],"68":["글룸 체이서","c","C1343C","우울한 기분을 쫓아낸다는 의미의 칵테일이에요. 잔 안에서 피어나는 오렌지향이 긴장을 풀어 주고 우울한 기분을 쫓아내 줄 거예요."],"69":["압생트 프라페","b","D7E62E","불어로 압생트는 고난, 프라페는 재빨리 얼리다라는 의미를 갖고 있어요. 시원하고 깔끔한 칵테일이 과열된 오늘의 마음을 식혀 줄 거예요."],"70":["마티니","c","C7CC8F","칵테일의 왕으로 불리우는 칵테일이에요. 단순한 레시피지만 그렇기에 깊은 맛을 느낄 수 있어요. 깊은 고민에 어울리는 깊은 맛의 술이에요. 한 모금할 때마다 고민이 조금씩 풀리길 바라며 준비했어요."],"71":["글뤼바인","h","822032","추운 지역에서 원기 회복을 위해 마셔온 따뜻한 와인 칵테일이에요. 이 따뜻한 칵테일이 시린 마음을 포근하게 녹여 줄 수 있으면 좋겠어요."],"72":["올드 패션드","e","FF9C4D","처음엔 위스키와 비터의 쓴 맛이 느껴지지만 각설탕이 녹으며 점차 단맛이 느껴지는 칵테일이에요. 고된 하루가 지나가고 즐거움이 찾아오길 바라며 만들어 봤어요."],"73":["블루 문","c","6A58E6","고독한 마음을 비추는 푸른 달빛을 표현한 칵테일이에요. 프랭크 시나트라가 부른 블루 문을 들으며 함께 마셔 볼래요?\n\"블루 문. 난 더 이상 혼자가 아니야. 꿈 하나 없던 내가. 사랑하는 이 하나 없던 내가.\""],"74":["폴라 숏 컷","c","FF8995","새로운 북극 항로 개척을 기념하기 위해 만들어진 칵테일이에요. 오늘의 고민을 풀어낼 새로운 길을 찾아낼 거라 믿어요. 언제나 그랬던 것처럼요!"],"75":["골든 드림","c","F4B032","꿈과 같은 하루를 이 잔에 담았어요. 달콤하고 크리미한 맛으로 목넘김이 좋아 즐거운 하루를 마무리하기엔 최고의 칵테일이랍니다!"],"76":["파우스트","e","C41111","괴테의 희곡 파우스트에 감명 받아 만들어진 독하면서도 달달한 칵테일이에요. 희곡 파우스트에 나온 문장을 곁들여 마셔 보세요.\n“언제나 열망하며 애쓰는 자, 그를 우리는 구원할 수 있다.”"],"77":["카타르시스","e","FB8F00","카타르시스라는 이름답게 높은 도수를 자랑하는 칵테일이에요. 독한 칵테일을 마시며 하루 동안의 안 좋은 감정을 내보내세요! 마음이 홀가분해질 거예요."],"78":["콥스 리바이버","c","06D6F1","죽은 자를 되살린다는 의미의 칵테일이에요. 상쾌하고 달콤한 맛의 칵테일이 풀죽어 있는 오늘의 마음을 살려주길 바라며 만들었어요."],"79":["모지토닉","b","E9EEDA","바에서는 독한 술을 마신 후 입가심을 위해 토닉 워터를 마시곤 해요. 이미 독한 하루를 보낸 것 같아 입가심할 수 있도록 모지또 특제 토닉 워터를 준비했어요."],"80":["파라다이스","c","FFBE01","오늘 기분 완전 파라다이스! 기분 좋은 날에 찰떡인 칵테일이에요. 잔 안에 가득한 살구와 오렌지 향이 기분을 UP시켜 줄 거예요."],"81":["칸찬차라","e","FFDC73","고단한 삶을 위로하기 위해 만들어진 쿠바 전통 칵테일이에요. 거친 술맛을 꿀이 감싸 주어 목넘김이 좋답니다. 칸찬차라처럼 오늘 하루도 잘 넘어가길 바라며 준비했어요."],"82":["게임 셋 & 매치","d","FF5B59","게임 셋 & 매치는 테니스 경기에서 승자가 정해졌을 때 외치는 말이에요. 오늘과의 승부에서 멋진 승리를 따낸 것을 축하하며 준비했어요. 깔끔한 보드카와 상큼달콤한 딸기가 승리의 기운을 북돋아 줄 거예요."],"83":["그로그","h","FBB758","긴 항해로 지친 영국 선원들의 심신을 위로한 칵테일이에요. 라임의 상큼함과 설탕의 달달함이 더해진 럼이 고된 여정으로 지친 마음을 치유해 줄 거예요. 내일의 출항을 위하여!"],"84":["화양연화","f","E32636","꽃처럼 아름다운 하루를 이 칵테일에 담았어요. 한 모금씩 마시며 즐거운 하루를 음미해 보세요. 샴페인에 깃든 장미와 라즈베리 향기가 오늘 하루를 더 기억에 남게 해 줄 거예요."],"85":["마중물","b","FFB96A","오늘의 즐거움을 끌어 올려 줄 특제 하이볼이에요. 도수를 낮춰 부드럽고 탄산감이 가득한 하이볼이 마음에 활력을 가져다 줄 거예요."],"86":["코모레비","b","B9E1A8","코모레비는 일본어로 나뭇잎 사이로 비친 햇빛을 의미해요. 마음을 어루만져 줄 초록빛 햇살을 이 잔에 담았어요. 산뜻한 허브 티 칵테일로 마음이 평안해졌으면 좋겠어요."],"87":["아쿠아마린","b","00AFD8","푸른 바다를 품은 보석, 아쿠아마린을 입에 물고 있으면 고민을 덜어 주는 영혼이 내려온다고 해요. 복숭아와 사과의 산뜻함을 한 모금 물고 있으면 마음이 한결 가벼워질 거예요!"],"88":["알 이즈 웰","a","FFA500","All is Well은 영화 세 얼간이에서 주인공이 힘들 때마다 외친 말이에요. 모든 것이 잘 되길 바라는 주문을 이 한 잔에 걸어놓았답니다. 달콤새콤한 망고맛 라씨 칵테일이 힘을 복돋아 줄 거예요."],"89":["구원","b","A91616","영화 쇼생크탈출에 영감 받아 만들어진 칵테일이에요. 고된 하루를 끝낸 자들에게 자유를 선사한 맥주를 오마주했답니다. 영화의 명대사를 곁들여 마셔 보세요.\n\"희망은 좋은 거예요. 그리고 좋은 것은 절대 사라지지 않아요.\""],"90":["A1","c","FFAD99","A1은 '최고'를 뜻하는 영어 표현이에요. 기분 좋은 하루와 잘 어울리는 이름이라 이 잔을 골랐어요. 최고였던 오늘을 함께 축하해요!"],"91":["비쥬","c","A67532","투명한 진은 다이아몬드, 붉은 베르무트는 루비, 초록빛 샤르트뢰즈는 에메랄드를 닮았다고 해요. 세 가지 보석을 한 잔에 모았으니 반짝이는 오늘을 축하하기에 딱 좋은 잔이에요. 이 좋은 기분도 보석처럼 소중히 간직해요."],"92":["티라미수","c","B28A6B","디저트 티라미수의 맛을 한 잔에 담은 칵테일이에요. 이름은 이탈리아어로 '나를 기운 나게 해 줘'라는 뜻이에요. 그 이름처럼 달콤한 커피 향이 오늘 하루를 조금 더 힘차게 만들어 줄 거예요."],"93":["에트렌","c","CCFFB2","프랑스에서는 새해 선물을 에트렌이라고 불러요. 이 잔은 오늘 하루를 위해 준비한 작은 선물이에요. 이 달콤한 한 잔으로 기분 좋게 내일을 맞이하세요."],"94":["바르숑","c","E6456D","바르숑은 프랑스어로 '보따리'라는 뜻이에요. 새콤한 일도 쌉쌀한 일도 오늘의 보따리에 전부 담아 묶었어요. 매듭을 지어 보니 마지막에 남는 건 달콤한 딸기 향이네요."],"95":["아메리카노","b","CC4429","커피 아메리카노와 이름은 같지만 이탈리아에서 온 칵테일이에요. 커피 한 잔에 정신이 번쩍 들듯 쌉쌀하고 상쾌한 이 잔이 기분을 산뜻하게 깨워 줄 거예요. 오늘의 좋은 기분이 한 뼘 더 올라가길 바라요."],"96":["톰 콜린스","b","FFFDCC","옛날 뉴욕에서는 '톰 콜린스가 네 험담을 하더라'는 장난이 유행했어요. 속은 사람들은 톰 콜린스를 찾아 헤맸지만 그런 사람은 처음부터 없었어요. 마음에 걸리는 일도 알고 보면 별일 아닐 때가 많으니 가볍게 털어 내고 웃어요."],"97":["팔로마","b","FFB9B2","팔로마는 스페인어로 '비둘기'라는 뜻이에요. 비둘기는 평화를 상징하는 새예요. 시원한 이 한 잔과 함께 오늘 하루도 평온하게 마무리되길 바라요."],"98":["솔 쿠바노","b","FFEE99","솔 쿠바노를 우리말로 옮기면 '쿠바의 태양'이에요. 기분이 조금 흐린 오늘을 위해 햇살 같은 잔을 준비했어요. 상큼한 자몽 향과 함께 잠깐 숨을 돌려요."],"99":["세렌디피티","b","E6CF5C","뜻밖의 행운이나 행복한 우연을 세렌디피티라고 해요. 기분이 조금 가라앉은 오늘 그런 행운이 찾아오길 바라며 이 잔을 준비했어요. 잔 속에서 올라오는 기포를 바라보며 잠시 쉬어 가요."],"100":["헤어 오브 더 독","c","CCB97A","'개에게 물린 상처는 그 개의 털로 고친다'는 옛말에서 따온 이름이에요. 술처럼 독했던 오늘도 이 포근한 한 잔으로 살살 달래 봐요. 이름은 사나워도 꿀과 크림이 들어가 맛은 부드러워요."],"101":["키스 프롬 헤븐","c","CC8B29","'하늘에서 온 입맞춤'이라는 이름의 칵테일이에요. 오늘 하루도 정말 애썼어요. 이 잔을 하늘이 수고했다며 건네는 작은 축복이라 여기고 편히 쉬어 가요."],"102":["테루아","d","F2A279","테루아는 와인 맛의 바탕이 되는 땅과 기후, 사람의 손길을 말해요. 그래서 땅에 묻은 항아리에서 빚던 살구빛 와인에 꽃과 땅마다 맛이 다른 꿀을 더했어요. 좋은 기분이 깃든 오늘도 나만의 맛을 내는 바탕이 될 거예요."],"103":["킨츠기","c","D9B841","킨츠기는 깨진 그릇을 옻과 쌀풀로 이은 자리에 금가루를 뿌리는 일본 수리법이에요. 볶은 현미가 든 겐마이차는 쌀풀을, 끈적한 꿀은 옻을, 금박은 금가루를 떠올리며 골랐어요. 힘든 오늘의 흔적도 언젠가 금빛으로 반짝이길 바라요."],"104":["계영배","b","DECF6F","계영배는 가득 채우면 술이 바닥 구멍으로 모두 빠져나가는 옛 잔이에요. 그 잔에 어울리게 옛사람들이 가을이면 술잔에 띄우던 국화로 차를 우렸어요. 이 잔도 가득 채우지 않았으니 좋은 기분이 빠져나가지 않고 오래 머물 거예요."],"105":["우펙샤","e","CC905C","우펙샤는 불교와 요가에서 흔들림 없는 평정심을 뜻해요. 그래서 천천히 녹는 큰 얼음을 넣어 브랜디와 차이 홍차의 맛이 쉽게 변하지 않게 했어요. 마음이 조금 어수선한 오늘은 마지막 한 모금까지 느긋하게 즐겨요."],"106":["우짜이","h","CC7033","요가에서는 입을 다물고 코로 천천히 쉬는 숨을 우짜이라고 불러요. 이 잔도 입보다 코가 먼저 즐기도록 향이 상큼한 오렌지를 골랐어요. 따뜻한 머그를 두 손으로 감싸 들면 그 향과 함께 기분도 한층 밝아져요."],"107":["헤테로토피아","c","CC4475","헤테로토피아는 실제로 있는 유토피아 같은 곳을 이르는 말이에요. 한 철학자는 그 예로 옛 페르시아 정원을 들었어요. 그 땅이 고향인 석류를 담아 기분 좋은 오늘을 누릴 작은 정원을 한 잔에 꾸몄어요."]};
+    // 화면 글(그 언어) · 이름을 끼우는 함수 — 여는 스크립트가 고른다
+    var T = window.__GIFT_T, fill = window.__giftFill;
+    var LABELS = T.moods;
+    // 칵테일 id → [잔 모양, 색](앱 카탈로그) · 이름·스토리는 그 언어의 l/<언어>.js(앱 문구 원문 그대로)
+    var CATALOG = {"1":["b","E62E2E"],"3":["d","B31745"],"6":["c","FF7933"],"7":["f","FFD43F"],"9":["a","FDECB6"],"11":["c","009AFF"],"15":["c","93C8D6"],"19":["b","B2E645"],"33":["c","06C2EE"],"35":["a","D3E246"],"36":["c","88D7AB"],"39":["b","DBE6D0"],"42":["b","9FEE25"],"48":["h","B96B48"],"50":["c","EBDFC1"],"51":["f","FFD881"],"52":["e","FF5933"],"53":["b","2A9154"],"54":["c","FF9C19"],"55":["c","FFBF1C"],"56":["a","30BBF2"],"57":["b","E6AC5C"],"58":["d","FF4433"],"59":["h","FFD56C"],"60":["c","E6962E"],"61":["c","E67F2E"],"62":["c","C9E673"],"63":["c","E2E6A1"],"64":["c","FED785"],"65":["b","FF6C06"],"66":["e","E69B28"],"67":["c","D9E6A1"],"68":["c","C1343C"],"69":["b","D7E62E"],"70":["c","C7CC8F"],"71":["h","822032"],"72":["e","FF9C4D"],"73":["c","6A58E6"],"74":["c","FF8995"],"75":["c","F4B032"],"76":["e","C41111"],"77":["e","FB8F00"],"78":["c","06D6F1"],"79":["b","E9EEDA"],"80":["c","FFBE01"],"81":["e","FFDC73"],"82":["d","FF5B59"],"83":["h","FBB758"],"84":["f","E32636"],"85":["b","FFB96A"],"86":["b","B9E1A8"],"87":["b","00AFD8"],"88":["a","FFA500"],"89":["b","A91616"],"90":["c","FFAD99"],"91":["c","A67532"],"92":["c","B28A6B"],"93":["c","CCFFB2"],"94":["c","E6456D"],"95":["b","CC4429"],"96":["b","FFFDCC"],"97":["b","FFB9B2"],"98":["b","FFEE99"],"99":["b","E6CF5C"],"100":["c","CCB97A"],"101":["c","CC8B29"],"102":["d","F2A279"],"103":["c","D9B841"],"104":["b","DECF6F"],"105":["e","CC905C"],"106":["h","CC7033"],"107":["c","CC4475"]};
     function readGift() {
       var p = window.__GIFT__;
       if (!p || typeof p !== "object") return null;
       var ck = CATALOG[String(p.cocktailId)];
-      if (!LABELS[p.mood] || !ck) return null;
+      var nm = (window.__GIFT_COCKTAILS || {})[String(p.cocktailId)];
+      if (!LABELS[p.mood] || !ck || !nm) return null;
       return {
-        label: LABELS[p.mood], cocktail: ck[0], glass: ck[1], color: ck[2], story: ck[3],
+        label: LABELS[p.mood], cocktail: nm[0], glass: ck[0], color: ck[1], story: nm[1],
         letter: Array.from(typeof p.message === "string" ? p.message : "").slice(0, 200).join("").trim(),
         nick: Array.from(typeof p.name === "string" ? p.name : "").slice(0, 20).join("").trim(),
         worn: Array.isArray(p.garnish) ? p.garnish.slice(0, 8) : []
@@ -512,28 +562,28 @@
 
     function renderWords() {
       if (state === "done") {
-        $("eyebrow").textContent = NICK ? subj(NICK) + " 보낸" : "모지또 바에서";
-        $("headline").textContent = mood.label + " 한 잔";
+        $("eyebrow").textContent = NICK ? fill(T.fromNamed, NICK) : T.bar;
+        $("headline").textContent = fill(T.headline, NICK, mood.label);
         $("hint").textContent = ""; $("hint").hidden = true; // 받은 뒤엔 안내 글 없음(빅터 12-09 — 답잔은 맨 아래 단추 하나로)
       } else {
-        $("eyebrow").textContent = "모지또 바에서";
-        $("headline").textContent = NICK ? NICK + " 님이\n한 잔 보내셨어요" : "한 잔이\n도착했어요";
-        $("hint").textContent = "잔을 눌러 어떤 잔인지 확인해 보세요"; $("hint").hidden = false;
+        $("eyebrow").textContent = T.bar;
+        $("headline").textContent = NICK ? fill(T.sentNamed, NICK) : T.sentAnon;
+        $("hint").textContent = T.hint; $("hint").hidden = false;
       }
     }
     function renderCard() {
       var done = state === "done";
-      $("cardLabel").textContent = NICK ? subj(NICK) + " 보낸 한 잔" : "선물 받은 한 잔"; // 누가 보냈는지는 처음부터 보인다 — 궁금한 건 '어떤 잔'(빅터 12-09)
-      $("cardTitle").textContent = done ? mood.cocktail : "어떤 잔일까요?";
+      $("cardLabel").textContent = NICK ? fill(T.cardNamed, NICK) : T.cardAnon; // 누가 보냈는지는 처음부터 보인다 — 궁금한 건 '어떤 잔'(빅터 12-09)
+      $("cardTitle").textContent = done ? mood.cocktail : T.cardTitle; $("cardSub").textContent = T.cardSub;
       $("cardSub").hidden = done;
-      $("letterLabel").textContent = NICK ? NICK + "의 한 마디" : "한 마디";
+      $("letterLabel").textContent = NICK ? fill(T.letterNamed, NICK) : T.letterAnon;
       $("letterText").textContent = mood.letter;
       $("story").textContent = mood.story;
       $("letter").hidden = !(done && withMsg);
       $("story").hidden = !done;
       $("shareImage").hidden = !done; // 이미지 공유는 잔을 연 뒤에만
       $("mini").toggleAttribute("hidden", !done); // 열기 전엔 카드에 잔 그림을 두지 않는다(빅터 12-09)
-      glass.setAttribute("aria-label", done ? mood.cocktail : "잔을 눌러 어떤 잔인지 확인해 보세요");
+      glass.setAttribute("aria-label", done ? mood.cocktail : T.hint);
     }
     // 잔 채우기 — 위 겹(채워진 잔)을 음료 칸 아래 끝에서 위 끝까지 드러낸다
     function setFill(on, ms) {
