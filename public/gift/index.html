@@ -301,6 +301,11 @@
   .foot2 a { color: inherit; }
   .gone { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 24px; text-align: center; color: #fff; }
   .gone img { height: 20px; margin-bottom: 18px; opacity: 0.92; }
+  .shotover { position: fixed; inset: 0; z-index: 50; box-sizing: border-box; padding: 20px 20px 28px; background: rgba(0, 0, 0, .96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .shotover[hidden] { display: none; }
+  .shotover img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); border-radius: 14px; -webkit-touch-callout: default; user-select: auto; -webkit-user-select: auto; }
+  .shotover p { margin: 0; font-size: 15px; color: rgba(255, 255, 255, .8); text-align: center; }
+  .shotover button { appearance: none; border: 0; background: none; padding: 8px 16px; font: inherit; font-size: 15px; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .gone h1 { margin: 0; font-family: "MojittoStylish", var(--font); font-size: 22px; font-weight: 500; line-height: 1.4; }
   .gone p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
   .gone a { margin-top: 18px; color: #fff; font-size: 14px; }
@@ -414,20 +419,25 @@
   </div>
 
 </div>
+<div class="shotover" id="shotOver" hidden>
+  <img id="shotView" alt="" />
+  <p data-t="saveShot">그림을 길게 눌러 저장해 보세요</p>
+  <button type="button" data-t="closeShot">닫기</button>
+</div>
 <div class="gone" id="loading">
   <img src="logo.png" alt="Mojitto" />
 </div>
 <div class="gone" id="gone" hidden>
   <img src="logo.png" alt="Mojitto" />
   <h1 id="goneTitle">열 수 없는 선물이에요</h1>
-  <p id="goneText">링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요.</p>
+  <p id="goneText">링크가 잘렸거나 30일이 지나 사라졌을 수 있어요. 보낸 친구에게 다시 받아 보세요.</p>
   <a href="https://mojitto.bar/" data-t="learn">모지또 알아보기</a>
 </div>
 <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     var PEEK = "https://lounge-api-giyxgubu4q-du.a.run.app/peekGift";
-    var TEXT = {"ko":{"brand":"모지또","title":"칵테일 선물","bar":"모지또 바에서","sentNamed":"{n} 님이\n한 잔 보내셨어요","sentAnon":"한 잔이\n도착했어요","hint":"잔을 눌러 어떤 잔인지 확인해 보세요","fromNamed":"{n가} 보낸","headline":"{m} 한 잔","cardNamed":"{n가} 보낸 한 잔","cardAnon":"선물 받은 한 잔","cardTitle":"어떤 잔일까요?","cardSub":"잔을 눌러 확인해 보세요","letterNamed":"{n}의 한 마디","letterAnon":"한 마디","reply":"모지또에서 답잔 보내기","shareImage":"이미지로 공유하기","newTitle":"모지또가 처음이라면","intro1":"칵테일로 표현하는 오늘의 기분","intro2":"오늘 느낀 감정을 누르고 쉐-킷하면 나만의 한 잔이 나와요","intro3":"감정일기 모지또에서 오늘의 칵테일을 만나 보세요!","privacy":"개인정보처리방침","terms":"이용약관","learn":"모지또 알아보기","gone":["열 수 없는 선물이에요","링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요."],"expired":["기한이 지난 선물이에요","선물은 30일 동안 열 수 있어요."],"offline":["선물을 불러오지 못했어요","연결을 확인하고 잠시 뒤 다시 열어 주세요."],"moods":{"well_done":"수고했어","congrats":"축하해","cheer_up":"힘내","thanks":"고마워","miss_you":"보고 싶어","just":"그냥"}},"en":{"brand":"Mojitto","title":"Cocktail gift","bar":"From the Mojitto bar","sentNamed":"{n} sent you\na cocktail","sentAnon":"A cocktail\nhas arrived","hint":"Tap the glass to see which cocktail it is","fromNamed":"From {n}","headline":"A “{m}” glass","cardNamed":"A cocktail from {n}","cardAnon":"A cocktail for you","cardTitle":"Which cocktail is it?","cardSub":"Tap the glass to find out","letterNamed":"A few words from {n}","letterAnon":"A few words","reply":"Send one back in Mojitto","shareImage":"Share as image","newTitle":"New to Mojitto?","intro1":"Daily emotions with cocktails!","intro2":"Tap the emotions you felt today, SHAKE-IT, and get a cocktail of your own","intro3":"Meet today’s cocktail in Mojitto, the emotion diary!","privacy":"Privacy Policy","terms":"Terms of Use","learn":"Learn about Mojitto","gone":["This gift can’t be opened","The link may have been cut off. Ask your friend to send it again."],"expired":["This gift has expired","Gifts can be opened for 30 days."],"offline":["Couldn’t load the gift","Check your connection and try again in a moment."],"moods":{"well_done":"Well done","congrats":"Congrats","cheer_up":"Cheer up","thanks":"Thank you","miss_you":"Miss you","just":"Just because"}},"ja":{"brand":"モジット","title":"カクテルギフト","bar":"モジットのバーから","sentNamed":"{n}さんから\n一杯届きました","sentAnon":"一杯\n届きました","hint":"グラスをタップして、どんな一杯か確かめてみよう","fromNamed":"{n}さんから","headline":"「{m}」の一杯","cardNamed":"{n}さんからの一杯","cardAnon":"贈られた一杯","cardTitle":"どんな一杯でしょう？","cardSub":"グラスをタップして確かめてね","letterNamed":"{n}さんのひとこと","letterAnon":"ひとこと","reply":"モジットでお返しの一杯を贈る","shareImage":"画像でシェア","newTitle":"モジットがはじめてなら","intro1":"カクテルで表す今日の気分","intro2":"今日感じた気持ちをタップしてシェイクイットすると、自分だけの一杯ができあがります","intro3":"感情日記モジットで今日のカクテルに出会ってみてください！","privacy":"個人情報処理方針","terms":"利用規約","learn":"モジットについて","gone":["開けないギフトです","リンクが途中で切れているかもしれません。贈ってくれた友だちにもう一度もらってみてください。"],"expired":["期限が過ぎたギフトです","ギフトは30日間開けます。"],"offline":["ギフトを読み込めませんでした","接続を確認して、少ししてからもう一度開いてください。"],"moods":{"well_done":"おつかれさま","congrats":"おめでとう","cheer_up":"がんばって","thanks":"ありがとう","miss_you":"会いたい","just":"なんとなく"}},"zh-Hans":{"brand":"魔吉多","title":"鸡尾酒礼物","bar":"来自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"点一下杯子，看看是哪一杯","fromNamed":"来自 {n}","headline":"一杯“{m}”","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"会是哪一杯呢？","cardSub":"点一下杯子看看","letterNamed":"{n} 的一句话","letterAnon":"一句话","reply":"在魔吉多回送一杯","shareImage":"以图片分享","newTitle":"第一次用魔吉多？","intro1":"用鸡尾酒表达今天的心情","intro2":"点选今天感受到的情绪再SHAKE-IT，就能得到属于自己的一杯","intro3":"在情绪日记魔吉多，遇见今天的鸡尾酒吧！","privacy":"个人信息处理方针","terms":"使用条款","learn":"了解魔吉多","gone":["这份礼物打不开","链接可能不完整。请让朋友再发一次。"],"expired":["这份礼物已过期","礼物可在 30 天内打开。"],"offline":["没能加载礼物","请检查网络，稍后再打开。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"谢谢","miss_you":"想你了","just":"没什么理由"}},"zh-Hant":{"brand":"魔吉多","title":"雞尾酒禮物","bar":"來自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"點一下杯子，看看是哪一杯","fromNamed":"來自 {n}","headline":"一杯「{m}」","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"會是哪一杯呢？","cardSub":"點一下杯子看看","letterNamed":"{n} 的一句話","letterAnon":"一句話","reply":"在魔吉多回送一杯","shareImage":"以圖片分享","newTitle":"第一次用魔吉多？","intro1":"用雞尾酒表現出今天的心情","intro2":"點選今天感受到的情緒再SHAKE-IT，就能得到屬於自己的一杯","intro3":"在情緒日記魔吉多，遇見今天的雞尾酒吧！","privacy":"個人資料處理方針","terms":"使用條款","learn":"認識魔吉多","gone":["這份禮物打不開","連結可能不完整。請朋友再傳一次。"],"expired":["這份禮物已過期","禮物可在 30 天內開啟。"],"offline":["無法載入禮物","請檢查網路，稍後再開啟。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"謝謝","miss_you":"想你了","just":"沒什麼理由"}}};
+    var TEXT = {"ko":{"brand":"모지또","title":"칵테일 선물","bar":"모지또 바에서","sentNamed":"{n} 님이\n한 잔 보내셨어요","sentAnon":"한 잔이\n도착했어요","hint":"잔을 눌러 어떤 잔인지 확인해 보세요","fromNamed":"{n가} 보낸","headline":"{m} 한 잔","cardNamed":"{n가} 보낸 한 잔","cardAnon":"선물 받은 한 잔","cardTitle":"어떤 잔일까요?","cardSub":"잔을 눌러 확인해 보세요","letterNamed":"{n}의 한 마디","letterAnon":"한 마디","reply":"모지또에서 답잔 보내기","shareImage":"이미지로 공유하기","newTitle":"모지또가 처음이라면","intro1":"칵테일로 표현하는 오늘의 기분","intro2":"오늘 느낀 감정을 누르고 쉐-킷하면 나만의 한 잔이 나와요","intro3":"감정일기 모지또에서 오늘의 칵테일을 만나 보세요!","privacy":"개인정보처리방침","terms":"이용약관","learn":"모지또 알아보기","gone":["열 수 없는 선물이에요","링크가 잘렸거나 30일이 지나 사라졌을 수 있어요. 보낸 친구에게 다시 받아 보세요."],"saveShot":"그림을 길게 눌러 저장해 보세요","closeShot":"닫기","expired":["기한이 지난 선물이에요","선물은 30일 동안 열 수 있어요."],"offline":["선물을 불러오지 못했어요","연결을 확인하고 잠시 뒤 다시 열어 주세요."],"moods":{"well_done":"수고했어","congrats":"축하해","cheer_up":"힘내","thanks":"고마워","miss_you":"보고 싶어","just":"그냥"}},"en":{"brand":"Mojitto","title":"Cocktail gift","bar":"From the Mojitto bar","sentNamed":"{n} sent you\na cocktail","sentAnon":"A cocktail\nhas arrived","hint":"Tap the glass to see which cocktail it is","fromNamed":"From {n}","headline":"A “{m}” glass","cardNamed":"A cocktail from {n}","cardAnon":"A cocktail for you","cardTitle":"Which cocktail is it?","cardSub":"Tap the glass to find out","letterNamed":"A few words from {n}","letterAnon":"A few words","reply":"Send one back in Mojitto","shareImage":"Share as image","newTitle":"New to Mojitto?","intro1":"Daily emotions with cocktails!","intro2":"Tap the emotions you felt today, SHAKE-IT, and get a cocktail of your own","intro3":"Meet today’s cocktail in Mojitto, the emotion diary!","privacy":"Privacy Policy","terms":"Terms of Use","learn":"Learn about Mojitto","gone":["This gift can’t be opened","The link may have been cut off, or the gift may be gone after 30 days. Ask your friend to send it again."],"saveShot":"Press and hold the image to save it","closeShot":"Close","expired":["This gift has expired","Gifts can be opened for 30 days."],"offline":["Couldn’t load the gift","Check your connection and try again in a moment."],"moods":{"well_done":"Well done","congrats":"Congrats","cheer_up":"Cheer up","thanks":"Thank you","miss_you":"Miss you","just":"Just because"}},"ja":{"brand":"モジット","title":"カクテルギフト","bar":"モジットのバーから","sentNamed":"{n}さんから\n一杯届きました","sentAnon":"一杯\n届きました","hint":"グラスをタップして、どんな一杯か確かめてみよう","fromNamed":"{n}さんから","headline":"「{m}」の一杯","cardNamed":"{n}さんからの一杯","cardAnon":"贈られた一杯","cardTitle":"どんな一杯でしょう？","cardSub":"グラスをタップして確かめてね","letterNamed":"{n}さんのひとこと","letterAnon":"ひとこと","reply":"モジットでお返しの一杯を贈る","shareImage":"画像でシェア","newTitle":"モジットがはじめてなら","intro1":"カクテルで表す今日の気分","intro2":"今日感じた気持ちをタップしてシェイクイットすると、自分だけの一杯ができあがります","intro3":"感情日記モジットで今日のカクテルに出会ってみてください！","privacy":"個人情報処理方針","terms":"利用規約","learn":"モジットについて","gone":["開けないギフトです","リンクが途中で切れているか、30日が過ぎてなくなったのかもしれません。贈ってくれた友だちにもう一度もらってみてください。"],"saveShot":"画像を長押しして保存してみてください","closeShot":"閉じる","expired":["期限が過ぎたギフトです","ギフトは30日間開けます。"],"offline":["ギフトを読み込めませんでした","接続を確認して、少ししてからもう一度開いてください。"],"moods":{"well_done":"おつかれさま","congrats":"おめでとう","cheer_up":"がんばって","thanks":"ありがとう","miss_you":"会いたい","just":"なんとなく"}},"zh-Hans":{"brand":"魔吉多","title":"鸡尾酒礼物","bar":"来自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"点一下杯子，看看是哪一杯","fromNamed":"来自 {n}","headline":"一杯“{m}”","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"会是哪一杯呢？","cardSub":"点一下杯子看看","letterNamed":"{n} 的一句话","letterAnon":"一句话","reply":"在魔吉多回送一杯","shareImage":"以图片分享","newTitle":"第一次用魔吉多？","intro1":"用鸡尾酒表达今天的心情","intro2":"点选今天感受到的情绪再SHAKE-IT，就能得到属于自己的一杯","intro3":"在情绪日记魔吉多，遇见今天的鸡尾酒吧！","privacy":"个人信息处理方针","terms":"使用条款","learn":"了解魔吉多","gone":["这份礼物打不开","链接可能不完整，或已超过 30 天而消失。请让朋友再发一次。"],"saveShot":"长按图片即可保存","closeShot":"关闭","expired":["这份礼物已过期","礼物可在 30 天内打开。"],"offline":["没能加载礼物","请检查网络，稍后再打开。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"谢谢","miss_you":"想你了","just":"没什么理由"}},"zh-Hant":{"brand":"魔吉多","title":"雞尾酒禮物","bar":"來自魔吉多酒吧","sentNamed":"{n}\n送了你一杯","sentAnon":"有一杯\n送到了","hint":"點一下杯子，看看是哪一杯","fromNamed":"來自 {n}","headline":"一杯「{m}」","cardNamed":"{n} 送的一杯","cardAnon":"收到的一杯","cardTitle":"會是哪一杯呢？","cardSub":"點一下杯子看看","letterNamed":"{n} 的一句話","letterAnon":"一句話","reply":"在魔吉多回送一杯","shareImage":"以圖片分享","newTitle":"第一次用魔吉多？","intro1":"用雞尾酒表現出今天的心情","intro2":"點選今天感受到的情緒再SHAKE-IT，就能得到屬於自己的一杯","intro3":"在情緒日記魔吉多，遇見今天的雞尾酒吧！","privacy":"個人資料處理方針","terms":"使用條款","learn":"認識魔吉多","gone":["這份禮物打不開","連結可能不完整，或已超過 30 天而消失。請朋友再傳一次。"],"saveShot":"長按圖片即可儲存","closeShot":"關閉","expired":["這份禮物已過期","禮物可在 30 天內開啟。"],"offline":["無法載入禮物","請檢查網路，稍後再開啟。"],"moods":{"well_done":"辛苦了","congrats":"恭喜","cheer_up":"加油","thanks":"謝謝","miss_you":"想你了","just":"沒什麼理由"}}};
     // 받는 사람 브라우저 언어로 고른다(웹 초대장과 같은 규칙) — 모르는 언어는 영어
     function pickLang() {
       // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?lang=en|ja|zh-Hans|zh-Hant 로 언어를 고른다
@@ -757,10 +767,12 @@
     window.addEventListener("resize", function () { if (xmas) startSnow(); });
     $("reply").addEventListener("click", function () {
       var ua = navigator.userAgent || "";
-      location.href = /iPhone|iPad|iPod/.test(ua) ? "https://apps.apple.com/app/id1631717082"
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // 아이패드 사파리는 맥으로 보인다
+      location.href = isIOS ? "https://apps.apple.com/app/id1631717082"
         : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=co.teamblender.mojitto" : "https://mojitto.bar/";
     });
     $("shareImage").addEventListener("click", makeShot);
+    $("shotOver").addEventListener("click", function () { $("shotOver").hidden = true; $("shotView").removeAttribute("src"); });
 
     // ── 이미지로 공유하기 ─────────────────────────────────────────────
     // 화면의 그 부분(로고 + 장면 + 칵테일 카드 + 한 마디)을 캔버스에 다시 그려 그림 한 장으로 만든다.
@@ -867,16 +879,26 @@
       drawGlass(g, "glass-" + mood.glass, $("mini").getBoundingClientRect(), ox, oy, "#" + mood.color);
       if (!$("letter").hidden) ["letterLabel", "letterText"].forEach(function (id) { drawText(g, $(id), ox, oy); });
       g.restore();
-      var done = function (blob) {
-        if (!blob) return;
-        var file = null;
-        try { file = new File([blob], "mojitto-gift.png", { type: "image/png" }); } catch (e) {}
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
-        var link = document.createElement("a");
-        link.href = URL.createObjectURL(blob); link.download = "mojitto-gift.png";
-        document.body.appendChild(link); link.click(); link.remove();
+      // 그림을 화면에 띄운다 — 길게 눌러 저장(공유 창을 못 쓰는 곳·공유가 거절된 때의 길). 판을 누르면 닫힌다
+      var showShot = function () {
+        var url = "";
+        try { url = cv.toDataURL("image/png"); } catch (e) {}
+        if (!url || url.length < 64) return; // 그림을 못 만들었다(너무 큰 캔버스 등) — 띄울 것이 없다
+        $("shotView").src = url; $("shotOver").hidden = false;
       };
-      cv.toBlob(done, "image/png");
+      var done = function (blob) {
+        var file = null;
+        try { if (blob) file = new File([blob], "mojitto-gift.png", { type: "image/png" }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          // 공유 창을 그냥 닫은 것(AbortError)은 그대로 두고, 그 밖의 실패(권한·시간 초과 등)면 그림을 띄운다
+          navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== "AbortError") showShot(); });
+          return;
+        }
+        // 🚨 공유 창을 못 쓰는 브라우저(카카오톡 등 앱 안 브라우저) — 예전에는 내려받기를 시켰는데 그런 곳은 내려받기도
+        //    받지 않아 눌러도 아무 일이 없었다(적대 리뷰 2026-12-09 W1)
+        showShot();
+      };
+      if (cv.toBlob) cv.toBlob(done, "image/png"); else done(null);
     }
 
     // ── 보낸 사람 모지또 — 앱 MascotItem 과 같은 이름. 부위마다 하나, 모르는 이름은 버린다. 빈 눈·입은 기본 얼굴(웹 초대장 dress 와 같다) ──
