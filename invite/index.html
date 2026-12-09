@@ -395,7 +395,7 @@
             if (l.indexOf("ko") === 0) return "ko";
             if (l.indexOf("ja") === 0) return "ja";
             if (l.indexOf("zh") === 0) {
-              return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
+              return /hans/.test(l) ? "zh-Hans" : /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans"; // 글자(hans·hant)를 지역보다 먼저 — zh-Hans-HK 는 간체다
             }
             if (l.indexOf("en") === 0) return "en";
           }
@@ -746,7 +746,7 @@
         // text/plain 으로 보내 사전 확인(OPTIONS) 없이 부른다. 실패하면 기본 모지또 + '친구' + '7일 동안 쓸 수 있어요' 그대로.
         var PEEK = "https://lounge-api-giyxgubu4q-du.a.run.app/peekInviteLink";
         function applyPeek(p) {
-          if (typeof p.displayName === "string" && p.displayName) { nick = p.displayName.slice(0, 20); renderScene(); }
+          if (typeof p.displayName === "string" && p.displayName) { nick = Array.from(p.displayName).slice(0, 20).join(""); renderScene(); } // 글자 단위로 자른다 — 끝 이모지가 반쪽으로 깨지지 않게
           if (Array.isArray(p.garnish)) dress(p.garnish);
           if (typeof p.expiresAt === "number") startCountdown(p.expiresAt);
           pour(p.cocktail);
