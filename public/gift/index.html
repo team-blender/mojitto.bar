@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>칵테일 선물 | 모지또</title>
+<meta name="description" content="친구가 모지또에서 칵테일 한 잔을 선물했어요. 눌러서 어떤 잔인지 확인해 보세요." />
+<!-- 선물은 사람마다 다른 주소라 검색에 올리지 않는다 -->
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#111111" />
+<!-- 미리보기 카드는 모든 선물이 같다 — 어떤 칵테일인지·한 마디는 연 사람만 본다 -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="모지또" />
+<meta property="og:title" content="칵테일 선물이 도착했어요" />
+<meta property="og:description" content="눌러서 어떤 잔인지 확인해 보세요" />
+<meta property="og:image" content="https://mojitto.bar/gift/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.png" />
+<style>
+  /* 짜임: 위에 시안 설명과 조작 칩 → 가운데 폰 틀(받는 사람이 보는 웹 화면, 웹 초대장과 같은 틀) → 아래 임시인 것 목록.
+     폰 틀 안은 앱·웹 초대장 색을 그대로 쓴다(늘 어두운 화면). 바깥만 보는 사람 테마를 따른다. */
+  :root {
+    color-scheme: dark;
+    --bg: #0b0b0c;
+    --fg: #f2f2f3;
+    --muted: #9a9aa0;
+    --chip: #1d1d20;
+    --chip-line: #2c2c31;
+    --chip-on: #f2f2f3;
+    --chip-on-fg: #111113;
+    --frame-line: #2a2a2e;
+    --font: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+      "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    /* 폰 틀 안(웹 초대장 값 그대로) */
+    --ground: #111111;
+    --ink: #ffffff;
+    --soft: rgba(255, 255, 255, 0.68);
+    --faint: rgba(255, 255, 255, 0.42);
+    --line: rgba(255, 255, 255, 0.10);
+    --drink: #cc8b29;
+    /* 장면 벽 — 잔 색 계열 다섯 빛깔(스크립트가 잔마다 계산해 넣는다) */
+    --w0: #5a4630; --w1: #8a6a36; --w2: #6f6a34; --w3: #6a4a34; --w4: #7c6238;
+    /* 잔을 열기 전 벽 — 어떤 잔인지 색으로 미리 드러나지 않게 따뜻한 회색 */
+    --n0: #47413c; --n1: #6a625a; --n2: #5c5650; --n3: #4c4640; --n4: #605850;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --bg: #ececef; --fg: #17171a; --muted: #62626a; --chip: #ffffff; --chip-line: #d6d6dc;
+      --chip-on: #17171a; --chip-on-fg: #ffffff; --frame-line: #cfcfd6;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ececef; --fg: #17171a; --muted: #62626a; --chip: #ffffff; --chip-line: #d6d6dc;
+    --chip-on: #17171a; --chip-on-fg: #ffffff; --frame-line: #cfcfd6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.6;
+    word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%;
+    padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 400px; margin: 0 auto; display: grid; gap: 18px; }
+  .intro h1 { font-size: 22px; font-weight: 700; line-height: 1.3; }
+  .intro p { margin-top: 4px; color: var(--muted); }
+  .panel { display: grid; gap: 10px; }
+  .panel .cap { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: inherit; font-size: 14px; line-height: 1; padding: 10px 14px; border-radius: 999px; cursor: pointer;
+    background: var(--chip); color: var(--fg); border: 1px solid var(--chip-line);
+  }
+  .chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-fg); border-color: var(--chip-on); }
+  .chip:focus-visible, .btn:focus-visible, .glass:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .notes h2 { font-size: 15px; font-weight: 700; }
+  .notes ul { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+  .notes li { display: grid; grid-template-columns: 12px 1fr; color: var(--muted); font-size: 14px; }
+  .notes li::before { content: "∙"; }
+
+  /* ── 보내는 화면(안): 앱 화면이라 앱 값 그대로 — 바탕 gray8 #121212 · 카드 gray6 #262626 모서리 10 · 주 버튼 gray4 #363636 · 좌우 16.
+        틀은 파일 백업 화면(머리줄 44: 뒤로 + 가운데 제목 16), 줄·글칸·버튼·칩·고르기 카드는 Cheers 댓글 쓰기 시트와 칵테일 고르기 시트 값 */
+  @font-face { font-family: "MojittoStylish"; src: url("fonts/gmarket-medium.otf") format("opentype"); font-display: swap; }
+  .sendsec h2, .recvsec h2 { font-size: 15px; font-weight: 700; }
+  .sendsec > p, .recvsec > p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .phone.app { position: relative; margin-top: 14px; background: #121212; min-height: 680px; font-size: 16px; }
+  .sd-bar { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; }
+  .sd-bar svg { position: absolute; left: 16px; top: 9px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sd-body { padding: 20px 16px 24px; text-align: left; display: flex; flex-direction: column; min-height: 636px; } /* 주 버튼은 화면 바닥에 */
+  .sd-scene { position: relative; aspect-ratio: 806 / 470; border-radius: 10px; overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--n0); }
+  .sd-scene::before, .sd-scene .tint { content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(24px); }
+  .sd-scene::before {
+    background: radial-gradient(42% 30% at 30% 22%, var(--n1), transparent 72%), radial-gradient(50% 40% at 78% 45%, var(--n2), transparent 70%),
+      radial-gradient(45% 35% at 22% 62%, var(--n3), transparent 70%), radial-gradient(70% 40% at 60% 95%, var(--n4), transparent 70%), var(--n0);
+  }
+  .sd-scene .tint {
+    opacity: 0; transition: opacity 0.7s ease;
+    background: radial-gradient(42% 30% at 30% 22%, var(--w1), transparent 72%), radial-gradient(50% 40% at 78% 45%, var(--w2), transparent 70%),
+      radial-gradient(45% 35% at 22% 62%, var(--w3), transparent 70%), radial-gradient(70% 40% at 60% 95%, var(--w4), transparent 70%), var(--w0);
+  }
+  .sd-scene.on .tint { opacity: 1; }
+  .sd-scene::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .sd-words { position: absolute; left: 12px; right: 12px; top: calc((100% - 28cqw) / 2); transform: translateY(-50%); text-align: center; color: #fff; }
+  .sd-eyebrow { font-size: 12px; color: rgba(255, 255, 255, 0.72); }
+  .sd-headline { margin-top: 3px; font-family: "MojittoStylish", var(--font); font-size: 20px; font-weight: 500; line-height: 1.4; } /* 타이틀 = 칵테일 이름 글꼴(빅터 12-09) */
+  .sd-mascot { position: absolute; bottom: -2.2cqw; left: 27.5cqw; width: 26.5cqw; aspect-ratio: 540 / 436; transform: scaleX(-1); }
+  .sd-mascot img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+  .sd-glass { position: absolute; bottom: 0; left: 50cqw; height: 28cqw; width: 17.15cqw; }
+  .sd-glass svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .sd-glass .full { clip-path: inset(100% 0 0 0); }
+  /* 마음 칩 — 칵테일 도감 세트 칩(높이 28 · gray6 알약 · gray1 12.5 · 고른 칩은 흰 알약) */
+  .sd-chips { margin: 16px -16px 0; padding: 0 16px 2px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } /* 한 줄 · 넘치면 좌우로 민다(빅터 12-09) */
+  .sd-chips::-webkit-scrollbar { display: none; }
+  .sd-chips .sd-chip { flex: none; }
+  .sd-chip { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: #262626; color: #b9b9b9; font: inherit; font-size: 12.5px; line-height: 28px; cursor: pointer; }
+  .sd-chip[aria-pressed="true"] { background: #fff; color: #121212; }
+  .sd-chip:focus-visible, .sd-row:focus-visible, .sd-send:focus-visible, .sd-pick:focus-visible, .sd-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* 칵테일 고르기 줄 — 댓글 쓰기 시트의 선물 줄(54 · gray6 카드 · 흰 16 · 오른쪽에 고른 잔 22×36 + 내 모지또 30×24) */
+  .sd-row { margin-top: 16px; width: 100%; height: 54px; padding: 0 16px; border: 0; border-radius: 10px; background: #262626; color: #fff; font: inherit; font-size: 16px; text-align: left; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .sd-row .lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sd-row .lbl.name { font-family: "MojittoStylish", var(--font); }
+  .sd-row .g { width: 22px; height: 36px; flex: none; transform: translateY(-4px); } /* 잔 바닥 = 모지또 바닥선(앱은 2 올림) */
+  /* 내 모지또 — 더보기 백바 줄과 같은 30×24 칸에 몸통이 꽉 차게(판 540×436 중 몸통 119~418 × 150~389), 모자는 칸 위로 넘친다 */
+  .sd-row .m { position: relative; width: 30px; height: 24px; flex: none; }
+  .sd-row .m img { position: absolute; left: -11.9px; top: -15.1px; width: 54.2px; height: 43.8px; max-width: none; }
+  /* 한 마디 글칸 — 댓글 쓰기 글칸(gray6 카드 · 최소 96 · 안쪽 14/12 · 15 · 힌트 gray2) */
+  .sd-input { margin-top: 12px; margin-bottom: 22px; flex: none; display: block; width: 100%; min-height: 96px; padding: 12px 14px; border: 0; border-radius: 10px; background: #262626; color: #fff; font: inherit; font-size: 15px; line-height: 1.5; resize: none; }
+  .sd-input::placeholder { color: #7a7a7a; }
+  .sd-input:focus { outline: none; }
+  /* 주 버튼 — 46 · gray4 카드 · 흰 굵은 15 · 안쪽 오른쪽에 남은 글자 수(gray2 12) */
+  .sd-send { position: relative; margin-top: auto; width: 100%; height: 46px; border: 0; border-radius: 10px; background: #363636; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .sd-send[aria-disabled="true"] { opacity: 0.4; }
+  .sd-send .left { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 400; color: #7a7a7a; }
+  .sd-toast { margin-top: 12px; font-size: 13px; color: #7a7a7a; text-align: center; }
+  /* 칵테일 고르기 시트 — gray7 · 위 모서리 30 · 제목 20 굵게(왼쪽 26 · 위 26) · 칩 줄 · 카드(고른 카드 흰 테두리) */
+  .sd-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .sd-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; display: flex; flex-direction: column; background: #1e1e1e; border-radius: 30px 30px 0 0; transform: translateY(102%); transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); text-align: left; }
+  .phone.app.picking .sd-dim { opacity: 1; pointer-events: auto; }
+  .phone.app.picking .sd-sheet { transform: none; }
+  .sd-sheet .hd { position: relative; padding: 26px 60px 0 26px; font-size: 20px; font-weight: 700; color: #fff; line-height: 1.3; }
+  .sd-x { position: absolute; right: 16px; top: 14px; width: 46px; height: 46px; border: 0; background: none; cursor: pointer; }
+  .sd-x svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .sd-tabs { margin-top: 16px; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: none; }
+  .sd-tabs::-webkit-scrollbar { display: none; }
+  .sd-tabs .sd-chip { flex: none; }
+  .sd-list { margin-top: 14px; padding-bottom: 32px; overflow-y: auto; }
+  .sd-pick { display: flex; gap: 14px; align-items: flex-start; width: calc(100% - 32px); margin: 0 16px 10px; padding: 14px 16px; border: 1px solid transparent; border-radius: 10px; background: #262626; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+  .sd-pick[aria-pressed="true"] { border-color: #fff; }
+  .sd-pick.locked { opacity: 0.4; }
+  .sd-pick .g { width: 36px; height: 59px; flex: none; }
+  .sd-pick .nm { display: flex; align-items: center; gap: 6px; font-family: "MojittoStylish", var(--font); font-size: 16px; line-height: 1.4; }
+  .sd-pick .coin { width: 16px; height: 16px; border-radius: 50%; background: #ffba01; flex: none; }
+  .sd-pick .st { margin-top: 4px; font-size: 12px; line-height: 1.55; color: #7a7a7a; white-space: pre-line; }
+  @media (prefers-reduced-motion: reduce) { .sd-scene .tint, .sd-sheet, .sd-dim { transition: none; } }
+
+  /* ── 공유되는 이미지(안): 받는 화면의 그 부분(로고 + 장면 + 칵테일 카드 + 한 마디)을 그대로 그림 한 장으로 만든다(빅터 12-09) */
+  .shot h2 { font-size: 15px; font-weight: 700; }
+  .shot p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .shot img { display: block; margin: 14px auto 0; width: min(100%, 320px); height: auto; border-radius: 16px; border: 1px solid var(--frame-line); }
+
+  /* ── 보내는 쪽 진입점(안): 앱 칵테일 탭 머리줄을 치수 그대로 옮긴 그림(높이 44 · 왼쪽 도감 48칸·라운지 36칸 · 가운데 로고 22 · 오른쪽 검색 48칸) */
+  .entry h2 { font-size: 15px; font-weight: 700; }
+  .entry p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .entry .cap { margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .appbar { position: relative; height: 44px; margin-top: 6px; border-radius: 12px; background: #111111; border: 1px solid var(--frame-line); overflow: hidden; }
+  .appbar .slot { position: absolute; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .appbar svg { display: block; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .appbar .logo { position: absolute; left: 50%; top: 50%; height: 22px; transform: translate(-50%, -50%); }
+  .appbar .s-collection { left: 5px; width: 48px; }
+  .appbar .s-lounge { left: 53px; width: 36px; }
+  .appbar .s-search { right: 5px; width: 48px; }
+  .appbar .s-gift { right: 53px; width: 36px; }
+  .entry .big { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+  .entry .big .tile { width: 78px; height: 78px; flex: none; border-radius: 12px; background: #111111; border: 1px solid var(--frame-line); display: flex; align-items: center; justify-content: center; }
+  .entry .big .tile svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .entry .big p { margin: 0; }
+
+  /* ── 폰 틀: 여기부터가 받는 사람이 보는 실제 화면 ───────────────────────── */
+  .phone { border-radius: 28px; overflow: hidden; background: var(--ground); color: var(--ink); border: 1px solid var(--frame-line); font-size: 16px; }
+  .page { padding: 0 16px 28px; display: flex; flex-direction: column; text-align: center; }
+  .top { height: 60px; display: flex; align-items: center; justify-content: center; }
+  .top img { height: 18px; display: block; }
+  .lounge { width: 100%; border-radius: 20px; overflow: hidden; background: #1c1c1c; }
+
+  /* 위 장면 — 크기는 웹 초대장(앱 CheersCardScene 비율)을 그대로: 잔 높이 0.32W · 모지또 몸통 폭 0.17W. 1cqw = 판 폭의 1% */
+  .scene { position: relative; width: 100%; aspect-ratio: 806 / 700; /* 웹 초대장은 806/820 — 글 위아래가 휑해서 낮춤(빅터 12-08) */ overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--n0); }
+  /* 벽 두 겹: 아래는 열기 전의 회색, 위(.tint)는 잔 색 계열 — 잔을 열면 위 겹이 스며든다 */
+  .scene::before, .scene .tint { content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px); }
+  .scene::before {
+    background:
+      radial-gradient(42% 30% at 30% 22%, var(--n1), transparent 72%),
+      radial-gradient(50% 40% at 78% 45%, var(--n2), transparent 70%),
+      radial-gradient(45% 35% at 22% 62%, var(--n3), transparent 70%),
+      radial-gradient(70% 40% at 60% 95%, var(--n4), transparent 70%),
+      var(--n0);
+  }
+  .scene .tint {
+    opacity: 0; transition: opacity 0.9s ease;
+    background:
+      radial-gradient(42% 30% at 30% 22%, var(--w1), transparent 72%),
+      radial-gradient(50% 40% at 78% 45%, var(--w2), transparent 70%),
+      radial-gradient(45% 35% at 22% 62%, var(--w3), transparent 70%),
+      radial-gradient(70% 40% at 60% 95%, var(--w4), transparent 70%),
+      var(--w0);
+  }
+  .scene.revealed .tint { opacity: 1; }
+  .scene.instant .tint { transition: none; }
+  /* 크리스마스 기간의 눈 — 앱 칵테일 탭 눈과 같은 흰 점. 벽 위, 모지또·글 뒤 */
+  .scene .snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .scene::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .words { position: absolute; left: 16px; right: 16px; top: calc((100% - 32cqw) / 2); transform: translateY(-50%); transition: opacity 0.3s; } /* 잔(높이 32cqw) 위 빈 곳의 한가운데 */
+  .words.fade { opacity: 0; }
+  .eyebrow { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+  .headline { margin-top: 4px; font-family: "MojittoStylish", var(--font); font-size: 24px; font-weight: 500; line-height: 1.4; white-space: pre-line; } /* 타이틀 = 칵테일 이름 글꼴(빅터 12-09) — 받는 사람 기기와 상관없이 같은 모습 */
+  .hint { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
+
+  .mascot { position: absolute; bottom: -2.5cqw; width: 30.3cqw; aspect-ratio: 540 / 436; }
+  .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+  .mascot.sender { left: 25.8cqw; transform: scaleX(-1); } /* 장면엔 보낸 사람과 잔만 — 둘을 가운데로 모은다. 받는 사람 모지또는 두지 않는다(빅터 12-09: 화면을 보는 사람이 곧 받는 사람) */
+  /* 크리스마스 기간 머리 위 장식 — 앱 결과 카드 규칙 그대로: 폭 = 몸통 폭, 오른쪽 끝 = 몸통 오른쪽 끝, 몸통 위 끝에서 22dp 위(판 540×436 좌표로 환산) */
+  .mascot .decor { position: absolute; left: 22.04%; width: 55.37%; top: -69.95%; height: auto; inset-block-end: auto; }
+  .mascot.hop { animation: hop 0.5s cubic-bezier(0.3, 0.9, 0.4, 1); }
+  .mascot.sender.hop { animation-name: hopf; }
+  @keyframes hop { 0%, 100% { transform: none; } 40% { transform: translateY(-3.2cqw); } }
+  @keyframes hopf { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateY(-3.2cqw); } }
+
+  /* 보낸 잔 — 왼쪽 밖에서 바 위를 미끄러져 와 보낸 사람 옆에 선다 */
+  .glass {
+    position: absolute; bottom: 0; left: 50cqw; height: 32cqw; width: 19.6cqw; display: block; transform-origin: 50% 100%;
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .glass svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 50% 100%; }
+  /* 잔 두 겹: 아래는 빈 잔, 위는 채워진 잔 — 위 겹을 아래에서부터 드러내 액체가 차오르게 한다(앱 '액체 채우기'처럼) */
+  .glass .full { clip-path: inset(100% 0 0 0); }
+  .glass.sliding svg { animation: lean 1.15s cubic-bezier(0.3, 0, 0.3, 1) both; }
+  @keyframes lean { /* 달려오는 동안 뒤로 눕고, 멈추면 앞으로 쏠렸다 선다 */
+    0% { transform: rotate(-7deg); } 62% { transform: rotate(-5deg); } 80% { transform: rotate(4deg); } 91% { transform: rotate(-1.4deg); } 100% { transform: none; }
+  }
+  .glass.idle svg { animation: wobble 3s ease-in-out 0.9s infinite; }
+  @keyframes wobble {
+    0%, 32%, 100% { transform: none; } 5% { transform: rotate(-3.5deg); } 12% { transform: rotate(3deg); } 19% { transform: rotate(-1.8deg); } 26% { transform: rotate(0.8deg); }
+  }
+  .drop { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; }
+
+  /* 칵테일 카드 — 평범한 둥근 카드 한 장(이름표 → 이름 → 스토리). 표·점선·양옆 홈 같은 초대장 모양은 쓰지 않는다(빅터 12-08) */
+  .cocktail { margin: 16px; padding: 16px 18px; border-radius: 14px; background: #2a2a2a; text-align: left; transition: opacity 0.3s; }
+  .cocktail.fade { opacity: 0; }
+  /* 머리줄: 왼쪽 이름표·이름, 오른쪽 잔 그림. 잔 바닥을 이름 글자 아래 끝에 맞춘다(빅터 12-08) */
+  .cocktail .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .cocktail .label { grid-column: 1; grid-row: 1; font-size: 12px; color: var(--faint); }
+  .cocktail .title { grid-column: 1; grid-row: 2; margin-top: 2px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+  .cocktail .sub { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; font-size: 13px; color: var(--soft); line-height: 1.5; }
+  .cocktail .mini { grid-column: 2; grid-row: 1 / span 2; align-self: end; width: 28px; height: 46px; transform: translateY(-4.4px); } /* 이름 줄 상자 아래 끝 → 한글 글자 아래 끝까지 4.4px(19px·줄 높이 1.35 실측). 여백으로 올리면 줄 높이가 늘어 다시 어긋난다 */
+  .cocktail .story { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--soft); white-space: pre-line; }
+
+  /* 받은 뒤에 나타나는 한 마디 — 칵테일 카드와 같은 바탕의 조용한 카드 */
+  .note { margin: 0 16px 16px; padding: 16px 18px; border-radius: 14px; background: #2a2a2a; text-align: left; }
+  .note .label { font-size: 12px; color: var(--faint); }
+  .note .text { margin-top: 6px; font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, 0.9); white-space: pre-line; }
+  .note.reveal { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .note.letter.reveal { animation-delay: 0.12s; } /* 칵테일 카드가 바뀐 뒤 한 마디가 뒤따라 올라온다 */
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .actions { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; height: 54px; padding: 0 18px; border-radius: 12px;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--line); background: #1c1c1c; color: var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: #111; border-color: var(--ink); }
+  .btn:active { opacity: 0.8; }
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mocknote { font-size: 13px; color: var(--faint); text-align: center; }
+  .about { width: 100%; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; }
+  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .about p { color: var(--soft); font-size: 15px; }
+  .about p > span { display: block; text-wrap: balance; }
+  .about .nb { white-space: nowrap; } /* '쉐-킷'이 '-' 뒤에서 갈라지지 않게 */ /* 문장마다 한 줄 · 넘치면 두 줄로 고르게(끝에 한 낱말만 떨어지지 않게) */
+  .about .stores { margin-top: 16px; }
+  .foot2 { padding-top: 28px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
+  @media (prefers-reduced-motion: reduce) {
+    .glass.idle svg, .glass.sliding svg { animation: none; }
+    .scene .tint { transition: none; }
+    .note.reveal { animation: none; }
+  }
+
+  /* ── 받는 웹 쪽(시안 틀을 걷고 화면 가득) ── */
+  html, body { background: var(--ground) !important; color: var(--ink); margin: 0; }
+  body { padding: 0 !important; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 !important; display: block; }
+  .phone { border: 0; border-radius: 0; }
+  .foot2 a { color: inherit; }
+  .gone { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 24px; text-align: center; color: #fff; }
+  .gone img { height: 20px; margin-bottom: 18px; opacity: 0.92; }
+  .gone h1 { margin: 0; font-family: "MojittoStylish", var(--font); font-size: 22px; font-weight: 500; line-height: 1.4; }
+  .gone p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
+  .gone a { margin-top: 18px; color: #fff; font-size: 14px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="glass-a" viewBox="0 0 71 116">
+          <path class="drink" d="M24.18 89.39l1 1c2.34 2.33 4.93 2.55 8.22 2.55 3.28 0 6.76-1.22 9.1-3.55 9.98-9.96 2.77-29.84 2.77-29.84-1.28-3.89-1.57-11.23-1.57-11.23-0.4-6.36 0.73-15.56 2.07-19.89 0.46-1.48 1.15-2.99-0.39-2.99l-23.36 0.01c-1.54 0-1.58 1.5-1.12 2.99 1.34 4.33 2.47 13.53 2.07 19.9 0 0-0.28 7.34-1.57 11.23 0 0-7.22 19.88 2.77 29.84"/>
+          <path fill="#fff" fill-rule="evenodd" d="M25.18 88.39c-9.98-9.96-2.77-28.84-2.77-28.84 1.28-3.89 1.57-11.23 1.57-11.23 0.4-6.36-0.73-14.56-2.07-18.89-0.46-1.48-0.42-2.99 1.12-2.99h21.36c1.54 0 0.85 1.5 0.39 2.99-1.35 4.33-2.47 12.53-2.07 18.9 0 0 0.28 7.34 1.57 11.23 0 0 7.22 18.88-2.77 28.84-2.34 2.33-4.82 3.55-8.1 3.55-3.28 0-5.88-1.22-8.22-3.55m12.47 20.97a2.58 2.58 0 0 1-2.02-2.53v-8.56c0-1.38 0.87-2.61 2.18-3.02 2.05-0.65 3.95-1.75 5.5-3.3 11.2-11.18 4.3-32.36 4.3-32.36-1.44-4.36-1.76-12.6-1.76-12.6-0.45-7.14 2.01-16.34 3.52-21.2 0.52-1.66-0.72-3.35-2.45-3.35H19.87c-1.73 0-2.97 1.68-2.45 3.35 1.51 4.86 3.97 14.06 3.52 21.2 0 0-0.32 8.24-1.76 12.6 0 0-6.9 21.18 4.3 32.36a13.48 13.48 0 0 0 5.36 3.26c1.29 0.42 2.15 1.64 2.15 3.01v8.62c0 1.21-0.82 2.25-1.99 2.52l-11.53 2.66c-0.85 0.2-1.55 0.9-1.62 1.78-0.09 1.16 0.81 2.13 1.93 2.13h31.73c1.14 0 2.04-0.98 1.94-2.15-0.08-0.89-0.79-1.59-1.65-1.78z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.17 25.99c-0.87-0.77-4.38-4.29-2.19-9.84 0.15-0.37 0.69-0.33 0.77 0.07 0.39 2.05 1.49 5.99 4.39 8.08 0.25 0.18 0.2 0.57-0.09 0.69l-2.47 1.05a0.39 0.39 0 0 1-0.41-0.06"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.98 22.74c-0.14-1.14-0.46-5.61 2.14-8.95 0.25-0.32 0.76-0.09 0.7 0.31-0.29 2.13-0.66 6.35 0.45 9.06a0.4 0.4 0 0 1-0.46 0.54l-2.53-0.62a0.4 0.4 0 0 1-0.3-0.34m11.45 0.97l3.11-11.39c0.14-0.51 0.64-0.83 1.16-0.74 1.69 0.32 5.35 1.35 8.04 4.37a2.22 2.22 0 0 1-0.04 2.98l-7.27 10.02z"/>
+        </symbol>
+<symbol id="glass-b" viewBox="0 0 71 116">
+          <path class="drink" d="M49.01,103.49 L51.27,41.82a3.71,3.71 0,0 0,-3.71 -3.85h-27.13a3.71,3.71 0,0 0,-3.71 3.82l1.81,61.67a3.85,3.85 0,0 0,3.84 3.73h22.8a3.85,3.85 0,0 0,3.84 -3.7"/>
+          <path fill="#fff" fill-rule="evenodd" d="M48.01,102.49a3.85,3.85 0,0 1,-3.84 3.7L23.37,106.19a3.85,3.85 0,0 1,-3.84 -3.73l-1.81,-59.67a3.71,3.71 0,0 1,3.71 -3.82h25.13a3.71,3.71 0,0 1,3.71 3.85zM48.96,34.43L19.03,34.43a4.42,4.42 0,0 0,-4.42 4.55l2.16,72.5a4.58,4.58 0,0 0,4.58 4.44L46.11,115.93a4.58,4.58 0,0 0,4.58 -4.41l2.69,-72.5a4.42,4.42 0,0 0,-4.42 -4.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m34.34,101.45 l6.95,-81.5"/>
+          <path fill="#fff" fill-rule="evenodd" d="M28.21,41.79c1.02,-2.1 1.6,-4.64 1.47,-6.97 -0.15,-2.59 -1.58,-4.81 -3.82,-6.08 -2.3,-1.29 -5.7,-1.84 -8.22,-0.96 -0.26,0.09 -0.51,0.2 -0.75,0.34 -0.68,0.39 0.05,2.33 0.25,2.88 0.56,1.56 1.45,2.98 2.5,4.25 0.99,1.2 2.14,2.27 3.36,3.23 0.45,0.35 5.14,3.48 5.22,3.32"/>
+          <path fill="#fff" fill-rule="evenodd" d="M35.83,27.52c0.32,0.04 0.57,0.21 0.67,0.6 0.31,1.25 0.24,2.57 0.14,3.84 -0.18,2.46 -1.02,5.06 -3.14,6.52 -0.78,0.54 -1.67,0.88 -2.6,1.06 -0.21,0.04 -1.88,0.38 -1.96,0.23 -0.88,-1.76 -1.19,-3.99 -0.76,-5.91 0.34,-1.55 1.22,-2.91 2.43,-3.93 0.8,-0.67 1.72,-1.19 2.68,-1.61 0.57,-0.24 1.77,-0.89 2.54,-0.8"/>
+        </symbol>
+<symbol id="glass-c" viewBox="0 0 71 116">
+          <path class="drink" d="M57.78,45.88c1.78,-1.81 0.52,-4.89 -2,-4.9l-42.33,-0.07c-2.52,-0 -3.78,3.09 -2,4.89l20.57,27.75a3.32,3.32 0,0 0,5.35 -0.01z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.45,46.9 L37.1,72.23a2.95,2.95 0,0 1,-4.82 0.01L13.78,46.83c-1.6,-1.65 -0.47,-4.48 1.8,-4.48l38.07,0.06c2.27,0 3.4,2.83 1.8,4.48m4.17,-9.79 l-50.15,-0.03c-2.83,-0 -4.25,3.53 -2.25,5.59l22.59,30.6a12.27,12.27 0,0 1,2.38 7.28v26.01c0,1.23 -0.82,2.29 -1.98,2.57l-11.66,2.75c-0.88,0.21 -1.51,1.02 -1.51,1.95 0,1.11 0.87,2 1.94,2h31.61c0.99,0 1.92,-0.7 2.07,-1.71 0.15,-1.07 -0.53,-2.05 -1.52,-2.27l-12.3,-2.73c-1.18,-0.26 -2.02,-1.33 -2.02,-2.58v-25.64c0,-2.62 0.83,-5.16 2.36,-7.24l22.69,-30.96c2,-2.06 0.59,-5.59 -2.24,-5.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.16" stroke-linecap="round" d="m36.08,63.9 l21.65,-36.65"/>
+          <path fill="#fff" fill-rule="evenodd" d="M27.41,35.54c0,2.85 -2.24,5.16 -5.01,5.16 -2.77,0 -5.01,-2.31 -5.01,-5.16 0,-2.85 2.24,-5.16 5.01,-5.16 2.77,0 5.01,2.31 5.01,5.16"/>
+        </symbol>
+<symbol id="glass-d" viewBox="0 0 71 116">
+          <path class="drink" d="M34.84,78.66c1.97,0 4.5,-0.43 6.25,-1.34 4.08,-2.12 7.32,-5.37 9.48,-7.99 2.65,-3.21 4.18,-7.98 4.2,-12.15 0.05,-9.77 -4.19,-22.65 -6.12,-28.01 -0.55,-1.51 -2.55,-2.52 -4.16,-2.52L24.48,26.66a3.8,3.8 0,0 0,-3.58 2.51c-1.93,5.36 -6.17,18.24 -6.13,28.02 0.02,4.13 1.52,8.88 4.14,12.07 2.17,2.63 5.43,5.92 9.55,8.06 1.75,0.91 4.41,1.34 6.38,1.34"/>
+          <path fill="#fff" fill-rule="evenodd" d="M34.84,77.45c-1.86,0 -4.37,-0.41 -6.01,-1.28 -3.88,-2.04 -6.96,-5.18 -9,-7.69 -2.47,-3.04 -3.88,-7.57 -3.9,-11.51 -0.04,-9.32 3.95,-21.61 5.78,-26.72a3.58,3.58 0,0 1,3.37 -2.39h18.87c1.52,0 3.41,0.96 3.92,2.4 1.82,5.11 5.81,17.39 5.77,26.71 -0.02,3.97 -1.46,8.52 -3.96,11.58 -2.04,2.5 -5.1,5.6 -8.94,7.62 -1.65,0.87 -4.04,1.27 -5.89,1.27m2.78,3.61c6.18,-2.03 11.02,-6.78 14.02,-10.44 2.95,-3.61 4.66,-8.14 4.69,-12.82 0.05,-10.97 -4.64,-25.41 -6.79,-31.43a4.23,4.23 0,0 0,-3.98 -2.83H24.12a4.23,4.23 0,0 0,-3.98 2.83c-2.15,6.03 -6.84,20.47 -6.79,31.43 0.02,4.67 1.72,9.19 4.66,12.79 3,3.67 7.85,8.43 14.04,10.47l0.36,0.13v25.69a2.58,2.58 0,0 1,-1.99 2.52l-11.53,2.66c-0.85,0.2 -1.55,0.9 -1.62,1.78a1.95,1.95 0,0 0,1.93 2.12H50.94a1.96,1.96 0,0 0,1.94 -2.14c-0.08,-0.89 -0.79,-1.59 -1.65,-1.78l-12.17,-2.64a2.58,2.58 0,0 1,-2.02 -2.53V81.24z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.56,24.66c0.94,-4.94 -2.15,-9.7 -6.92,-10.63 -4.76,-0.93 -9.38,2.33 -10.32,7.28l-0.44,2.3 8.62,1.68 7.2,1.4a1.44,1.44 0,0 0,1.69 -1.16z"/>
+        </symbol>
+<symbol id="glass-e" viewBox="0 0 71 116">
+          <path class="drink" d="M56.78,103.32 L57.04,62.16c0.08,-2.18 -1.61,-4 -3.71,-4h-36.13c-2.09,0 -3.77,1.8 -3.71,3.97l-0.19,41.16c0.06,2.16 1.76,3.87 3.84,3.87h35.79c2.07,0 3.77,-1.7 3.84,-3.84"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.47,102.28c-0.08,2.14 -1.77,3.84 -3.84,3.84L18.83,106.12c-2.08,0 -3.78,-1.72 -3.84,-3.87l0.19,-39.16c-0.06,-2.17 1.62,-3.97 3.71,-3.97h33.13c2.11,0 3.79,1.81 3.71,4zM15.49,54.36a4.42,4.42 0,0 0,-4.42 4.55c0.05,1.66 0.1,19.16 0.16,52.5a4.58,4.58 0,0 0,4.58 4.44h38.77a4.58,4.58 0,0 0,4.58 -4.41l0.69,-52.5a4.42,4.42 0,0 0,-4.42 -4.59z"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m37.11,99.42 l6.16,-57.87"/>
+          <path fill="#fff" fill-rule="evenodd" d="M44.99,72.76c-0.29,3.3 -2.75,5.78 -5.5,5.54 -2.75,-0.24 -4.75,-3.11 -4.46,-6.41 0.29,-3.3 2.75,-5.78 5.51,-5.54 2.75,0.24 4.75,3.11 4.46,6.41M43.47,86.21c-0.35,3.3 -2.85,5.73 -5.6,5.45 -2.75,-0.29 -4.69,-3.19 -4.34,-6.49 0.35,-3.3 2.85,-5.73 5.6,-5.44 2.75,0.29 4.69,3.19 4.34,6.49"/>
+          <path fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width=".986" d="M43.71,38.03m-2.96,0a2.96,2.96 0,1 1,5.92 0a2.96,2.96 0,1 1,-5.92 0"/>
+        </symbol>
+<symbol id="glass-f" viewBox="0 0 71 116">
+          <path class="drink" d="M30.8,79.25s3.45,2.31 7.34,0c9.27,-6.55 8.62,-37.88 8.04,-47.4 -0.12,-2.01 -1.86,-3.58 -3.97,-3.58L26.73,28.28c-2.11,0 -3.85,1.57 -3.97,3.58 -0.58,9.51 -1.23,40.85 8.04,47.4"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.04,77.62c-8.65,-6.12 -8.05,-35.41 -7.51,-44.3 0.11,-1.88 1.74,-3.34 3.7,-3.34h14.45c1.97,0 3.59,1.47 3.7,3.34 0.54,8.89 1.15,38.18 -7.51,44.3 -3.63,2.16 -6.85,0 -6.85,0m20.01,34.43 l-12.1,-2.64c-1.17,-0.25 -2.01,-1.31 -2.01,-2.53V84.3c0,-0.43 0.24,-0.82 0.63,-0.98 0.36,-0.15 0.72,-0.33 1.08,-0.55 10.56,-7.47 9.82,-43.22 9.16,-54.07 -0.14,-2.29 -2.12,-4.08 -4.52,-4.08h-17.64c-2.4,0 -4.38,1.79 -4.52,4.08 -0.66,10.85 -1.4,46.6 9.16,54.07 0,0 0.5,0.33 1.34,0.64 0.42,0.16 0.71,0.56 0.71,1.02v22.47c0,1.21 -0.82,2.25 -1.98,2.52l-11.46,2.66c-0.85,0.2 -1.54,0.9 -1.62,1.78 -0.09,1.16 0.81,2.13 1.92,2.13H50.76c1.13,0 2.03,-0.98 1.93,-2.14 -0.08,-0.89 -0.79,-1.59 -1.65,-1.78"/>
+          <path fill="#fff" fill-rule="evenodd" d="M45.67,35.62c4.99,0 9.04,-4.11 9.04,-9.18 0,-5.07 -4.05,-9.18 -9.04,-9.18 -4.99,0 -9.04,4.11 -9.04,9.18 0,4.59 3.31,8.39 7.64,9.07"/>
+        </symbol>
+<symbol id="glass-h" viewBox="0 0 71 116">
+          <path class="drink" d="M17.07,32.51L17.07,86.24c0,0.81 0.36,1.58 0.98,2.07 8.65,6.86 20.56,7.04 29.4,0.43l0.55,-0.41a2.73,2.73 0,0 0,1.08 -2.19L49.07,32.51c0,-2.72 -2.11,-4.93 -4.71,-4.93L21.77,27.58c-2.6,0 -4.71,2.2 -4.71,4.93"/>
+          <path fill="#fff" fill-rule="evenodd" d="M15.35,29.52L15.35,85.29c-0.07,1.58 1.11,3.87 6.21,6.1 1.38,0.6 4.14,2.28 4.74,5.34v9.13c0.04,0.73 0,2.47 -0.83,2.7l-10.35,3.21c-0.51,0.26 -1.42,1.16 -1.02,2.7 0.17,0.47 0.81,1.44 2.03,1.54h35.42c0.63,-0.13 1.9,-0.77 1.9,-2.31 0,-0.51 -0.38,-1.67 -1.9,-2.18l-9.81,-2.64c-0.75,-0.2 -1.57,-0.56 -1.74,-1.34 -0.08,-0.4 -0.08,-0.9 -0.08,-1.67v-9.09c0.38,-1.8 1.31,-4.1 4,-5.15 1.82,-0.71 6.1,-2.71 7,-5.22 0.1,-0.28 0.12,-0.58 0.12,-0.88L51.05,74.22C56.57,74.09 61,69.49 61,63.84L61,53.45c0,-5.65 -4.43,-10.25 -9.95,-10.39v-13.55c0,-2.49 -1.99,-4.52 -4.43,-4.52L19.79,25c-2.45,0 -4.43,2.02 -4.43,4.52M57.45,63.84c0,3.66 -2.85,6.64 -6.41,6.77L51.05,46.68c3.56,0.13 6.41,3.11 6.41,6.77zM17.99,34.84v49.27c0,0.75 0.34,1.45 0.93,1.9a23.03,23.03 0,0 0,27.69 0.4l0.51,-0.37a2.48,2.48 0,0 0,1.01 -2.01L48.14,34.84c0,-2.49 -1.99,-4.52 -4.43,-4.52h-21.28c-2.45,0 -4.43,2.02 -4.43,4.52"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="M33,82.13 L37,15"/>
+        </symbol>
+</defs></svg>
+<div class="wrap" id="giftPage" hidden>
+  <div class="phone">
+    <div class="page">
+      <div class="top"><img src="logo.png" alt="Mojitto" /></div>
+      <div class="lounge">
+        <div class="scene" id="scene">
+          <div class="tint"></div>
+          <canvas class="snow" id="snow" hidden></canvas>
+          <div class="words" id="words">
+            <div class="eyebrow" id="eyebrow">모지또 바에서</div>
+            <div class="headline" id="headline">지우 님이
+한 잔 보내셨어요</div>
+            <div class="hint" id="hint">잔을 눌러 어떤 잔인지 확인해 보세요</div>
+          </div>
+          <div class="mascot sender" id="sender" aria-hidden="true">
+            <img src="../invite/mojitto/BASE.png" alt="" />
+            <img src="../invite/mojitto/EYE_WINK.png" alt="" />
+            <img src="../invite/mojitto/MOUTH_BASIC.png" alt="" />
+            <img src="../invite/mojitto/HEAD_BEANIE.png" alt="" />
+            <img class="decor" id="decorSender" src="xmas/decor_3.png" alt="" hidden />
+          </div>
+          <div class="glass" id="glass" role="button" tabindex="0" aria-label="잔을 눌러 어떤 잔인지 확인해 보세요">
+            <svg class="empty" viewBox="0 0 71 116" aria-hidden="true"><use id="glassEmpty" href="#glass-h" fill="rgba(255,255,255,0.16)" /></svg>
+            <svg class="full" id="glassFull" viewBox="0 0 71 116" aria-hidden="true"><use id="glassUse" href="#glass-h" fill="var(--drink)" /></svg>
+          </div>
+        </div>
+
+        <div class="cocktail" id="cardBody">
+          <div class="head">
+            <div class="label" id="cardLabel">지우가 보낸 한 잔</div>
+            <div class="title" id="cardTitle">어떤 잔일까요?</div>
+            <div class="sub" id="cardSub">잔을 눌러 확인해 보세요</div>
+            <svg class="mini" id="mini" viewBox="0 0 71 116" aria-hidden="true" hidden><use id="miniUse" href="#glass-h" fill="var(--drink)" /></svg>
+          </div>
+          <div class="story" id="story" hidden></div>
+        </div>
+
+        <div class="note letter" id="letter" hidden>
+          <div class="label" id="letterLabel">지우의 한 마디</div>
+          <div class="text" id="letterText"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="reply" type="button">모지또에서 답잔 보내기</button>
+        <button class="btn" id="shareImage" type="button" hidden>이미지로 공유하기</button>
+      </div>
+
+      <section class="about">
+        <h2>모지또가 처음이라면</h2>
+        <p><span>칵테일로 표현하는 오늘의 기분</span><span>오늘 느낀 감정을 누르고 <span class="nb">쉐-킷하면</span> 나만의 한 잔이 나와요</span><span>감정일기 모지또에서 오늘의 칵테일을 만나 보세요!</span></p>
+        <div class="stores">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=co.teamblender.mojitto">Google Play</a>
+          <a class="btn" href="https://apps.apple.com/app/id1631717082">App Store</a>
+        </div>
+      </section>
+      <div class="foot2">모지또 · <a href="/#/privacy">개인정보처리방침</a> · <a href="/terms/">이용약관</a></div>
+    </div>
+  </div>
+
+</div>
+<div class="gone" id="gone" hidden>
+  <img src="logo.png" alt="Mojitto" />
+  <h1 id="goneTitle">열 수 없는 선물이에요</h1>
+  <p id="goneText">링크가 잘렸을 수 있어요. 보낸 친구에게 다시 받아 보세요.</p>
+  <a href="https://mojitto.bar/">모지또 알아보기</a>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    // 선물 한 건 = 주소의 '#' 뒤(1.<base64url JSON>) — 앱(CocktailGiftLink)이 만든다. 서버에 가지 않는다.
+    var LABELS = { well_done: "수고했어", congrats: "축하해", cheer_up: "힘내", thanks: "고마워", miss_you: "보고 싶어", just: "그냥" };
+    // 칵테일 id → [이름, 잔 모양, 색, 스토리] — 앱 카탈로그·한국어 문구 원문 그대로
+    var CATALOG = {"1":["블러디 메리","b","E62E2E","금주법 시대에 만들어진 토마토 주스처럼 보이는 칵테일이에요. 몸에 좋은 토마토가 잔뜩 들어가 해장술로도 유명해요. 고된 하루 동안 고생한 마음을 이 칵테일이 풀어 줄 거예요."],"3":["상그리아","d","B31745","피를 흘린다는 상그리아의 어원은 강한 생명력을 의미해요. 마시면 취기와 함께 활기를 되찾을 수 있을 거예요."],"6":["오렌지 블로썸","c","FF7933","꽃과 열매가 동시에 열리는 오렌지의 풍요로움을 담은 칵테일이에요. 기쁨의 열매가 맺힌 오늘, 이 칵테일이 꽃이 되어 줄 거예요."],"7":["미모사","f","FFD43F","봄을 떠올리는 산뜻한 색채로 파티에서 자주 등장하는 칵테일이에요. 입 안에서 톡톡 터지는 상큼한 맛을 즐기다 보면 신이 날 거예요. 미모사로 오늘 하루 파티 기분을 내 볼까요?"],"9":["피냐콜라다","a","FDECB6","해적 선장이 선원들의 사기를 높이기 위해 만들었다는 유래가 있는 칵테일이에요. 파인애플의 상큼함과 코코넛 크림의 달콤함이 오늘 하루의 기분을 UP시켜 줄 거예요."],"11":["블루 먼데이","c","009AFF","월요일의 우울한 기분을 물리치기 위해 만들어진 칵테일이에요. 월요병도 물리치는 이 도수 높은 칵테일이 오늘의 마음을 위로해 줄 거예요."],"15":["에비에이션","c","93C8D6","비행이라는 의미를 가진 칵테일이에요. 무거운 마음의 부담을 덜어 주길 바라며 준비했어요. 상쾌한 레몬과 꽃 향기로 마음이 떠오를 거예요."],"19":["모히또","b","B2E645","모히또라는 이름은 마법의 부적을 의미하는 스페인 말 Mojo에서 비롯되었어요. 기분이 좋아지는 마법이 걸리길 바라며 이 청량한 칵테일을 준비했어요."],"33":["블루 사파이어","c","06C2EE","푸른 빛의 사파이어에 영감 받아 만들어진 칵테일이에요. 마음의 평화와 치유를 의미하는 사파이어 한 잔 어떠세요? 상큼달콤한 맛이 하루 동안 지친 마음을 달래 줄 거예요."],"35":["준 벅","a","D3E246","6월의 벌레를 의미하는 칵테일이에요. 초록빛 잔에 담긴 여름의 상쾌함과 활기를 맛보세요! 멜론과 코코넛의 달달함이 마음에 활력을 가져다 줄 거예요."],"36":["그래스호퍼","c","88D7AB","산뜻한 바람이 부는 풀밭의 메뚜기를 표현한 칵테일이에요. 상쾌하고 달콤한 민트 초코 맛에 기분이 펄쩍 뛰어오를 거예요."],"39":["진 토닉","b","DBE6D0","토닉은 전부터 약으로도 쓰였고 기운을 복돋우다라는 의미도 갖고 있어요. 알콜과 토닉이 어우러져 오늘의 다운된 기분을 치유해 줄 거예요."],"42":["미도리 사워","b","9FEE25","미도리는 일본어로 초록을 의미해요. 메론 맛이 가득한 미도리라는 술로 만든 칵테일이랍니다. 달달하고 상큼한 맛이 마음을 초록빛으로 물들여 줄 거예요."],"48":["아이리시 커피","h","B96B48","여정 중 추위에 지친 승객의 몸을 녹이기 위해 만들어진 칵테일이에요. 진하게 달콤하고 따뜻한 칵테일이 하루 동안 지친 마음을 녹여 줄 거예요."],"50":["X.Y.Z","c","EBDFC1","알파벳의 마지막 세 글자로 이루어진 이름은 '이 이상의 칵테일은 없다'라는 의미를 가졌어요. 기분 좋은 하루를 함께 마무리 할 더할나위 없이 좋은 칵테일이랍니다."],"51":["샴페인 칵테일","f","FFD881","축배의 자리에 함께하는 샴페인이 들어간 칵테일이에요. 잔 아래에서 계속 올라오는 거품은 '끊이지 않는 행복'을 의미한답니다. 앞으로도 행복이 끊이질 않길 바라며 준비했어요."],"52":["마이타이","e","FF5933","폴리네시아어로 '최고'라는 뜻을 가진 칵테일이에요. 열대 과일을 잔뜩 사용한 칵테일과 함께 휴양지에 온 기분을 내 보세요."],"53":["조엽수림","b","2A9154","조엽수림은 일년 내내 녹음이 무성한 삼림을 뜻해요. 조엽수림처럼 오늘의 즐거운 기분도 쭈욱 이어지길 바라요."],"54":["스위트 메모리","c","FF9C19","오늘의 즐거운 기분이 어디 가지 않도록 이 칵테일에 담아놓았어요. 오랫동안 잊히지 않을 달콤한 추억 한 잔 해 보세요!"],"55":["신데렐라","c","FFBF1C","알콜의 도움 없이도 충분히 즐거운 날을 위한 칵테일이에요. 걱정마세요! 알콜만 없을 뿐 상큼한 과일 맛은 풍부하거든요."],"56":["블루 하와이","a","30BBF2","1957년 하와이의 한 호텔 바에서 태어난 칵테일이에요. 4년 뒤 같은 이름의 엘비스 프레슬리 영화가 나오면서 더 유명해졌죠. 영화에서 엘비스 프레슬리가 부르는 노래 한 구절을 들어 볼래요?\n\"밤과 당신 그리고 블루 하와이. 오늘 밤은 천국과 같아요.\""],"57":["미즈와리","b","E6AC5C","위스키에 차가운 물을 몇 방울 타서 마시면 맛과 향이 더 풍부해진다고 해요. 오늘의 즐거움도 이 칵테일 한 잔으로 더 풍부해지면 좋겠어요."],"58":["스프리츠","d","FF4433","스프리츠라는 이름은 '솟아오르다'라는 독일어 어원에서 비롯되었어요. 이름 그대로 잔 아래에서 탄산 거품이 솟아오른답니다. 오늘의 좋은 기분이 더 솟아오르길 바라는 마음에 만들어 봤어요."],"59":["모스코 뮬","h","FFD56C","러시아어로 모스크바의 노새를 의미하는 칵테일이에요. 생강의 알싸함과 달콤함 그리고 라임의 상큼함이 가득 하답니다. 노새의 KICK에 눈이 번쩍 뜨일 거예요."],"60":["스타팅 오버","c","E6962E","새출발이라는 의미를 가진 칵테일이에요. 높은 도수의 칵테일로 오늘의 고난을 잊고 새출발하길 바라며 만들어 봤어요."],"61":["위스퍼","c","E67F2E","마음의 목소리는 속삭임(Whisper)과 같아 잘 들리지 않을 때가 있어요. 이 칵테일을 마시며 내 마음의 목소리에 귀를 기울여 볼까요?"],"62":["테이크 파이브","c","C9E673","데이브 브루벡이 작곡한 명곡 Take Five에 영감받아 만들어진 칵테일이에요. 만만치 않았던 하루. Take Five를 듣고 마시며 5분의 여유를 가져 볼까요?"],"63":["슬레지해머","c","E2E6A1","양손으로 힘껏 내리치는 큰 망치를 의미하는 칵테일이에요. 화끈한 술로 오늘 하루의 스트레스를 날려 버려요."],"64":["나이트 캡","c","FED785","쉽게 잠들지 못하는 밤을 위한 칵테일이에요. 향긋하고 달콤한 맛이 포근한 꿈으로 안내할 거예요. 계란 노른자가 있어 다음 날 기운도 난답니다."],"65":["테킬라 선라이즈","b","FF6C06","해가 떠오르는 풍경을 그려낸 주황빛 칵테일이에요. 우리의 마음을 따뜻하고 밝게 비춰 줄 태양이 떠오르길 바라며 이 칵테일을 준비했어요."],"66":["페니실린","e","E69B28","항생제라는 이름답게 몸에 좋은 재료들이 들어가요. 꿀, 레몬, 생강이 어우러진 상큼달콤하고 알싸한 맛은 마음도 치유해 줄 거예요."],"67":["프로즌 다이키리","c","D9E6A1","노벨문학상을 수상한 대작가 헤밍웨이의 슬럼프 시절을 함께 한 칵테일이에요. 헤밍웨이가 슬럼프를 극복하고 쓴 노인과 바다의 유명한 구절을 들어 볼래요?\n\"인간은 패배하기 위해 태어난 게 아니다. 인간은 파괴될 수는 있지만 패배하지는 않는다.\""],"68":["글룸 체이서","c","C1343C","우울한 기분을 쫓아낸다는 의미의 칵테일이에요. 잔 안에서 피어나는 오렌지향이 긴장을 풀어 주고 우울한 기분을 쫓아내 줄 거예요."],"69":["압생트 프라페","b","D7E62E","불어로 압생트는 고난, 프라페는 재빨리 얼리다라는 의미를 갖고 있어요. 시원하고 깔끔한 칵테일이 과열된 오늘의 마음을 식혀 줄 거예요."],"70":["마티니","c","C7CC8F","칵테일의 왕으로 불리우는 칵테일이에요. 단순한 레시피지만 그렇기에 깊은 맛을 느낄 수 있어요. 깊은 고민에 어울리는 깊은 맛의 술이에요. 한 모금할 때마다 고민이 조금씩 풀리길 바라며 준비했어요."],"71":["글뤼바인","h","822032","추운 지역에서 원기 회복을 위해 마셔온 따뜻한 와인 칵테일이에요. 이 따뜻한 칵테일이 시린 마음을 포근하게 녹여 줄 수 있으면 좋겠어요."],"72":["올드 패션드","e","FF9C4D","처음엔 위스키와 비터의 쓴 맛이 느껴지지만 각설탕이 녹으며 점차 단맛이 느껴지는 칵테일이에요. 고된 하루가 지나가고 즐거움이 찾아오길 바라며 만들어 봤어요."],"73":["블루 문","c","6A58E6","고독한 마음을 비추는 푸른 달빛을 표현한 칵테일이에요. 프랭크 시나트라가 부른 블루 문을 들으며 함께 마셔 볼래요?\n\"블루 문. 난 더 이상 혼자가 아니야. 꿈 하나 없던 내가. 사랑하는 이 하나 없던 내가.\""],"74":["폴라 숏 컷","c","FF8995","새로운 북극 항로 개척을 기념하기 위해 만들어진 칵테일이에요. 오늘의 고민을 풀어낼 새로운 길을 찾아낼 거라 믿어요. 언제나 그랬던 것처럼요!"],"75":["골든 드림","c","F4B032","꿈과 같은 하루를 이 잔에 담았어요. 달콤하고 크리미한 맛으로 목넘김이 좋아 즐거운 하루를 마무리하기엔 최고의 칵테일이랍니다!"],"76":["파우스트","e","C41111","괴테의 희곡 파우스트에 감명 받아 만들어진 독하면서도 달달한 칵테일이에요. 희곡 파우스트에 나온 문장을 곁들여 마셔 보세요.\n“언제나 열망하며 애쓰는 자, 그를 우리는 구원할 수 있다.”"],"77":["카타르시스","e","FB8F00","카타르시스라는 이름답게 높은 도수를 자랑하는 칵테일이에요. 독한 칵테일을 마시며 하루 동안의 안 좋은 감정을 내보내세요! 마음이 홀가분해질 거예요."],"78":["콥스 리바이버","c","06D6F1","죽은 자를 되살린다는 의미의 칵테일이에요. 상쾌하고 달콤한 맛의 칵테일이 풀죽어 있는 오늘의 마음을 살려주길 바라며 만들었어요."],"79":["모지토닉","b","E9EEDA","바에서는 독한 술을 마신 후 입가심을 위해 토닉 워터를 마시곤 해요. 이미 독한 하루를 보낸 것 같아 입가심할 수 있도록 모지또 특제 토닉 워터를 준비했어요."],"80":["파라다이스","c","FFBE01","오늘 기분 완전 파라다이스! 기분 좋은 날에 찰떡인 칵테일이에요. 잔 안에 가득한 살구와 오렌지 향이 기분을 UP시켜 줄 거예요."],"81":["칸찬차라","e","FFDC73","고단한 삶을 위로하기 위해 만들어진 쿠바 전통 칵테일이에요. 거친 술맛을 꿀이 감싸 주어 목넘김이 좋답니다. 칸찬차라처럼 오늘 하루도 잘 넘어가길 바라며 준비했어요."],"82":["게임 셋 & 매치","d","FF5B59","게임 셋 & 매치는 테니스 경기에서 승자가 정해졌을 때 외치는 말이에요. 오늘과의 승부에서 멋진 승리를 따낸 것을 축하하며 준비했어요. 깔끔한 보드카와 상큼달콤한 딸기가 승리의 기운을 북돋아 줄 거예요."],"83":["그로그","h","FBB758","긴 항해로 지친 영국 선원들의 심신을 위로한 칵테일이에요. 라임의 상큼함과 설탕의 달달함이 더해진 럼이 고된 여정으로 지친 마음을 치유해 줄 거예요. 내일의 출항을 위하여!"],"84":["화양연화","f","E32636","꽃처럼 아름다운 하루를 이 칵테일에 담았어요. 한 모금씩 마시며 즐거운 하루를 음미해 보세요. 샴페인에 깃든 장미와 라즈베리 향기가 오늘 하루를 더 기억에 남게 해 줄 거예요."],"85":["마중물","b","FFB96A","오늘의 즐거움을 끌어 올려 줄 특제 하이볼이에요. 도수를 낮춰 부드럽고 탄산감이 가득한 하이볼이 마음에 활력을 가져다 줄 거예요."],"86":["코모레비","b","B9E1A8","코모레비는 일본어로 나뭇잎 사이로 비친 햇빛을 의미해요. 마음을 어루만져 줄 초록빛 햇살을 이 잔에 담았어요. 산뜻한 허브 티 칵테일로 마음이 평안해졌으면 좋겠어요."],"87":["아쿠아마린","b","00AFD8","푸른 바다를 품은 보석, 아쿠아마린을 입에 물고 있으면 고민을 덜어 주는 영혼이 내려온다고 해요. 복숭아와 사과의 산뜻함을 한 모금 물고 있으면 마음이 한결 가벼워질 거예요!"],"88":["알 이즈 웰","a","FFA500","All is Well은 영화 세 얼간이에서 주인공이 힘들 때마다 외친 말이에요. 모든 것이 잘 되길 바라는 주문을 이 한 잔에 걸어놓았답니다. 달콤새콤한 망고맛 라씨 칵테일이 힘을 복돋아 줄 거예요."],"89":["구원","b","A91616","영화 쇼생크탈출에 영감 받아 만들어진 칵테일이에요. 고된 하루를 끝낸 자들에게 자유를 선사한 맥주를 오마주했답니다. 영화의 명대사를 곁들여 마셔 보세요.\n\"희망은 좋은 거예요. 그리고 좋은 것은 절대 사라지지 않아요.\""],"90":["A1","c","FFAD99","A1은 '최고'를 뜻하는 영어 표현이에요. 기분 좋은 하루와 잘 어울리는 이름이라 이 잔을 골랐어요. 최고였던 오늘을 함께 축하해요!"],"91":["비쥬","c","A67532","투명한 진은 다이아몬드, 붉은 베르무트는 루비, 초록빛 샤르트뢰즈는 에메랄드를 닮았다고 해요. 세 가지 보석을 한 잔에 모았으니 반짝이는 오늘을 축하하기에 딱 좋은 잔이에요. 이 좋은 기분도 보석처럼 소중히 간직해요."],"92":["티라미수","c","B28A6B","디저트 티라미수의 맛을 한 잔에 담은 칵테일이에요. 이름은 이탈리아어로 '나를 기운 나게 해 줘'라는 뜻이에요. 그 이름처럼 달콤한 커피 향이 오늘 하루를 조금 더 힘차게 만들어 줄 거예요."],"93":["에트렌","c","CCFFB2","프랑스에서는 새해 선물을 에트렌이라고 불러요. 이 잔은 오늘 하루를 위해 준비한 작은 선물이에요. 이 달콤한 한 잔으로 기분 좋게 내일을 맞이하세요."],"94":["바르숑","c","E6456D","바르숑은 프랑스어로 '보따리'라는 뜻이에요. 새콤한 일도 쌉쌀한 일도 오늘의 보따리에 전부 담아 묶었어요. 매듭을 지어 보니 마지막에 남는 건 달콤한 딸기 향이네요."],"95":["아메리카노","b","CC4429","커피 아메리카노와 이름은 같지만 이탈리아에서 온 칵테일이에요. 커피 한 잔에 정신이 번쩍 들듯 쌉쌀하고 상쾌한 이 잔이 기분을 산뜻하게 깨워 줄 거예요. 오늘의 좋은 기분이 한 뼘 더 올라가길 바라요."],"96":["톰 콜린스","b","FFFDCC","옛날 뉴욕에서는 '톰 콜린스가 네 험담을 하더라'는 장난이 유행했어요. 속은 사람들은 톰 콜린스를 찾아 헤맸지만 그런 사람은 처음부터 없었어요. 마음에 걸리는 일도 알고 보면 별일 아닐 때가 많으니 가볍게 털어 내고 웃어요."],"97":["팔로마","b","FFB9B2","팔로마는 스페인어로 '비둘기'라는 뜻이에요. 비둘기는 평화를 상징하는 새예요. 시원한 이 한 잔과 함께 오늘 하루도 평온하게 마무리되길 바라요."],"98":["솔 쿠바노","b","FFEE99","솔 쿠바노를 우리말로 옮기면 '쿠바의 태양'이에요. 기분이 조금 흐린 오늘을 위해 햇살 같은 잔을 준비했어요. 상큼한 자몽 향과 함께 잠깐 숨을 돌려요."],"99":["세렌디피티","b","E6CF5C","뜻밖의 행운이나 행복한 우연을 세렌디피티라고 해요. 기분이 조금 가라앉은 오늘 그런 행운이 찾아오길 바라며 이 잔을 준비했어요. 잔 속에서 올라오는 기포를 바라보며 잠시 쉬어 가요."],"100":["헤어 오브 더 독","c","CCB97A","'개에게 물린 상처는 그 개의 털로 고친다'는 옛말에서 따온 이름이에요. 술처럼 독했던 오늘도 이 포근한 한 잔으로 살살 달래 봐요. 이름은 사나워도 꿀과 크림이 들어가 맛은 부드러워요."],"101":["키스 프롬 헤븐","c","CC8B29","'하늘에서 온 입맞춤'이라는 이름의 칵테일이에요. 오늘 하루도 정말 애썼어요. 이 잔을 하늘이 수고했다며 건네는 작은 축복이라 여기고 편히 쉬어 가요."],"102":["테루아","d","F2A279","테루아는 와인 맛의 바탕이 되는 땅과 기후, 사람의 손길을 말해요. 그래서 땅에 묻은 항아리에서 빚던 살구빛 와인에 꽃과 땅마다 맛이 다른 꿀을 더했어요. 좋은 기분이 깃든 오늘도 나만의 맛을 내는 바탕이 될 거예요."],"103":["킨츠기","c","D9B841","킨츠기는 깨진 그릇을 옻과 쌀풀로 이은 자리에 금가루를 뿌리는 일본 수리법이에요. 볶은 현미가 든 겐마이차는 쌀풀을, 끈적한 꿀은 옻을, 금박은 금가루를 떠올리며 골랐어요. 힘든 오늘의 흔적도 언젠가 금빛으로 반짝이길 바라요."],"104":["계영배","b","DECF6F","계영배는 가득 채우면 술이 바닥 구멍으로 모두 빠져나가는 옛 잔이에요. 그 잔에 어울리게 옛사람들이 가을이면 술잔에 띄우던 국화로 차를 우렸어요. 이 잔도 가득 채우지 않았으니 좋은 기분이 빠져나가지 않고 오래 머물 거예요."],"105":["우펙샤","e","CC905C","우펙샤는 불교와 요가에서 흔들림 없는 평정심을 뜻해요. 그래서 천천히 녹는 큰 얼음을 넣어 브랜디와 차이 홍차의 맛이 쉽게 변하지 않게 했어요. 마음이 조금 어수선한 오늘은 마지막 한 모금까지 느긋하게 즐겨요."],"106":["우짜이","h","CC7033","요가에서는 입을 다물고 코로 천천히 쉬는 숨을 우짜이라고 불러요. 이 잔도 입보다 코가 먼저 즐기도록 향이 상큼한 오렌지를 골랐어요. 따뜻한 머그를 두 손으로 감싸 들면 그 향과 함께 기분도 한층 밝아져요."],"107":["헤테로토피아","c","CC4475","헤테로토피아는 실제로 있는 유토피아 같은 곳을 이르는 말이에요. 한 철학자는 그 예로 옛 페르시아 정원을 들었어요. 그 땅이 고향인 석류를 담아 기분 좋은 오늘을 누릴 작은 정원을 한 잔에 꾸몄어요."]};
+    var LIFE_DAYS = 30; // 받는 기한(빅터 12-09)
+    function readGift() {
+      var m = /^#1\.([A-Za-z0-9_-]+)$/.exec(location.hash || "");
+      if (!m) return null;
+      try {
+        var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var bin = atob(b64), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var p = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        var ck = CATALOG[String(p.c)];
+        if (!p || !LABELS[p.m] || !ck) return null;
+        return {
+          label: LABELS[p.m], cocktail: ck[0], glass: ck[1], color: ck[2], story: ck[3],
+          letter: Array.from(typeof p.t === "string" ? p.t : "").slice(0, 200).join("").trim(),
+          nick: Array.from(typeof p.n === "string" ? p.n : "").slice(0, 20).join("").trim(),
+          worn: Array.isArray(p.w) ? p.w.slice(0, 8) : [],
+          day: typeof p.d === "number" ? p.d : null
+        };
+      } catch (e) { return null; }
+    }
+    var gift = readGift();
+    var todayDay = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    if (!gift || (gift.day !== null && todayDay - gift.day > LIFE_DAYS)) {
+      if (gift) {
+        $("goneTitle").textContent = "기한이 지난 선물이에요";
+        $("goneText").textContent = "선물은 " + LIFE_DAYS + "일 동안 열 수 있어요.";
+      }
+      $("gone").hidden = false;
+      return;
+    }
+    $("giftPage").hidden = false;
+    var NICK = gift.nick;
+    var mood = gift, withMsg = !!gift.letter, state = "wait", busy = false, timers = [];
+    // 크리스마스 기간 = 앱과 같은 11월 15일 ~ 12월 31일(눈은 앱에서 12월 한 달). 시안은 칩으로 켜고 끈다.
+    var today = new Date(), xmas = (today.getMonth() === 10 && today.getDate() >= 15) || today.getMonth() === 11;
+    // 잔마다 음료 칸의 위·아래(71×116 그림 안 y) — 웹 초대장에서 잰 값. 차오르는 구간이 여기다.
+    var DRINK = { a: [25.4, 92.9], b: [38, 107.2], c: [40.9, 74.9], d: [26.7, 78.7], e: [58.2, 107.2], f: [28.3, 80.3], h: [27.6, 93.6] };
+    var scene = $("scene"), glass = $("glass"), sender = $("sender");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var clinkSound = null;
+    try { clinkSound = new Audio("../invite/clink.m4a"); clinkSound.preload = "auto"; } catch (e) {}
+
+    function hasBatchim(word) {
+      var c = word.charCodeAt(word.length - 1);
+      if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28 !== 0;
+      return false;
+    }
+    function subj(n) { return n + (hasBatchim(n) ? "이" : "가"); } // 지우가 · 민준이
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function cq() { return scene.clientWidth / 100; }
+    function setT(el, x, y, deg, ms, ease) {
+      el.style.transition = ms ? "transform " + ms + "ms " + (ease || "cubic-bezier(0.2, 0.8, 0.2, 1)") : "none";
+      el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (deg || 0) + "deg)";
+    }
+
+    function renderWords() {
+      if (state === "done") {
+        $("eyebrow").textContent = NICK ? subj(NICK) + " 보낸" : "모지또 바에서";
+        $("headline").textContent = mood.label + " 한 잔";
+        $("hint").textContent = ""; $("hint").hidden = true; // 받은 뒤엔 안내 글 없음(빅터 12-09 — 답잔은 맨 아래 단추 하나로)
+      } else {
+        $("eyebrow").textContent = "모지또 바에서";
+        $("headline").textContent = NICK ? NICK + " 님이\n한 잔 보내셨어요" : "한 잔이\n도착했어요";
+        $("hint").textContent = "잔을 눌러 어떤 잔인지 확인해 보세요"; $("hint").hidden = false;
+      }
+    }
+    function renderCard() {
+      var done = state === "done";
+      $("cardLabel").textContent = NICK ? subj(NICK) + " 보낸 한 잔" : "선물 받은 한 잔"; // 누가 보냈는지는 처음부터 보인다 — 궁금한 건 '어떤 잔'(빅터 12-09)
+      $("cardTitle").textContent = done ? mood.cocktail : "어떤 잔일까요?";
+      $("cardSub").hidden = done;
+      $("letterLabel").textContent = NICK ? NICK + "의 한 마디" : "한 마디";
+      $("letterText").textContent = mood.letter;
+      $("story").textContent = mood.story;
+      $("letter").hidden = !(done && withMsg);
+      $("story").hidden = !done;
+      $("shareImage").hidden = !done; // 이미지 공유는 잔을 연 뒤에만
+      $("mini").toggleAttribute("hidden", !done); // 열기 전엔 카드에 잔 그림을 두지 않는다(빅터 12-09)
+      glass.setAttribute("aria-label", done ? mood.cocktail : "잔을 눌러 어떤 잔인지 확인해 보세요");
+    }
+    // 잔 채우기 — 위 겹(채워진 잔)을 음료 칸 아래 끝에서 위 끝까지 드러낸다
+    function setFill(on, ms) {
+      var d = DRINK[mood.glass] || DRINK.b, full = $("glassFull");
+      var top = on ? Math.max(0, d[0] - 3) : d[1] + 1;
+      full.style.transition = ms ? "clip-path " + ms + "ms cubic-bezier(0.25, 0.7, 0.25, 1)" : "none";
+      full.style.clipPath = "inset(" + (top / 116 * 100).toFixed(2) + "% 0 0 0)";
+    }
+    // ── 장면 벽 색 = 잔 색 계열 ──────────────────────────────────────────
+    // 잔 색의 색상(hue)을 기준으로 가까운 색상 다섯 개(-24°~+28°, 보색은 안 쓴다)를 만들고,
+    // 밝기는 색상마다 '보이는 밝기(휘도)'가 같아지게 맞춘다 — 노랑 잔도 파랑 잔도 흰 글자가 똑같이 읽힌다.
+    function hexToHsl(hex) {
+      var r = parseInt(hex.slice(0, 2), 16) / 255, g = parseInt(hex.slice(2, 4), 16) / 255, b = parseInt(hex.slice(4, 6), 16) / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0;
+      if (d) {
+        s = d / (1 - Math.abs(2 * l - 1));
+        h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        h = (h * 60 + 360) % 360;
+      }
+      return { h: h, s: s, l: l };
+    }
+    function hslToRgb(h, s, l) {
+      var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+      var t = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+      return [t[0] + m, t[1] + m, t[2] + m];
+    }
+    function lum(rgb) {
+      var f = function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+    }
+    function tone(h, s, y) { // 색상 h · 채도 s 로 휘도 y 인 색
+      h = (h + 360) % 360;
+      var lo = 0.04, hi = 0.8, rgb;
+      for (var i = 0; i < 18; i++) { var mid = (lo + hi) / 2; rgb = hslToRgb(h, s, mid); if (lum(rgb) > y) hi = mid; else lo = mid; }
+      return "rgb(" + rgb.map(function (v) { return Math.round(v * 255); }).join(",") + ")";
+    }
+    function paintWall(hex, el) { // el = 색을 넣을 자리(없으면 받는 화면 전체)
+      var c = hexToHsl(hex), s = Math.min(c.s, 0.85), root = (el || document.documentElement).style;
+      root.setProperty("--w0", tone(c.h, s * 0.42, 0.085));      // 바탕
+      root.setProperty("--w1", tone(c.h, s * 0.62, 0.17));       // 왼쪽 위 — 잔 색이 가장 진하게
+      root.setProperty("--w2", tone(c.h + 28, s * 0.5, 0.12));   // 오른쪽
+      root.setProperty("--w3", tone(c.h - 24, s * 0.45, 0.09));  // 왼쪽 아래
+      root.setProperty("--w4", tone(c.h + 10, s * 0.42, 0.13));  // 바닥
+    }
+    (function paintNeutral() {
+      var root = document.documentElement.style, h = 28, s = 0.1;
+      root.setProperty("--n0", tone(h, s, 0.085)); root.setProperty("--n1", tone(h, s * 1.3, 0.17));
+      root.setProperty("--n2", tone(h + 28, s, 0.12)); root.setProperty("--n3", tone(h - 24, s, 0.09)); root.setProperty("--n4", tone(h + 10, s, 0.13));
+    })();
+    function pour() {
+      document.documentElement.style.setProperty("--drink", "#" + mood.color);
+      paintWall(mood.color);
+      $("glassUse").setAttribute("href", "#glass-" + mood.glass);
+      $("glassEmpty").setAttribute("href", "#glass-" + mood.glass);
+      $("miniUse").setAttribute("href", "#glass-" + mood.glass);
+    }
+
+    // 빈 잔이 왼쪽에서 바 위를 미끄러져 온다(보낸 사람 앞을 지나 가운데에 선다)
+    function arrive() {
+      timers.forEach(clearTimeout); timers = [];
+      state = "wait"; busy = false;
+      sender.classList.remove("hop");
+      glass.classList.remove("idle", "sliding");
+      $("words").classList.remove("fade"); $("cardBody").classList.remove("fade");
+      $("letter").classList.remove("reveal");
+      scene.classList.add("instant"); scene.classList.remove("revealed"); void scene.offsetWidth; scene.classList.remove("instant");
+      pour(); setFill(false, 0); renderWords(); renderCard();
+      resetShot();
+      if (reduce) { setT(glass, 0, 0, 0, 0); glass.classList.add("idle"); return; }
+      setT(glass, -75 * cq(), 0, 0, 0);
+      void glass.offsetWidth;
+      later(function () {
+        glass.classList.add("sliding");
+        setT(glass, 0, 0, 0, 1150, "cubic-bezier(0.12, 0.72, 0.18, 1)");
+      }, 350);
+      later(function () { glass.classList.remove("sliding"); glass.classList.add("idle"); }, 350 + 1200);
+    }
+
+    function drops() {
+      var u = cq(), sr = scene.getBoundingClientRect(), g = glass.getBoundingClientRect();
+      var x0 = g.left + g.width / 2 - sr.left, y0 = g.top + g.height * 0.3 - sr.top;
+      var colors = ["#" + mood.color, "#ffffff"], list = [];
+      for (var i = 0; i < 9; i++) {
+        var d = document.createElement("div");
+        var r = u * (1 + Math.random() * 0.6), a = (-140 + Math.random() * 100) * Math.PI / 180, v = u * 80 * (0.7 + Math.random() * 0.4);
+        d.className = "drop"; d.style.width = d.style.height = 2 * r + "px"; d.style.background = colors[i % 2];
+        scene.appendChild(d);
+        list.push({ el: d, x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: r });
+      }
+      var start = performance.now(), last = start;
+      (function step(now) {
+        var dt = Math.min(0.05, (now - last) / 1000), life = (now - start) / 900; last = now;
+        list.forEach(function (p) {
+          p.vy += u * 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          p.el.style.transform = "translate(" + (p.x - p.r) + "px," + (p.y - p.r) + "px)";
+          p.el.style.opacity = String(Math.max(0, 1 - life));
+        });
+        if (life < 1) requestAnimationFrame(step); else list.forEach(function (p) { p.el.remove(); });
+      })(start);
+    }
+    function hop(el) { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
+    function ring() {
+      if (clinkSound) { try { clinkSound.currentTime = 0; var pr = clinkSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+      if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+    }
+
+    // 잔을 누른다 = 어떤 잔인지 연다. 잔이 들썩이고 → 액체가 차오르며 벽이 잔 색으로 물들고 → 글과 카드가 바뀐다
+    function receive() {
+      if (busy) return;
+      busy = true;
+      glass.classList.remove("idle", "sliding");
+      var u = cq(), spring = "cubic-bezier(0.34, 1.6, 0.5, 1)";
+      setT(glass, 0, -3 * u, -6, 200);
+      later(ring, 200);
+      later(function () { setT(glass, 0, 0, 0, 520, spring); }, 400);
+      if (state === "done") { later(function () { drops(); busy = false; }, 420); return; }
+      var fillMs = reduce ? 0 : 900;
+      later(function () {
+        setFill(true, fillMs);
+        scene.classList.add("revealed");
+        $("words").classList.add("fade"); $("cardBody").classList.add("fade");
+      }, 450);
+      later(function () {
+        state = "done"; renderWords(); renderCard();
+        $("letter").classList.add("reveal");
+        $("words").classList.remove("fade"); $("cardBody").classList.remove("fade");
+      }, 800);
+      later(function () { drops(); hop(sender); busy = false; }, 450 + fillMs);
+    }
+
+    glass.addEventListener("click", receive);
+    glass.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); receive(); } });
+
+    // ── 크리스마스 장식(머리 위 장식 + 눈) ──
+    var snowCv = $("snow"), flakes = [], snowRaf = 0;
+    function sizeSnow() {
+      var r = scene.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      snowCv.width = Math.round(r.width * dpr); snowCv.height = Math.round(r.height * dpr);
+      return { w: r.width, h: r.height, dpr: dpr };
+    }
+    function drawSnow(box) {
+      var g = snowCv.getContext("2d");
+      g.setTransform(box.dpr, 0, 0, box.dpr, 0, 0); g.clearRect(0, 0, box.w, box.h);
+      flakes.forEach(function (f) {
+        g.globalAlpha = f.a; g.fillStyle = "#fff"; g.beginPath();
+        g.arc(f.x * box.w + Math.sin(f.t) * f.sway, f.y * box.h, f.r, 0, Math.PI * 2); g.fill();
+      });
+    }
+    function startSnow() {
+      cancelAnimationFrame(snowRaf);
+      var box = sizeSnow(), u = box.w / 100;
+      flakes = [];
+      for (var i = 0; i < 26; i++) {
+        flakes.push({ x: Math.random(), y: Math.random(), r: u * (0.3 + Math.random() * 0.4), a: 0.3 + Math.random() * 0.4,
+                      v: 0.035 + Math.random() * 0.045, t: Math.random() * 6.28, w: 0.5 + Math.random() * 0.8, sway: u * (0.6 + Math.random() * 1.2) });
+      }
+      drawSnow(box);
+      if (reduce) return;
+      var last = performance.now();
+      (function step(now) {
+        var dt = Math.min(0.05, (now - last) / 1000); last = now;
+        flakes.forEach(function (f) { f.y += f.v * dt; f.t += f.w * dt; if (f.y > 1.03) { f.y = -0.03; f.x = Math.random(); } });
+        drawSnow(box);
+        snowRaf = requestAnimationFrame(step);
+      })(last);
+    }
+    function applyXmas() {
+      $("decorSender").hidden = !xmas; snowCv.hidden = !xmas;
+      if (xmas) startSnow(); else cancelAnimationFrame(snowRaf);
+    }
+    window.addEventListener("resize", function () { if (xmas) startSnow(); });
+    $("reply").addEventListener("click", function () {
+      var ua = navigator.userAgent || "";
+      location.href = /iPhone|iPad|iPod/.test(ua) ? "https://apps.apple.com/app/id1631717082"
+        : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=co.teamblender.mojitto" : "https://mojitto.bar/";
+    });
+    $("shareImage").addEventListener("click", makeShot);
+
+    // ── 이미지로 공유하기 ─────────────────────────────────────────────
+    // 화면의 그 부분(로고 + 장면 + 칵테일 카드 + 한 마디)을 캔버스에 다시 그려 그림 한 장으로 만든다.
+    // 자리·크기·글꼴·줄바꿈은 전부 화면에서 재서(getBoundingClientRect·줄별 Range) 그대로 옮긴다 → 화면과 같은 그림. 가로 1080px.
+    function resetShot() {}
+    function textLines(el) { // 화면에 보이는 줄 그대로(줄마다 첫 글자 자리 + 글)
+      var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(), n, cur = null;
+      while ((n = w.nextNode())) {
+        for (var i = 0; i < n.length; i++) {
+          var ch = n.data[i];
+          if (ch === "\n") { cur = null; continue; }
+          r.setStart(n, i); r.setEnd(n, i + 1);
+          var rc = r.getClientRects()[0];
+          if (!rc || (!rc.width && ch === " ")) continue; // 줄 끝에서 접힌 공백
+          if (!cur || Math.abs(rc.top - cur.top) > 2) { cur = { top: rc.top, left: rc.left, text: "" }; out.push(cur); }
+          cur.text += ch;
+        }
+      }
+      return out;
+    }
+    function drawText(g, el, ox, oy) {
+      var cs = getComputedStyle(el);
+      g.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      g.fillStyle = cs.color; g.textBaseline = "alphabetic"; g.textAlign = "left";
+      var asc = g.measureText("가").fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.88;
+      textLines(el).forEach(function (ln) { g.fillText(ln.text.replace(/\s+$/, ""), ln.left - ox, ln.top - oy + asc); });
+    }
+    function rrect(g, x, y, w, h, r) {
+      g.beginPath();
+      if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+      g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+    }
+    function drawGlass(g, symId, rc, ox, oy, drink) { // 잔 그림(71×116 판)을 rc 자리에
+      var sym = document.getElementById(symId);
+      g.save(); g.translate(rc.left - ox, rc.top - oy); g.scale(rc.width / 71, rc.height / 116);
+      Array.prototype.forEach.call(sym.children, function (p) {
+        var path = new Path2D(p.getAttribute("d")), stroke = p.getAttribute("stroke"), fill = p.getAttribute("fill");
+        if (fill !== "none") {
+          g.fillStyle = p.classList.contains("drink") ? drink : (fill || "#fff");
+          g.fill(path, p.getAttribute("fill-rule") === "evenodd" ? "evenodd" : "nonzero");
+        }
+        if (stroke && stroke !== "none") {
+          g.strokeStyle = stroke; g.lineWidth = parseFloat(p.getAttribute("stroke-width")) || 1;
+          g.lineCap = p.getAttribute("stroke-linecap") || "butt"; g.stroke(path);
+        }
+      });
+      g.restore();
+    }
+    function drawWall(g, x, y, w, h) { // 장면 벽 — 화면의 흐린 빛 네 겹을 같은 자리·크기로
+      var cs = getComputedStyle(document.documentElement), c = function (n) { return cs.getPropertyValue(n).trim(); };
+      var clear = function (rgb) { return rgb.replace("rgb(", "rgba(").replace(")", ",0)"); };
+      g.fillStyle = c("--w0"); g.fillRect(x, y, w, h);
+      var bx = x - w * 0.2, by = y - h * 0.2, bw = w * 1.4, bh = h * 1.4;
+      [[70, 40, 60, 95, "--w4", 0.70], [45, 35, 22, 62, "--w3", 0.70], [50, 40, 78, 45, "--w2", 0.70], [42, 30, 30, 22, "--w1", 0.72]].forEach(function (e) {
+        g.save(); g.translate(bx + bw * e[2] / 100, by + bh * e[3] / 100); g.scale(bw * e[0] / 100, bh * e[1] / 100);
+        var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+        gr.addColorStop(0, c(e[4])); gr.addColorStop(e[5], clear(c(e[4])));
+        g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 6.2832); g.fill(); g.restore();
+      });
+    }
+    var grainTile = null;
+    function drawGrain(g, x, y, w, h) {
+      if (!grainTile) {
+        grainTile = document.createElement("canvas"); grainTile.width = grainTile.height = 128;
+        var gx = grainTile.getContext("2d"), im = gx.createImageData(128, 128);
+        for (var i = 0; i < im.data.length; i += 4) { var v = 128 + (Math.random() - 0.5) * 150; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+        gx.putImageData(im, 0, 0);
+      }
+      g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.3; g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(x, y, w, h); g.restore();
+    }
+    function makeShot() {
+      if (state !== "done" || busy) return;
+      var page = document.querySelector(".phone .page"), lounge = document.querySelector(".lounge"), logo = document.querySelector(".phone .top img");
+      var pr = page.getBoundingClientRect(), tr = document.querySelector(".phone .top").getBoundingClientRect(), lr = lounge.getBoundingClientRect();
+      var ox = pr.left, oy = tr.top, W = pr.width, H = lr.bottom - tr.top + 24, k = 1080 / W;
+      var cv = document.createElement("canvas"); cv.width = 1080; cv.height = Math.round(H * k);
+      var g = cv.getContext("2d"); g.scale(k, k);
+      var box = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - ox, y: r.top - oy, w: r.width, h: r.height }; };
+      g.fillStyle = "#111111"; g.fillRect(0, 0, W, H);
+      var b = box(logo); g.drawImage(logo, b.x, b.y, b.w, b.h);
+      // 큰 카드(장면 + 아래 카드들) — 모서리 20
+      b = box(lounge);
+      g.save(); rrect(g, b.x, b.y, b.w, b.h, 20); g.clip();
+      g.fillStyle = "#1c1c1c"; g.fillRect(b.x, b.y, b.w, b.h);
+      var s = box(scene);
+      g.save(); g.beginPath(); g.rect(s.x, s.y, s.w, s.h); g.clip();
+      drawWall(g, s.x, s.y, s.w, s.h);
+      if (!snowCv.hidden) g.drawImage(snowCv, s.x, s.y, s.w, s.h);
+      drawGrain(g, s.x, s.y, s.w, s.h);
+      ["eyebrow", "headline", "hint"].forEach(function (id) { if (!$(id).hidden) drawText(g, $(id), ox, oy); });
+      Array.prototype.forEach.call(sender.querySelectorAll("img"), function (im) { // 보낸 사람 모지또 — 화면처럼 좌우를 뒤집어
+        if (im.hidden || !im.complete || !im.naturalWidth) return;
+        var r = im.getBoundingClientRect();
+        g.save(); g.translate(r.left - ox + r.width, r.top - oy); g.scale(-1, 1); g.drawImage(im, 0, 0, r.width, r.height); g.restore();
+      });
+      drawGlass(g, "glass-" + mood.glass, glass.getBoundingClientRect(), ox, oy, "#" + mood.color);
+      g.restore();
+      // 칵테일 카드 · 한 마디 카드 — 모서리 14
+      [$("cardBody"), $("letter")].forEach(function (card) {
+        if (card.hidden) return;
+        var c = box(card); rrect(g, c.x, c.y, c.w, c.h, 14); g.fillStyle = "#2a2a2a"; g.fill();
+      });
+      ["cardLabel", "cardTitle", "story"].forEach(function (id) { drawText(g, $(id), ox, oy); });
+      drawGlass(g, "glass-" + mood.glass, $("mini").getBoundingClientRect(), ox, oy, "#" + mood.color);
+      if (!$("letter").hidden) ["letterLabel", "letterText"].forEach(function (id) { drawText(g, $(id), ox, oy); });
+      g.restore();
+      var done = function (blob) {
+        if (!blob) return;
+        var file = null;
+        try { file = new File([blob], "mojitto-gift.png", { type: "image/png" }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(blob); link.download = "mojitto-gift.png";
+        document.body.appendChild(link); link.click(); link.remove();
+      };
+      cv.toBlob(done, "image/png");
+    }
+
+    // ── 보낸 사람 모지또 — 앱 MascotItem 과 같은 이름. 부위마다 하나, 모르는 이름은 버린다. 빈 눈·입은 기본 얼굴(웹 초대장 dress 와 같다) ──
+    (function dress(worn) {
+      var KNOWN = {};
+      ("EYE_BASIC,EYE_WINK,EYE_HEART,EYE_YELLOW,EYE_PINK,EYE_SUN,EYE_JACK,EYE_GHOST,EYE_CARROT,EYE_RUDOLPH," +
+        "MOUTH_BASIC,MOUTH_THREE,MOUTH_RAINBOW,MOUTH_MUSTACHE,MOUTH_JACK,MOUTH_GHOST," +
+        "HEAD_HEADPHONES,HEAD_PARTY,HEAD_BEANIE,HEAD_COCKTAIL,HEAD_MOJITO,HEAD_ICECREAM,HEAD_COVER,HEAD_POPCORN,HEAD_ANGRY," +
+        "HEAD_ROCKET,HEAD_ANGEL,HEAD_UNICORN,HEAD_CROWN,HEAD_WITCH,HEAD_GHOST,HEAD_CAT,HEAD_SNOW,HEAD_KNIT,HEAD_TREE,HEAD_ANTLER," +
+        "BODY_BURGER,BODY_LAPTOP,BODY_DJ,BODY_MIC,BODY_ROSE,BODY_BARTENDER,BODY_GOLD,BODY_PUMPKIN,BODY_CANDY,BODY_SCARF,BODY_GIFT")
+        .split(",").forEach(function (n) { KNOWN[n] = true; });
+      var bySlot = {};
+      worn.forEach(function (n) { n = String(n); var slot = n.split("_")[0]; if (KNOWN[n] && !bySlot[slot]) bySlot[slot] = n; });
+      if (!bySlot.EYE) bySlot.EYE = "EYE_BASIC";
+      if (!bySlot.MOUTH) bySlot.MOUTH = "MOUTH_BASIC";
+      var decor = $("decorSender");
+      Array.prototype.slice.call(sender.querySelectorAll("img:not(.decor)")).forEach(function (im) { im.remove(); });
+      ["BASE", bySlot.EYE, bySlot.MOUTH, bySlot.HEAD, bySlot.BODY].forEach(function (n) {
+        if (!n) return;
+        var im = document.createElement("img"); im.src = "../invite/mojitto/" + n + ".png"; im.alt = "";
+        sender.insertBefore(im, decor);
+      });
+    })(gift.worn);
+    applyXmas();
+    arrive();
+  })();
+</script>
+</body>
+</html>
