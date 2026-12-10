@@ -43,6 +43,9 @@
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { background: var(--ground); } /* 당김(스크롤 끝) 바탕도 페이지와 같은 색 */
+      /* 스크롤 막대는 보이지 않게 — 스크롤은 그대로 된다(빅터 12-10) */
+      html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+      ::-webkit-scrollbar { display: none; width: 0; height: 0; }
       body {
         background: var(--ground);
         color: var(--ink);
@@ -266,7 +269,8 @@
           <a class="btn primary" id="open" href="#" hidden data-t="open">모지또에서 열기</a>
           <div class="stores">
             <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=co.teamblender.mojitto">Google Play</a>
-            <a class="btn" id="appstore" href="https://apps.apple.com/app/id1631717082">App Store</a>
+            <!-- App Store 캠페인 링크(pt = 우리 제공자 번호 · ct = 캠페인 이름) — 초대장을 보고 설치한 수가 앱스토어 커넥트 통계에 보인다. 낱말뿐이고 토큰은 싣지 않는다(빅터 12-10) -->
+            <a class="btn" id="appstore" href="https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&amp;ct=lounge_invite&amp;mt=8">App Store</a>
           </div>
           <button class="btn" id="copy" type="button" hidden data-t="copy">초대장 링크 복사</button>
         </div>
