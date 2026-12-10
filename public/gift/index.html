@@ -300,6 +300,9 @@
   /* 받는 쪽은 늘 어두운 화면 — 폰이 밝은 모드여도 스크롤 끝(당김)에서 흰 바탕이 비치지 않게 색 구성을 어둡게 고정한다(빅터 12-10) */
   :root { color-scheme: dark !important; }
   html, body { background: var(--ground) !important; color: var(--ink); margin: 0; }
+  /* 스크롤 막대는 보이지 않게 — 스크롤은 그대로 된다(빅터 12-10) */
+  html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+  ::-webkit-scrollbar { display: none; width: 0; height: 0; }
   body { padding: 0 !important; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 0 !important; display: block; }
   .phone { border: 0; border-radius: 0; }
