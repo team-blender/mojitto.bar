@@ -7,6 +7,9 @@
     <meta name="description" content="친구가 모지또 칵테일 라운지로 초대했어요. 모지또에서 열면 바로 친구가 돼요." />
     <!-- 초대장은 사람마다 다른 주소라 검색에 올리지 않는다 -->
     <meta name="robots" content="noindex" />
+    <!-- 늘 어두운 화면 — 스크롤 끝(당김)·주소 막대 둘레에 흰 바탕이 비치지 않게 브라우저에 바탕색을 알려 준다(빅터 12-10) -->
+    <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="모지또" />
     <meta property="og:title" content="모지또 칵테일 라운지 초대장" />
@@ -28,6 +31,7 @@
     -->
     <style>
       :root {
+        color-scheme: dark;
         --ground: #111111;
         --ink: #ffffff;
         --soft: rgba(255, 255, 255, 0.68);
@@ -38,6 +42,7 @@
         --mine: #ffb9b2; /* 내 잔 색 — 처음부터 차 있다(빅터 12-04). 같은 B 잔 칵테일 id 97 색 */
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--ground); } /* 당김(스크롤 끝) 바탕도 페이지와 같은 색 */
       body {
         background: var(--ground);
         color: var(--ink);

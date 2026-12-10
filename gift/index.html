@@ -8,6 +8,7 @@
 <!-- 선물은 사람마다 다른 주소라 검색에 올리지 않는다 -->
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#111111" />
+<meta name="color-scheme" content="dark" />
 <!-- 이 주소로 바로 온 링크(옛 꼴 · 주소창 주소를 다시 공유한 것)의 미리보기 — 이름 없는 기본 카드. 보낸 사람 이름·모지또가 든 카드는 invite.mojitto.bar/g/… 가 만든다 -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="모지또" />
@@ -296,6 +297,8 @@
   }
 
   /* ── 받는 웹 쪽(시안 틀을 걷고 화면 가득) ── */
+  /* 받는 쪽은 늘 어두운 화면 — 폰이 밝은 모드여도 스크롤 끝(당김)에서 흰 바탕이 비치지 않게 색 구성을 어둡게 고정한다(빅터 12-10) */
+  :root { color-scheme: dark !important; }
   html, body { background: var(--ground) !important; color: var(--ink); margin: 0; }
   body { padding: 0 !important; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 0 !important; display: block; }
