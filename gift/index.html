@@ -814,6 +814,13 @@
       } else if (/Android/.test(ua)) {
         // 이 주소를 받는 앱이 없으면(안 깔림 · 옛 판) 브라우저가 Play 로 보낸다. 실어 보내는 것이 없어 패키지를 못 박지 않는다(QA 앱도 열린다)
         location.href = "intent://gift#Intent;scheme=mojitto;S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE) + ";end";
+        // 앱 안 브라우저 가운데는 intent:// 를 못 알아듣거나 '없으면 Play 로'를 따르지 않고 아무 일도 안 하는 것이 있다(인스타그램 안 브라우저 —
+        // 빅터 12-11). 2초 뒤에도 이 쪽이 그대로 앞에 있으면 Play 로 보낸다. 앱이 열렸거나 시스템 창이 떴으면 보내지 않는다
+        var cancelled = false, cancel = function () { cancelled = true; };
+        window.addEventListener("blur", cancel, { once: true });
+        window.addEventListener("pagehide", cancel, { once: true });
+        document.addEventListener("visibilitychange", function () { if (document.hidden) cancelled = true; }, { once: true });
+        setTimeout(function () { if (!cancelled && !document.hidden) location.href = PLAY_STORE; }, 2000);
       } else {
         location.href = "https://mojitto.bar/";
       }
