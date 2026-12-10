@@ -63,6 +63,9 @@
       .scene {
         position: relative; width: 100%; aspect-ratio: 806 / 820; overflow: hidden; isolation: isolate; container-type: inline-size;
         background: #5d4b4b;
+        /* 위 두 모서리는 장면이 스스로 둥글게 자른다 — 일부 아이폰 웹뷰(카카오톡 안 브라우저 등)는 바깥 카드(.lounge)의 둥근 자르기를
+           흐림 효과가 든 장면에 적용하지 않아 배경이 네모로 삐져나온다(빅터 12-10 제보). clip-path 는 그런 층도 잘라 준다 */
+        border-radius: 20px 20px 0 0; -webkit-clip-path: inset(0 round 20px 20px 0 0); clip-path: inset(0 round 20px 20px 0 0);
       }
       .scene::before { /* 감정 액체 벽 — 흐릿하게 섞인 두세 빛깔(앱 라운지 배경처럼) */
         content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px);
