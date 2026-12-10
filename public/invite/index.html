@@ -290,12 +290,7 @@
         </div>
 
         <section id="howto">
-          <h2 data-t="noAppTitle">모지또가 없다면</h2>
-          <ol id="steps-android" hidden>
-            <li data-t="a1">Google Play에서 모지또를 받아요.</li>
-            <li data-t="a2">받은 뒤 모지또를 열면 초대장이 이어져요.</li>
-          </ol>
-          <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받아요.</p>
+          <!-- '모지또가 없다면' 제목과 스토어에서 받으라는 줄은 걷었다(빅터 12-10 '설명이 어색해 … 빼') — 위의 스토어 버튼이 그 말을 한다 -->
           <p id="steps-desktop" hidden data-t="desktop">폰에서 이 링크를 열어 주세요.</p>
           <p class="note" id="fallback" hidden data-t="fallback">초대장에서 모지또 앱으로 이어지지 않으면 칵테일 라운지 › 친구 추가에 초대 코드를 넣어 주세요.</p>
           <p class="note" data-t="loginNote">칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
@@ -319,10 +314,6 @@
             lead: "A friend invited you to the Mojitto Cocktail Lounge. Open it in Mojitto and you become friends right away.",
             open: "Open in Mojitto",
             code: "Invite code", codeCopied: "Code copied", copyCode: "Copy invite code",
-            noAppTitle: "Don’t have Mojitto?",
-            a1: "Get Mojitto on Google Play.",
-            a2: "Open Mojitto after installing, and the invitation carries over.",
-            ios: "Get Mojitto on the App Store.",
             desktop: "Please open this link on your phone.",
             fallback: "If the invitation doesn’t open in the Mojitto app, enter the invite code in Cocktail Lounge › Add friend.",
             expiry: "An invitation works for 7 days from the day it was sent. The Cocktail Lounge is available after signing in with Kakao, Google or Apple.",
@@ -339,10 +330,6 @@
             lead: "友だちがモジットのカクテルラウンジに招待しています。モジットで開くと、すぐに友だちになれます。",
             open: "モジットで開く",
             code: "招待コード", codeCopied: "コードをコピーしたよ", copyCode: "招待コードをコピー",
-            noAppTitle: "モジットをお持ちでない方",
-            a1: "Google Playでモジットをダウンロードしてね。",
-            a2: "インストール後にモジットを開くと、招待状が引き継がれます。",
-            ios: "App Storeでモジットをダウンロードしてね。",
             desktop: "このリンクはスマホで開いてね。",
             fallback: "招待状からモジットアプリにつながらないときは、カクテルラウンジ › 友だち追加に招待コードを入力してね。",
             expiry: "招待状は送った日から7日間使えます。カクテルラウンジはカカオ・Google・Appleでログインすると使えます。",
@@ -359,10 +346,6 @@
             lead: "朋友邀请你来魔吉多的鸡尾酒酒廊。在魔吉多中打开，就能马上成为好友。",
             open: "在魔吉多中打开",
             code: "邀请码", codeCopied: "已复制邀请码", copyCode: "复制邀请码",
-            noAppTitle: "还没有魔吉多？",
-            a1: "在 Google Play 下载魔吉多。",
-            a2: "安装后打开魔吉多，邀请函会自动接上。",
-            ios: "在 App Store 下载魔吉多。",
             desktop: "请在手机上打开这个链接。",
             fallback: "如果邀请函没有接上魔吉多 App，请在 鸡尾酒酒廊 › 添加好友 中输入邀请码。",
             expiry: "邀请函自发送之日起 7 天内有效。鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。",
@@ -379,10 +362,6 @@
             lead: "朋友邀請你來魔吉多的雞尾酒酒廊。在魔吉多中開啟，就能馬上成為好友。",
             open: "在魔吉多中開啟",
             code: "邀請碼", codeCopied: "已複製邀請碼", copyCode: "複製邀請碼",
-            noAppTitle: "還沒有魔吉多？",
-            a1: "在 Google Play 下載魔吉多。",
-            a2: "安裝後開啟魔吉多，邀請函會自動接上。",
-            ios: "在 App Store 下載魔吉多。",
             desktop: "請在手機上開啟這個連結。",
             fallback: "如果邀請函沒有接上魔吉多 App，請在 雞尾酒酒廊 › 新增好友 中輸入邀請碼。",
             expiry: "邀請函自寄出之日起 7 天內有效。雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。",
@@ -692,7 +671,6 @@
           $("ticket").href = $("open").href;
           $("appstore").hidden = true;
           $("play").parentNode.style.gridTemplateColumns = "1fr";
-          $("steps-android").hidden = false;
           $("fallback").hidden = false;
         } else if (isIOS) {
           // 유니버설 링크가 안 도는 곳(카카오톡 안 브라우저 · 'Safari 로 열기'를 고른 뒤 등)에서 이 쪽이 뜨면
@@ -714,7 +692,6 @@
           $("ticket").addEventListener("click", function (e) { if ($("ticket").hasAttribute("href")) openApp(e); });
           $("play").hidden = true;
           $("appstore").parentNode.style.gridTemplateColumns = "1fr";
-          $("steps-ios").hidden = false;
           $("fallback").hidden = false;
         } else {
           $("steps-desktop").hidden = false;
