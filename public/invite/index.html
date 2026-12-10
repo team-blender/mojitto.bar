@@ -669,6 +669,18 @@
             encodeURIComponent(playWithReferrer) + ";end";
           $("open").hidden = false;
           $("ticket").href = $("open").href;
+          // 앱 안 브라우저 가운데는 intent:// 를 못 알아듣거나, 받을 앱이 없을 때 위의 '없으면 Play 로'를 따르지 않고 아무 일도 안 하는 것이 있다
+          // (인스타그램 안 브라우저 — 빅터 12-11 '눌러도 아무 작동을 안 해'). 눌렀는데 2초 뒤에도 이 쪽이 그대로 앞에 있으면 Play 로 보낸다.
+          // 앱이 열렸거나(쪽이 가려짐) 시스템 창이 떴으면(초점을 잃음) 보내지 않는다
+          var openOrStore = function () {
+            var cancelled = false, cancel = function () { cancelled = true; };
+            window.addEventListener("blur", cancel, { once: true });
+            window.addEventListener("pagehide", cancel, { once: true });
+            document.addEventListener("visibilitychange", function () { if (document.hidden) cancelled = true; }, { once: true });
+            setTimeout(function () { if (!cancelled && !document.hidden) location.href = playWithReferrer; }, 2000);
+          };
+          $("open").addEventListener("click", openOrStore);
+          $("ticket").addEventListener("click", function () { if ($("ticket").hasAttribute("href")) openOrStore(); });
           $("appstore").hidden = true;
           $("play").parentNode.style.gridTemplateColumns = "1fr";
           $("fallback").hidden = false;
