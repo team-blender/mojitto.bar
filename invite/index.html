@@ -146,13 +146,24 @@
         display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--faint);
       }
       .ticket .left { color: var(--soft); font-variant-numeric: tabular-nums; }
-      /* 누를 수 있다는 표시 — 앱 라운지 띠의 '라운지 들어가기 >'와 같은 흰 글 + 꺾쇠(ic_right_arrow) */
-      .ticket .go { display: inline-flex; align-items: center; gap: 1px; color: #fff; font-weight: 600; }
-      .ticket .go svg { width: 16px; height: 16px; }
+      /* 발치 왼쪽 = 초대 코드 + 복사(앱 ic_lounge_copy 와 같은 그림) · 오른쪽 = 남은 시간(빅터 12-10). 코드를 못 받았으면 남은 시간만 왼쪽에 */
+      .ticket .left { white-space: nowrap; }
+      .ticket .code {
+        display: inline-flex; align-items: center; gap: 6px; height: 44px; margin: 0 8px 0 -6px; padding: 0 6px; min-width: 0;
+        border: 0; background: none; color: var(--soft); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ticket .code[hidden] { display: none; }
+      .ticket .code b { color: #fff; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+      .ticket .code svg { width: 16px; height: 16px; flex: none; }
+      .ticket .code:active { opacity: 0.6; }
+      .ticket .code .said { display: none; color: #fff; }
+      .ticket .code.done .said { display: inline; }
+      .ticket .code.done .lbl, .ticket .code.done b, .ticket .code.done svg { display: none; }
+      @media (max-width: 359px) { .ticket .code .lbl { display: none; } }
       a.ticket[href] { cursor: pointer; }
       a.ticket[href]:hover { background: #303030; }
       a.ticket[href]:active { transform: scale(0.98); background: #333; }
-      a.ticket:not([href]) .go { display: none; }
       .ticket .left.soon { color: #ff8a65; }
       .ticket.expired .title, .ticket.expired .left { color: var(--faint); }
       .ticket.expired .mini { opacity: 0.28; }
@@ -259,8 +270,12 @@
               <svg class="mini" viewBox="0 0 71 116" aria-hidden="true"><use href="#glass-b" fill="var(--drink)" /></svg>
             </div>
             <div class="foot">
+              <button class="code" id="code" type="button" hidden>
+                <span class="lbl" data-t="code">초대 코드</span><b id="codeValue"></b>
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M7,5.5H12A1.5,1.5 0,0 1,13.5 7V12A1.5,1.5 0,0 1,12 13.5H7A1.5,1.5 0,0 1,5.5 12V7A1.5,1.5 0,0 1,7 5.5Z"/><path d="M5.5,10.5H4A1.5,1.5 0,0 1,2.5 9V4A1.5,1.5 0,0 1,4 2.5H9A1.5,1.5 0,0 1,10.5 4V5.5"/></svg>
+                <span class="said" id="codeSaid" role="status" data-t="codeCopied">코드를 복사했어요</span>
+              </button>
               <span class="left" id="left" data-t="validFor">7일 동안 쓸 수 있어요</span>
-              <span class="go"><span data-t="go">초대장 열기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.063,3.655 l3.964,4.363 -4,4.437" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </a>
         </div>
@@ -272,7 +287,6 @@
             <!-- App Store 캠페인 링크(pt = 우리 제공자 번호 · ct = 캠페인 이름) — 초대장을 보고 설치한 수가 앱스토어 커넥트 통계에 보인다. 낱말뿐이고 토큰은 싣지 않는다(빅터 12-10) -->
             <a class="btn" id="appstore" href="https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&amp;ct=lounge_invite&amp;mt=8">App Store</a>
           </div>
-          <button class="btn" id="copy" type="button" hidden data-t="copy">초대장 링크 복사</button>
         </div>
 
         <section id="howto">
@@ -281,9 +295,9 @@
             <li data-t="a1">Google Play에서 모지또를 받아요.</li>
             <li data-t="a2">받은 뒤 모지또를 열면 초대장이 이어져요.</li>
           </ol>
-          <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받은 뒤, 칵테일 라운지 › 친구 추가에 함께 받은 초대 코드를 넣어 주세요.</p>
+          <p id="steps-ios" hidden data-t="ios">App Store에서 모지또를 받아요.</p>
           <p id="steps-desktop" hidden data-t="desktop">폰에서 이 링크를 열어 주세요.</p>
-          <p class="note" id="fallback" hidden data-t="fallback">초대장이 이어지지 않으면 이 쪽의 링크를 복사해 칵테일 라운지 › 친구 추가에 붙여 넣거나, 함께 받은 초대 코드를 넣어 주세요.</p>
+          <p class="note" id="fallback" hidden data-t="fallback">초대장에서 모지또 앱으로 이어지지 않으면 칵테일 라운지 › 친구 추가에 초대 코드를 넣어 주세요.</p>
           <p class="note" data-t="loginNote">칵테일 라운지는 카카오·구글·애플로 로그인한 뒤 쓸 수 있어요.</p>
         </section>
       </main>
@@ -296,7 +310,6 @@
         var TEXT = {
           ko: {},
           en: {
-            go: "Open invitation",
             eyebrow: "In the Cocktail Lounge", headline: "Your friend is waiting for you", cardTitle: "Let’s Cheers together", cardSub: "Open it in Mojitto and you become friends right away", validFor: "Valid for 7 days", loginNote: "The Cocktail Lounge is available after signing in with Kakao, Google or Apple.", expiredHeadline: "Your friend stepped away", leftFmt: "{t} left", expiredLeft: "Expired",
             left: "Time left on this invitation",
             day: "d",
@@ -305,20 +318,18 @@
             title: "Cocktail Lounge invitation",
             lead: "A friend invited you to the Mojitto Cocktail Lounge. Open it in Mojitto and you become friends right away.",
             open: "Open in Mojitto",
-            copy: "Copy invitation link",
-            copied: "Copied",
+            code: "Invite code", codeCopied: "Code copied", copyCode: "Copy invite code",
             noAppTitle: "Don’t have Mojitto?",
             a1: "Get Mojitto on Google Play.",
             a2: "Open Mojitto after installing, and the invitation carries over.",
-            ios: "Get Mojitto on the App Store, then enter the invite code you received in Cocktail Lounge › Add friend.",
+            ios: "Get Mojitto on the App Store.",
             desktop: "Please open this link on your phone.",
-            fallback: "If the invitation doesn’t carry over, copy the link on this page and paste it in Cocktail Lounge › Add friend, or enter the invite code you received.",
+            fallback: "If the invitation doesn’t open in the Mojitto app, enter the invite code in Cocktail Lounge › Add friend.",
             expiry: "An invitation works for 7 days from the day it was sent. The Cocktail Lounge is available after signing in with Kakao, Google or Apple.",
             invalidLead: "This invitation link doesn’t look right. Tap the link you received again, or ask your friend for a new one.",
             brand: "Mojitto", privacy: "Privacy Policy", terms: "Terms of Use"
           },
           ja: {
-            go: "招待状を開く",
             eyebrow: "カクテルラウンジで", headline: "友だちが待っています", cardTitle: "一緒にCheersしよう", cardSub: "モジットで開くと、すぐに友だちになれます", validFor: "7日間使えます", loginNote: "カクテルラウンジはカカオ・Google・Appleでログインすると使えます。", expiredHeadline: "友だちは席を外しました", leftFmt: "残り {t}", expiredLeft: "期限切れ",
             left: "招待状の残り時間",
             day: "日",
@@ -327,20 +338,18 @@
             title: "カクテルラウンジへの招待状",
             lead: "友だちがモジットのカクテルラウンジに招待しています。モジットで開くと、すぐに友だちになれます。",
             open: "モジットで開く",
-            copy: "招待リンクをコピー",
-            copied: "コピーしました",
+            code: "招待コード", codeCopied: "コードをコピーしたよ", copyCode: "招待コードをコピー",
             noAppTitle: "モジットをお持ちでない方",
             a1: "Google Playでモジットをダウンロードしてね。",
             a2: "インストール後にモジットを開くと、招待状が引き継がれます。",
-            ios: "App Storeでモジットをダウンロードして、カクテルラウンジ › 友だち追加で一緒に届いた招待コードを入力してね。",
+            ios: "App Storeでモジットをダウンロードしてね。",
             desktop: "このリンクはスマホで開いてね。",
-            fallback: "招待状が引き継がれないときは、このページのリンクをコピーしてカクテルラウンジ › 友だち追加に貼り付けるか、一緒に届いた招待コードを入力してね。",
+            fallback: "招待状からモジットアプリにつながらないときは、カクテルラウンジ › 友だち追加に招待コードを入力してね。",
             expiry: "招待状は送った日から7日間使えます。カクテルラウンジはカカオ・Google・Appleでログインすると使えます。",
             invalidLead: "招待リンクが正しくないようです。届いたリンクをもう一度タップするか、友だちに新しいリンクをお願いしてね。",
             brand: "モジット", privacy: "プライバシーポリシー", terms: "利用規約"
           },
           "zh-Hans": {
-            go: "打开邀请函",
             eyebrow: "在鸡尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中打开，就能马上成为好友", validFor: "7 天内有效", loginNote: "鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。", expiredHeadline: "朋友已经离开了", leftFmt: "剩余 {t}", expiredLeft: "已过期",
             left: "邀请函剩余时间",
             day: "天",
@@ -349,20 +358,18 @@
             title: "鸡尾酒酒廊邀请函",
             lead: "朋友邀请你来魔吉多的鸡尾酒酒廊。在魔吉多中打开，就能马上成为好友。",
             open: "在魔吉多中打开",
-            copy: "复制邀请链接",
-            copied: "已复制",
+            code: "邀请码", codeCopied: "已复制邀请码", copyCode: "复制邀请码",
             noAppTitle: "还没有魔吉多？",
             a1: "在 Google Play 下载魔吉多。",
             a2: "安装后打开魔吉多，邀请函会自动接上。",
-            ios: "在 App Store 下载魔吉多后，请在 鸡尾酒酒廊 › 添加好友 中输入一起收到的邀请码。",
+            ios: "在 App Store 下载魔吉多。",
             desktop: "请在手机上打开这个链接。",
-            fallback: "如果邀请函没有接上，请复制本页的链接，粘贴到 鸡尾酒酒廊 › 添加好友，或输入一起收到的邀请码。",
+            fallback: "如果邀请函没有接上魔吉多 App，请在 鸡尾酒酒廊 › 添加好友 中输入邀请码。",
             expiry: "邀请函自发送之日起 7 天内有效。鸡尾酒酒廊需要使用 Kakao、Google 或 Apple 登录后才能使用。",
             invalidLead: "这个邀请链接好像不对。请再点一次收到的链接，或请朋友发一个新的链接。",
             brand: "魔吉多", privacy: "隐私政策", terms: "使用条款"
           },
           "zh-Hant": {
-            go: "開啟邀請函",
             eyebrow: "在雞尾酒酒廊", headline: "朋友正在等你", cardTitle: "一起 Cheers 吧", cardSub: "在魔吉多中開啟，就能馬上成為好友", validFor: "7 天內有效", loginNote: "雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。", expiredHeadline: "朋友已經離開了", leftFmt: "剩餘 {t}", expiredLeft: "已過期",
             left: "邀請函剩餘時間",
             day: "天",
@@ -371,14 +378,13 @@
             title: "雞尾酒酒廊邀請函",
             lead: "朋友邀請你來魔吉多的雞尾酒酒廊。在魔吉多中開啟，就能馬上成為好友。",
             open: "在魔吉多中開啟",
-            copy: "複製邀請連結",
-            copied: "已複製",
+            code: "邀請碼", codeCopied: "已複製邀請碼", copyCode: "複製邀請碼",
             noAppTitle: "還沒有魔吉多？",
             a1: "在 Google Play 下載魔吉多。",
             a2: "安裝後開啟魔吉多，邀請函會自動接上。",
-            ios: "在 App Store 下載魔吉多後，請在 雞尾酒酒廊 › 新增好友 中輸入一起收到的邀請碼。",
+            ios: "在 App Store 下載魔吉多。",
             desktop: "請在手機上開啟這個連結。",
-            fallback: "如果邀請函沒有接上，請複製本頁的連結，貼到 雞尾酒酒廊 › 新增好友，或輸入一起收到的邀請碼。",
+            fallback: "如果邀請函沒有接上魔吉多 App，請在 雞尾酒酒廊 › 新增好友 中輸入邀請碼。",
             expiry: "邀請函自寄出之日起 7 天內有效。雞尾酒酒廊需要使用 Kakao、Google 或 Apple 登入後才能使用。",
             invalidLead: "這個邀請連結好像不對。請再點一次收到的連結，或請朋友傳一個新的連結。",
             brand: "魔吉多", privacy: "隱私權政策", terms: "使用條款"
@@ -391,7 +397,7 @@
           expiredHeadline: "친구가 자리를 비웠어요",
           expiredTitle: "기한이 지난 초대장이에요",
           expiredLead: "친구에게 새 링크를 부탁해 주세요.",
-          copied: "복사했어요",
+          copyCode: "초대 코드 복사",
           invalidLead: "초대장 주소가 올바르지 않아요. 받은 링크를 다시 눌러 보거나, 친구에게 새 링크를 부탁해 주세요."
         };
 
@@ -499,8 +505,43 @@
         // 움직임은 앱 LoungeCheersStage 를 줄여 옮겼다: 다가가며 들기(280ms) → 서로 기울여 짠(친구 11° · 나 13°) → 220ms 머문 뒤
         // 출렁이며 제자리 → 내 모지또가 들어선다. 짠 순간 소리(앱 lounge_clink)·진동·방울(앱 FAN -128°~-52°).
         var scene = $("scene"), mine = $("mine"), friendGlass = $("friendGlass");
-        var clinkSound = null;
-        try { clinkSound = new Audio("clink.m4a"); clinkSound.preload = "auto"; } catch (e) {}
+        // 짠 소리 — 미리 풀어 둔 소리를 닿는 순간 바로 낸다(Web Audio). <audio> 로 틀면 아이폰에서 재생이 한 박자 늦게 시작해
+        // 잔이 닿은 뒤에야 소리가 났다(빅터 12-10 · 소리 파일 앞에는 빈 구간이 없다 — 0.3ms 안에 최대의 절반).
+        // 아이폰에서 Web Audio 는 무음 스위치를 따르고 듣던 음악을 끊지 않는다 — 앱의 짠 소리(.ambient · 빅터 10-25)와 같다.
+        var AC = window.AudioContext || window.webkitAudioContext, actx = null, clinkBuf = null, clinkBytes = null, decoding = false;
+        var clinkSound = null; // Web Audio 가 없는 옛 브라우저만 <audio> 로
+        if (AC && window.fetch) {
+          fetch("clink.m4a").then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+            .then(function (b) { clinkBytes = b; decodeClink(); }).catch(function () {});
+        } else {
+          try { clinkSound = new Audio("clink.m4a"); clinkSound.preload = "auto"; } catch (e) {}
+        }
+        function decodeClink() {
+          if (clinkBuf || decoding || !clinkBytes || !actx) return;
+          decoding = true;
+          try {
+            var pr = actx.decodeAudioData(clinkBytes.slice(0), function (buf) { clinkBuf = buf; }, function () { decoding = false; });
+            if (pr && pr.catch) pr.catch(function () {});
+          } catch (e) { decoding = false; }
+        }
+        // 잔을 누르는 순간(사용자 동작) 소리 길을 열어 둔다 — 닿을 때는 이미 열려 있어 바로 난다
+        function wakeSound() {
+          if (AC) {
+            if (!actx) { try { actx = new AC(); } catch (e) { actx = null; AC = null; return; } }
+            if (actx.state !== "running" && actx.resume) { try { var pr = actx.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+            decodeClink();
+          } else if (clinkSound) {
+            // <audio> 는 손을 뗄 때에야 '사용자 동작'이 돼 소리가 막힐 수 있다 — 누르는 순간 한 번 깨워 둔다
+            try { clinkSound.muted = true; var p2 = clinkSound.play(); if (p2 && p2.then) p2.then(function () { clinkSound.pause(); clinkSound.muted = false; }, function () { clinkSound.muted = false; }); else clinkSound.muted = false; } catch (err) {}
+          }
+        }
+        function playClink() {
+          if (actx && clinkBuf) {
+            try { var src = actx.createBufferSource(); src.buffer = clinkBuf; src.connect(actx.destination); src.start(0); } catch (e) {}
+          } else if (clinkSound) {
+            try { clinkSound.currentTime = 0; var pr = clinkSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+          }
+        }
         var busy = false, drag = null;
         function cq() { return scene.clientWidth / 100; }
         // 잔마다 음료 칸(71×116 그림 안 좌·우·위·아래) — 앱 벡터의 음료 모양 경계 상자를 잰 값(2026-12-04)
@@ -565,7 +606,7 @@
           setT(friendGlass, 0, -3 * u, 11, 280);
           setT(mine, -0.4 * u, -3 * u, -13, 280);
           setTimeout(function () {
-            if (clinkSound) { try { clinkSound.currentTime = 0; var pr = clinkSound.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+            playClink();
             if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
             drops();
           }, 280);
@@ -589,8 +630,7 @@
           try { mine.setPointerCapture(e.pointerId); } catch (err) {}
           mine.classList.remove("idle");
           mine.classList.add("dragging");
-          // 터치는 손을 뗄 때에야 '사용자 동작'이 돼 소리가 막힐 수 있다 — 누르는 순간 한 번 깨워 둔다
-          if (clinkSound) { try { clinkSound.muted = true; var pr = clinkSound.play(); if (pr && pr.then) pr.then(function () { clinkSound.pause(); clinkSound.muted = false; }, function () { clinkSound.muted = false; }); else clinkSound.muted = false; } catch (err) {} }
+          wakeSound();
         });
         mine.addEventListener("pointermove", function (e) {
           if (!drag || e.pointerId !== drag.id) return;
@@ -612,7 +652,7 @@
         mine.addEventListener("pointerup", endDrag);
         mine.addEventListener("pointercancel", endDrag);
         mine.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clink(0, 0); }
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wakeSound(); clink(0, 0); }
         });
         renderScene();
 
@@ -633,17 +673,6 @@
         var token = readToken();
 
         var PLAY = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto";
-        var link = "https://mojitto.bar/invite/#" + (token || "");
-        // 복사하는 주소도 앱이 공유하는 새 꼴(invite.mojitto.bar/i/<미리보기 번호>#<토큰>)로 — 옛 꼴을 다시 공유하면
-        // 사람마다 다른 미리보기가 사라진다(적대 리뷰 2026-12-08 W1). 번호 = sha256("mojitto-invite-card:"+토큰) 앞 24자(서버 friends.card_id 와 같다).
-        // 셈을 못 하는 브라우저면 옛 꼴 그대로(두 앱 모두 옛 꼴도 읽는다).
-        if (token && window.crypto && crypto.subtle && window.TextEncoder) {
-          crypto.subtle.digest("SHA-256", new TextEncoder().encode("mojitto-invite-card:" + token)).then(function (buf) {
-            var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
-            link = "https://invite.mojitto.bar/i/" + hex.slice(0, 24) + "#" + token;
-          }, function () {});
-        }
-
         if (!token) {
           $("lead").textContent = t("invalidLead", KO_EXTRA.invalidLead);
           $("steps-desktop").hidden = true;
@@ -665,7 +694,6 @@
           $("play").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-android").hidden = false;
           $("fallback").hidden = false;
-          $("copy").hidden = false;
         } else if (isIOS) {
           // 유니버설 링크가 안 도는 곳(카카오톡 안 브라우저 · 'Safari 로 열기'를 고른 뒤 등)에서 이 쪽이 뜨면
           // '모지또에서 열기'가 mojitto://invite?t= 로 앱을 연다(아이폰 LoungeInviteLinkRouter — 적대 리뷰 2026-12-08 W2).
@@ -688,7 +716,6 @@
           $("appstore").parentNode.style.gridTemplateColumns = "1fr";
           $("steps-ios").hidden = false;
           $("fallback").hidden = false;
-          $("copy").hidden = false;
         } else {
           $("steps-desktop").hidden = false;
         }
@@ -750,7 +777,7 @@
           $("cardTitle").textContent = t("expiredTitle", KO_EXTRA.expiredTitle);
           $("howto").hidden = true;
           $("open").hidden = true;
-          $("copy").hidden = true;
+          $("code").hidden = true;
           $("fallback").hidden = true;
         }
 
@@ -762,6 +789,12 @@
           if (Array.isArray(p.garnish)) dress(p.garnish);
           if (typeof p.expiresAt === "number") startCountdown(p.expiresAt);
           pour(p.cocktail);
+          // 보낸 사람의 초대 코드 — 앱으로 이어지지 않을 때 '친구 추가'에 넣는다. 서버 글자표(대문자·숫자 8자)와 다르면 안 보인다
+          if (typeof p.inviteCode === "string" && /^[A-Z0-9]{8}$/.test(p.inviteCode) && sceneState !== "expired") {
+            $("codeValue").textContent = p.inviteCode;
+            $("code").setAttribute("aria-label", t("copyCode", KO_EXTRA.copyCode) + " " + p.inviteCode);
+            $("code").hidden = false;
+          }
         }
         // 🚧 시안 확인용 — 내 맥(localhost)에서만 ?preview=HEAD_ANTLER,EYE_RUDOLPH&left=초&name=닉네임&glass=C&color=E62E2E 으로 서버 없이 본다
         //    (운영 주소에서 ?name= 으로 남의 닉네임을 사칭한 초대장을 못 만들게 — 보안 검토)
@@ -771,6 +804,7 @@
           applyPeek({
             cocktail: q.has("glass") ? { glass: q.get("glass"), color: q.get("color") || "B2E645" } : null,
             displayName: q.get("name") || "",
+            inviteCode: q.get("code") || "",
             garnish: (q.get("preview") || "").split(",").filter(Boolean),
             expiresAt: Date.now() + Number(q.get("left") || 7 * 86400) * 1000
           });
@@ -792,19 +826,26 @@
           $("lead").textContent = t("invalidLead", KO_EXTRA.invalidLead);
         }
 
-        $("copy").addEventListener("click", function () {
+        // 초대 코드 복사 — 티켓(앱 열기 링크) 안에 있으므로 누름이 티켓으로 번지지 않게 막는다
+        $("code").addEventListener("click", function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var value = $("codeValue").textContent, box = $("code");
           var done = function () {
-            var b = $("copy");
-            b.textContent = t("copied", KO_EXTRA.copied);
-            setTimeout(function () { b.textContent = lang === "ko" ? "초대장 링크 복사" : T.copy; }, 1800);
+            box.classList.add("done");
+            setTimeout(function () { box.classList.remove("done"); }, 1600);
+          };
+          // 옛 방식(가려 둔 글상자를 골라 복사) — 클립보드 기능이 없거나 거절될 때(앱 안 브라우저 등)
+          var legacy = function () {
+            var area = document.createElement("textarea");
+            area.value = value; area.setAttribute("readonly", ""); area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+            document.body.appendChild(area); area.select(); area.setSelectionRange(0, value.length);
+            try { if (document.execCommand("copy")) done(); } catch (err) {}
+            document.body.removeChild(area);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(done, function () {});
+            navigator.clipboard.writeText(value).then(done, legacy);
           } else {
-            var area = document.createElement("textarea");
-            area.value = link; document.body.appendChild(area); area.select();
-            try { document.execCommand("copy"); done(); } catch (e) {}
-            document.body.removeChild(area);
+            legacy();
           }
         });
       })();
