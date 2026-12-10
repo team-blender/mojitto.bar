@@ -191,7 +191,9 @@
   .lounge { width: 100%; border-radius: 20px; overflow: hidden; background: #1c1c1c; }
 
   /* 위 장면 — 크기는 웹 초대장(앱 CheersCardScene 비율)을 그대로: 잔 높이 0.32W · 모지또 몸통 폭 0.17W. 1cqw = 판 폭의 1% */
-  .scene { position: relative; width: 100%; aspect-ratio: 806 / 700; /* 웹 초대장은 806/820 — 글 위아래가 휑해서 낮춤(빅터 12-08) */ overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--n0); }
+  .scene { position: relative; width: 100%; aspect-ratio: 806 / 700; /* 웹 초대장은 806/820 — 글 위아래가 휑해서 낮춤(빅터 12-08) */ overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--n0);
+    /* 위 두 모서리는 장면이 스스로 둥글게 자른다 — 일부 아이폰 웹뷰는 바깥 카드(.lounge)의 둥근 자르기를 흐림 효과가 든 장면에 적용하지 않는다(웹 초대장 제보 12-10) */
+    border-radius: 20px 20px 0 0; -webkit-clip-path: inset(0 round 20px 20px 0 0); clip-path: inset(0 round 20px 20px 0 0); }
   /* 벽 두 겹: 아래는 열기 전의 회색, 위(.tint)는 잔 색 계열 — 잔을 열면 위 겹이 스며든다 */
   .scene::before, .scene .tint { content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px); }
   .scene::before {
