@@ -796,9 +796,27 @@
     $("reply").addEventListener("click", function () {
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // 아이패드 사파리는 맥으로 보인다
-      // 스토어 링크에 출처 표시(낱말뿐 — 토큰·이름 없음): App Store = 캠페인 링크, Play = 설치 추천 정보의 utm 값
-      location.href = isIOS ? "https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&ct=cocktail_gift&mt=8"
-        : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=co.teamblender.mojitto&referrer=utm_source%3Dcocktail_gift%26utm_medium%3Dshare_link%26utm_campaign%3Dcocktail_gift" : "https://mojitto.bar/";
+      // 앱이 있으면 칵테일 선물 화면을 바로 연다(mojitto://gift — 앱 2.4.0~ · 빅터 12-10 '답잔 보내기를 누르면 앱으로'), 없으면 스토어로.
+      // 주소에는 아무것도 싣지 않는다(받은 선물의 내용·토큰을 앱에 넘기지 않는다 — 화면만 연다).
+      // 스토어 링크의 출처 표시는 낱말뿐(App Store = 캠페인 링크 · Play = 설치 추천 정보의 utm 값).
+      var IOS_STORE = "https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&ct=cocktail_gift&mt=8";
+      var PLAY_STORE = "https://play.google.com/store/apps/details?id=co.teamblender.mojitto&referrer=utm_source%3Dcocktail_gift%26utm_medium%3Dshare_link%26utm_campaign%3Dcocktail_gift";
+      if (isIOS && ua.indexOf("Safari/") < 0) {
+        // 아이폰의 앱 안 브라우저(카카오톡·인스타그램 등 — UA 에 'Safari/' 가 없다): 앱 주소를 열어 본다. 앱이 없으면(또는 이 주소를 모르는
+        // 옛 판이면) 아무 일 없이 이 쪽이 그대로 보인다 → 잠시 뒤 App Store 로(웹 초대장의 '모지또에서 열기'와 같은 방식)
+        var started = Date.now();
+        location.href = "mojitto://gift";
+        setTimeout(function () { if (!document.hidden && Date.now() - started < 3000) location.href = IOS_STORE; }, 1600);
+      } else if (isIOS) {
+        // 사파리·크롬 같은 브라우저 앱: 모르는 앱 주소를 열면 '주소가 유효하지 않습니다' 오류 창이 뜬다 — 앱이 없는 사람(이 쪽의 주 손님)이
+        // 그 창을 보게 되므로 지금처럼 App Store 로 바로 보낸다(앱이 있으면 스토어의 [열기]). 유니버설 링크로 바꾸는 것은 다음 일
+        location.href = IOS_STORE;
+      } else if (/Android/.test(ua)) {
+        // 이 주소를 받는 앱이 없으면(안 깔림 · 옛 판) 브라우저가 Play 로 보낸다. 실어 보내는 것이 없어 패키지를 못 박지 않는다(QA 앱도 열린다)
+        location.href = "intent://gift#Intent;scheme=mojitto;S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE) + ";end";
+      } else {
+        location.href = "https://mojitto.bar/";
+      }
     });
     $("shareImage").addEventListener("click", makeShot);
     $("shotOver").addEventListener("click", function () { $("shotOver").hidden = true; $("shotView").removeAttribute("src"); });
