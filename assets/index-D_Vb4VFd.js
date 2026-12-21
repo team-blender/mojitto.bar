@@ -154,15 +154,16 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
     content: "·";
     margin: 0 8px;
   }
-`,Mo=()=>(0,L.jsxs)(jo,{"aria-label":`약관과 방침`,children:[(0,L.jsx)(H,{children:(0,L.jsx)(In,{to:`/privacy`,children:`개인정보처리방침`})}),(0,L.jsx)(H,{children:(0,L.jsx)(`a`,{href:`/terms/`,children:`이용약관`})}),(0,L.jsx)(H,{children:(0,L.jsx)(`a`,{href:`/delete-account/`,children:`라운지 계정 삭제`})})]}),No=()=>(0,L.jsxs)(ro,{children:[(0,L.jsx)(uo,{}),(0,L.jsx)(mo,{}),(0,L.jsx)(_o,{}),(0,L.jsx)(Ao,{}),(0,L.jsx)(wo,{title:`App Download`,dataArray:To.download}),(0,L.jsx)(wo,{title:`Channel`,dataArray:To.channel}),(0,L.jsx)(Mo,{}),(0,L.jsx)(Do,{})]}),Po=Date.parse(`2026-12-17T00:00:00+09:00`),Fo=Date.parse(`2027-01-17T00:00:00+09:00`);function Io(e,t=Date.now()){return t>=e}var Lo=2147483647;function Ro(e){let[t,n]=(0,x.useState)(()=>Io(e));return(0,x.useEffect)(()=>{if(t)return;let r,i=()=>{if(window.clearTimeout(r),Io(e)){n(!0);return}let t=Math.min(e-Date.now()+50,Lo);r=window.setTimeout(i,t)};return i(),document.addEventListener(`visibilitychange`,i),window.addEventListener(`focus`,i),()=>{window.clearTimeout(r),document.removeEventListener(`visibilitychange`,i),window.removeEventListener(`focus`,i)}},[e,t]),t}var zo={ko:`모지또 개인정보처리방침이 2026년 12월 17일부터 바뀝니다. 앞으로 나올 업데이트(앱 2.4)에서 친구에게 링크로 칵테일 한 잔을 선물하고, 초대장 링크로 친구를 맺을 수 있게 됩니다. 그래서 선물에 담은 이름·모지또 옷·칵테일·한 마디를 서버에 30일 보관한 뒤 지운다는 내용, 선물을 만드는 요청이 모지또 앱에서 왔는지 확인한다는 내용, 초대장 링크를 7일 보관한다는 내용을 더합니다. 칵테일 선물과 초대장 링크는 링크를 가진 사람이 로그인 없이 볼 수 있습니다. 그 밖의 내용은 바뀌지 않습니다. 이번 개정은 방침 제19항에 따라 시행 7일 전부터 알립니다. 궁금한 점은 mojitto.bar@gmail.com 으로 보내 주세요.`,en:`Mojitto's Privacy Policy will change on December 17, 2026. An upcoming update (app 2.4) lets you send a friend a cocktail by link and add friends with an invitation link. So we are adding that the name, Mojitto outfit, cocktail and message in a gift are kept on our servers for 30 days and then deleted, that we check that requests to create a gift come from the Mojitto app, and that invitation links are kept for 7 days. A cocktail gift or an invitation link can be seen without signing in by anyone who has the link. Nothing else changes. We are announcing this revision at least 7 days in advance, as Section 19 of the Privacy Policy requires. Questions: mojitto.bar@gmail.com.`},Bo={ko:`모지또 개인정보처리방침이 2027년 1월 17일부터 바뀝니다. 회사는 메타(인스타그램·페이스북)에 모지또 광고를 냅니다. 그래서 광고를 보고 앱을 설치했는지, 첫 칵테일을 받았는지, 골드를 결제했는지 재기 위해, 앱(Android 2.5·iPhone 2.6부터)이 앱을 설치하거나 열 때와 이런 일이 있을 때 그 신호와 기기 정보를 메타에 보낸다는 내용을 더합니다. 일기 내용·사진·감정과 광고식별자는 보내지 않습니다. (12월 17일 처음 알린 내용에 iPhone 앱 2.6을 더했습니다.) 원하지 않으면 더보기 › 앱 정보 › 이용 통계·오류 정보에서 이용 통계를 끌 수 있고, 끄면 메타로 보내는 것도 멈춥니다. 그 밖의 내용은 바뀌지 않습니다. 이번 개정은 이용자가 따로 켜지 않아도 새로 모으는 항목이 생기는 변경이라, 방침 제19항에 따라 시행 30일 전부터 알립니다. 궁금한 점은 mojitto.bar@gmail.com 으로 보내 주세요.`,en:`Mojitto's Privacy Policy will change on January 17, 2027. We run Mojitto ads on Meta (Instagram and Facebook). So we are adding that, to measure whether people who saw an ad installed the app, got their first cocktail or paid for Gold, the app (Android 2.5 and iPhone 2.6 and later) sends those signals and device information to Meta when the app is installed or opened and when these things happen. It never sends your diary entries, photos, emotions or advertising IDs. (We added iPhone app version 2.6 to what we first announced on December 17.) If you don't want this, you can turn off usage statistics in More › App Information › Usage Stats · Crash Info, and sending to Meta stops too. Nothing else changes. Because this revision adds information collected without you turning anything on, we are announcing it at least 30 days in advance, as Section 19 of the Privacy Policy requires. Questions: mojitto.bar@gmail.com.`},Vo=`<h1>모지또 개인정보처리방침</h1>
+`,Mo=()=>(0,L.jsxs)(jo,{"aria-label":`약관과 방침`,children:[(0,L.jsx)(H,{children:(0,L.jsx)(In,{to:`/privacy`,children:`개인정보처리방침`})}),(0,L.jsx)(H,{children:(0,L.jsx)(`a`,{href:`/terms/`,children:`이용약관`})}),(0,L.jsx)(H,{children:(0,L.jsx)(`a`,{href:`/delete-account/`,children:`라운지 계정 삭제`})})]}),No=()=>(0,L.jsxs)(ro,{children:[(0,L.jsx)(uo,{}),(0,L.jsx)(mo,{}),(0,L.jsx)(_o,{}),(0,L.jsx)(Ao,{}),(0,L.jsx)(wo,{title:`App Download`,dataArray:To.download}),(0,L.jsx)(wo,{title:`Channel`,dataArray:To.channel}),(0,L.jsx)(Mo,{}),(0,L.jsx)(Do,{})]}),Po=Date.parse(`2026-12-17T00:00:00+09:00`),Fo=Date.parse(`2027-01-17T00:00:00+09:00`);function Io(e,t=Date.now()){return t>=e}var Lo=2147483647;function Ro(e){let[t,n]=(0,x.useState)(()=>Io(e));return(0,x.useEffect)(()=>{if(t)return;let r,i=()=>{if(window.clearTimeout(r),Io(e)){n(!0);return}let t=Math.min(e-Date.now()+50,Lo);r=window.setTimeout(i,t)};return i(),document.addEventListener(`visibilitychange`,i),window.addEventListener(`focus`,i),()=>{window.clearTimeout(r),document.removeEventListener(`visibilitychange`,i),window.removeEventListener(`focus`,i)}},[e,t]),t}var zo={ko:`모지또 개인정보처리방침이 2026년 12월 17일부터 바뀝니다. 앞으로 나올 업데이트(앱 2.4)에서 친구에게 링크로 칵테일 한 잔을 선물하고, 초대장 링크로 친구를 맺을 수 있게 됩니다. 그래서 선물에 담은 이름·모지또 옷·칵테일·한 마디를 서버에 30일 보관한 뒤 지운다는 내용, 선물을 만드는 요청이 모지또 앱에서 왔는지 확인한다는 내용, 초대장 링크를 7일 보관한다는 내용을 더합니다. 칵테일 선물과 초대장 링크는 링크를 가진 사람이 로그인 없이 볼 수 있습니다. 그 밖의 내용은 바뀌지 않습니다. 이번 개정은 방침 제19항에 따라 시행 7일 전부터 알립니다. 궁금한 점은 mojitto.bar@gmail.com 으로 보내 주세요.`,en:`Mojitto's Privacy Policy will change on December 17, 2026. An upcoming update (app 2.4) lets you send a friend a cocktail by link and add friends with an invitation link. So we are adding that the name, Mojitto outfit, cocktail and message in a gift are kept on our servers for 30 days and then deleted, that we check that requests to create a gift come from the Mojitto app, and that invitation links are kept for 7 days. A cocktail gift or an invitation link can be seen without signing in by anyone who has the link. Nothing else changes. We are announcing this revision at least 7 days in advance, as Section 19 of the Privacy Policy requires. Questions: mojitto.bar@gmail.com.`},Bo={ko:`모지또 개인정보처리방침이 2027년 1월 17일부터 바뀝니다. 두 가지를 더합니다. 첫째, 회사는 메타(인스타그램·페이스북)에 모지또 광고를 냅니다. 광고를 보고 앱을 설치했는지, 첫 칵테일을 받았는지, 골드를 결제했는지 재기 위해, 앱(Android 2.5·iPhone 2.6부터)이 앱을 설치하거나 열 때와 이런 일이 있을 때 그 신호와 기기 정보를 메타에 보냅니다. 일기 내용·사진·감정과 광고식별자는 보내지 않습니다. 원하지 않으면 더보기 › 앱 정보 › 이용 통계·오류 정보에서 이용 통계를 끌 수 있고, 끄면 메타로 보내는 것도 멈춥니다. 이용자가 따로 켜지 않아도 새로 모으는 항목이 생기는 변경이라, 방침 제19항에 따라 시행 30일 전부터 알렸습니다. 둘째, 라운지에 칵테일 주문이 생깁니다(12월 21일에 더한 내용). 칵테일을 주문하거나 만들어 주면 라운지 이름과 고른 감정·칵테일, 적은 글이 친구가 아닌 라운지 이용자에게도 보이고, 주문한 때부터 24시간이 지나면 지워집니다. 주문 글은 Google의 번역 서비스로 옮기고, 운영자가 확인할 수 있게 텔레그램으로 보냅니다(라운지 이름과 감정은 보내지 않습니다). 주문하거나 만들어 주지 않으면 달라지는 것은 없습니다. 그 밖의 내용은 바뀌지 않습니다. 궁금한 점은 mojitto.bar@gmail.com 으로 보내 주세요.`,en:`Mojitto's Privacy Policy will change on January 17, 2027. We are adding two things. First, we run Mojitto ads on Meta (Instagram and Facebook). To measure whether people who saw an ad installed the app, got their first cocktail or paid for Gold, the app (Android 2.5 and iPhone 2.6 and later) sends those signals and device information to Meta when the app is installed or opened and when these things happen. It never sends your diary entries, photos, emotions or advertising IDs. If you don't want this, you can turn off usage statistics in More › App Information › Usage Stats · Crash Info, and sending to Meta stops too. Because this adds information collected without you turning anything on, we announced it at least 30 days in advance, as Section 19 of the Privacy Policy requires. Second, Cocktail Order is coming to the Lounge (added on December 21). When you order a cocktail or make one for someone, your Lounge name, the emotions or cocktail you picked and the text you wrote are also shown to Lounge users who aren't your friends, and are deleted 24 hours after the order was placed. Order text is translated with Google's translation service and sent to our operator through Telegram so they can check it (your Lounge name and emotions are not sent). If you don't order or make a cocktail, nothing changes for you. Nothing else changes. Questions: mojitto.bar@gmail.com.`},Vo=`<h1>모지또 개인정보처리방침</h1>
 <p>타파스(이하 '회사')는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 빠르게 처리할 수 있도록 다음과 같이 개인정보처리방침을 둡니다.</p>
 <p>이 방침은 모지또 앱(Android·iOS)과 웹사이트 mojitto.bar 에 적용됩니다. 스토어에는 Google Play 에서 'Tapas Maker', App Store 에서 'Junwoo Lee'(대표자 이준우)라는 이름으로 표시됩니다.</p>
-<p>○ 이 방침은 2027년 1월 17일부터 시행됩니다. (공고일 2026년 12월 17일)</p>
+<p>○ 이 방침은 2027년 1월 17일부터 시행됩니다. (공고일 2026년 12월 17일 · 칵테일 주문 내용은 2026년 12월 21일에 더함)</p>
 <h2>한눈에 보기</h2>
 <ul>
 <li><strong>일기는 폰에만 있습니다.</strong> 라운지에서 친구에게 보여 주기로 고른 경우가 아니면 일기 제목·본문·사진은 회사 서버로 보내지 않습니다. 감정을 누른 시각과 지난 기록은 보내지 않습니다.</li>
 <li><strong>칵테일 라운지를 쓰면 일부가 서버에 갑니다.</strong> 라운지는 카카오·구글·애플로 로그인해 쓰는 기능입니다. 라운지에 들고 간 그날의 칵테일과 감정, 그리고 이용자가 직접 고른 친구에게 보여 주기로 한 라벨·스토리·사진이 서버(대한민국 서울)에 갑니다. 이 내용은 <strong>처음 들어간 때부터 24시간이 지나면 지웁니다.</strong> 다만 신고된 내용은 신고 확인을 위해 최대 90일 남습니다. 친구와 Cheers 한 기록(서로의 칵테일과 날짜, 서로 남긴 댓글)은 친구 관계가 끝날 때까지 남습니다. 라운지 계정(이름·친구 목록)은 탈퇴할 때까지 남습니다.</li>
 <li><strong>칵테일 선물은 30일 뒤 지웁니다.</strong> 친구에게 링크로 칵테일 한 잔을 선물하면 선물에 담은 이름·모지또 옷·칵테일·한 마디가 서버(대한민국 서울)에 30일 보관된 뒤 지워집니다. 누가 보냈는지는 저장하지 않습니다. 링크를 가진 사람은 누구나 그 선물을 볼 수 있습니다.</li>
+<li><strong>칵테일 주문은 친구가 아닌 라운지 이용자도 봅니다.</strong> 라운지에서 칵테일을 주문하면 라운지 이름과 고른 감정, 적은 글이 라운지에 로그인한 모든 이용자에게 보입니다. 칵테일을 만들어 주면 라운지 이름과 칵테일, 한마디가 보입니다. <strong>주문한 때부터 24시간이 지나면 지웁니다.</strong> 그 전에도 직접 지울 수 있습니다. 일기의 글과 감정은 가져오지 않습니다.</li>
 <li><strong>라운지 계정은 앱 안에서 언제든 지울 수 있습니다.</strong> 앱을 쓸 수 없을 때는 <a href="https://mojitto.bar/delete-account/">https://mojitto.bar/delete-account/</a> 의 안내대로 메일로 요청할 수 있습니다.</li>
 <li><strong>이용 통계와 오류 정보는 Google Firebase로 갑니다. 앱 2.0부터는 더보기 › 앱 정보 › 이용 통계·오류 정보에서 각각 끌 수 있습니다</strong>(2.0 전의 판에는 끄는 설정이 없습니다). 일기 내용과 사진은 들어가지 않습니다. 다만 그날 받은 칵테일 종류, 감정 개수 같은 요약 값은 통계에 들어갑니다. 앱 안에는 광고가 없으며 광고식별자를 모으지 않습니다.</li>
 <li><strong>메타(인스타그램·페이스북) 광고의 효과를 잽니다.</strong> 회사는 메타에 모지또 광고를 냅니다. 광고를 보고 앱을 설치했는지, 첫 칵테일을 받았는지, 골드를 결제했는지 재기 위해, 앱(Android 2.5·iPhone 2.6부터)은 앱을 설치하거나 열 때와 이런 일이 있을 때 그 신호와 기기 정보를 메타에 보냅니다. 일기 내용·사진·감정은 보내지 않습니다. 이용 통계를 끄면 메타로 보내는 것도 멈춥니다.</li>
@@ -181,9 +182,9 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <p>④ <strong>백업 (이용자가 직접 켠 경우만)</strong><br />
 기록을 이용자 본인의 클라우드 저장소에 보관하기 위해 처리합니다.</p>
 <p>⑤ <strong>칵테일 라운지 제공</strong><br />
-라운지 계정을 만들고 로그인을 확인합니다. 친구를 맺고, 이용자가 고른 친구에게 그날의 잔·감정·라벨·스토리를 전합니다. Cheers(짠)를 판정하고 기록하며, Cheers 한 친구에게 댓글을 전하고, 라운지 알림을 보냅니다.</p>
+라운지 계정을 만들고 로그인을 확인합니다. 친구를 맺고, 이용자가 고른 친구에게 그날의 잔·감정·라벨·스토리를 전합니다. Cheers(짠)를 판정하고 기록하며, Cheers 한 친구에게 댓글을 전하고, 칵테일 주문과 만들어 준 칵테일을 라운지 이용자에게 보여 주고(주문 글은 앱 언어로 번역합니다), 라운지 알림을 보냅니다.</p>
 <p>⑥ <strong>라운지를 안전하게 운영</strong><br />
-신고와 차단을 처리하고, 부정 이용을 막고(칵테일 선물을 만드는 요청이 모지또 앱에서 왔는지 확인하는 일 포함), 필요하면 라운지 이용을 멈춥니다. 서버 장애를 고치고 보안을 지킵니다.</p>
+신고와 차단을 처리하고, 올라온 칵테일 주문을 운영자가 확인해 부적절하면 지우고, 부정 이용을 막고(칵테일 선물을 만드는 요청이 모지또 앱에서 왔는지 확인하는 일 포함), 필요하면 라운지 이용을 멈춥니다. 서버 장애를 고치고 보안을 지킵니다.</p>
 <p>⑦ <strong>만 14세 이상 확인</strong><br />
 라운지는 만 14세 이상만 쓸 수 있어 그 여부를 확인합니다.</p>
 <p>⑧ <strong>칵테일 선물 전달</strong><br />
@@ -227,7 +228,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <h3>라. 서비스 이용 통계와 오류 정보 (자동 수집, Android·iOS — 앱 2.0부터는 끌 수 있습니다)</h3>
 <p>회사는 Google Firebase의 분석 도구(Google Analytics for Firebase)와 오류 수집 도구(Firebase Crashlytics)를 씁니다. 앱 2.0부터 끌 수 있는 것은 이용 통계와 오류 정보입니다. 아래 원격 설정의 기본 전달은 끌 수 없습니다(제7항).</p>
 <ul>
-<li><strong>앱 이용 기록</strong>: 기능을 썼는지, 기록한 시간대, 알림·백업 설정 여부와 알림 시각(몇 시인지만), 받은 칵테일 종류, 감정 개수와 긍정 감정 비율의 구간(감정의 종류는 넣지 않습니다), 라벨 개수와 가진 라벨 수의 구간, 사진을 붙였는지, 라운지 이용 단계와 결과(이름·글·라벨 이름·검색어는 넣지 않습니다), 칵테일 선물을 열고 만들고 보낸 횟수와 고른 마음·칵테일을 직접 골랐는지·한 마디를 썼는지·보낸 앱 종류(이름·한 마디·링크는 넣지 않습니다), 화면 이동 기록(Android), 백업·복원 결과(성공·실패 종류, 걸린 시간·파일 크기·기록 수의 구간), 기록 알림이 울렸는지와 늦은 정도, 라운지 알림을 받았는지. Android 앱은 앱을 열지 않은 때에도 이용 통계를 보냅니다. 기록 알림이 울릴 때, 자동 백업이 돌 때, 라운지 알림을 받을 때 그 결과를 보냅니다. 기록 알림이 울릴 때는 그때의 정확한 알람 권한과 앱 절전 상태도 함께 보냅니다. 폰을 다시 켜거나, 앱이 업데이트되거나, 시간 설정이 바뀌는 등으로 앱이 화면 없이 켜질 때에도 앱 설정 상태와 정확한 알람 권한을 다시 적습니다. 이 값도 앱을 열지 않은 때 보내질 수 있습니다.</li>
+<li><strong>앱 이용 기록</strong>: 기능을 썼는지, 기록한 시간대, 알림·백업 설정 여부와 알림 시각(몇 시인지만), 받은 칵테일 종류, 감정 개수와 긍정 감정 비율의 구간(감정의 종류는 넣지 않습니다), 라벨 개수와 가진 라벨 수의 구간, 사진을 붙였는지, 라운지 이용 단계와 결과(칵테일 주문을 보고, 남기고, 만들어 준 것 포함 — 이름·글·라벨 이름·검색어는 넣지 않습니다), 칵테일 선물을 열고 만들고 보낸 횟수와 고른 마음·칵테일을 직접 골랐는지·한 마디를 썼는지·보낸 앱 종류(이름·한 마디·링크는 넣지 않습니다), 화면 이동 기록(Android), 백업·복원 결과(성공·실패 종류, 걸린 시간·파일 크기·기록 수의 구간), 기록 알림이 울렸는지와 늦은 정도, 라운지 알림을 받았는지. Android 앱은 앱을 열지 않은 때에도 이용 통계를 보냅니다. 기록 알림이 울릴 때, 자동 백업이 돌 때, 라운지 알림을 받을 때 그 결과를 보냅니다. 기록 알림이 울릴 때는 그때의 정확한 알람 권한과 앱 절전 상태도 함께 보냅니다. 폰을 다시 켜거나, 앱이 업데이트되거나, 시간 설정이 바뀌는 등으로 앱이 화면 없이 켜질 때에도 앱 설정 상태와 정확한 알람 권한을 다시 적습니다. 이 값도 앱을 열지 않은 때 보내질 수 있습니다.</li>
 <li><strong>앱 설정 상태</strong>: 골드 회원 여부, 칵테일 색 설정, 자동 백업 사용 여부, 라벨 사용 여부, 쉐-킷을 얼마나 자주 하는지(단계로만), 가니시 보유·착용 등</li>
 <li><strong>기기 정보</strong>: 기기 모델, 운영체제 버전, 언어, 시간대, 앱 설치 식별값(앱 인스턴스 ID), Android의 경우 정확한 알람 권한과 앱 절전 상태(대기 버킷·백그라운드 제한), 2.0 전의 iOS 앱의 경우 앱 공급자용 기기 식별값(IDFV — iOS 앱 2.0부터는 보내지 않습니다)</li>
 <li><strong>대략적인 위치</strong>: 접속 IP 주소로 추정한 나라·도시 (정확한 위치는 모으지 않습니다)</li>
@@ -286,7 +287,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <p><strong>5) 신고와 이용 정지</strong></p>
 <ul>
 <li>신고 기록: 신고한 사람과 신고된 사람의 라운지 내부 번호, 신고된 사람의 그때 이름, 신고 사유(정해진 항목 중 선택 — 직접 쓰는 칸은 없습니다), 신고 시각</li>
-<li>신고 증거: 신고한 순간 신고한 사람이 볼 수 있던(공유 범위와 Cheers 기준, 스토리 본문은 전체) 상대의 라벨 이름·스토리 제목·본문·사진 사본, 칵테일, 일기 날짜, 상대가 신고한 사람에게 남긴 Cheers 댓글(최근 50개까지) (감정은 신고 증거에 담지 않습니다)</li>
+<li>신고 증거: 신고한 순간 신고한 사람이 볼 수 있던(공유 범위와 Cheers 기준, 스토리 본문은 전체) 상대의 라벨 이름·스토리 제목·본문·사진 사본, 칵테일, 일기 날짜, 상대가 신고한 사람에게 남긴 Cheers 댓글(최근 50개까지), 칵테일 주문에서 신고한 경우 신고한 그 주문의 글이나 만들어 준 칵테일과 한마디 (감정은 신고 증거에 담지 않습니다)</li>
 <li>이용 정지 기록: 신고 누계, 라운지 이용 정지 여부와 시각, 운영자 메모</li>
 </ul>
 <p><strong>6) 알림</strong></p>
@@ -299,6 +300,15 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <ul>
 <li>기능별 요청 횟수 (하루 단위, 너무 잦은 요청을 막기 위해)</li>
 </ul>
+<p><strong>8) 칵테일 주문</strong></p>
+<ul>
+<li>주문: 주문하면서 고른 감정의 종류와 횟수, 적은 글(20~200자)과 그 번역(앱 언어 5개), 주문한 시각</li>
+<li>만들어 준 칵테일: 고른 칵테일, 한마디(최대 200자 — 쓰지 않으면 담지 않습니다), 그때 입고 있던 가니시, 만든 시각</li>
+<li>누가 주문하고 만들었는지는 라운지 내부 번호로 저장합니다. 화면에는 라운지 이름만 보입니다.</li>
+<li><strong>번역</strong>: 다른 언어를 쓰는 이용자도 읽을 수 있게 주문 글을 Google의 번역 서비스로 옮깁니다. 글만 보내고 이름은 보내지 않습니다. 한마디는 번역하지 않습니다.</li>
+<li><strong>운영자 확인</strong>: 주문이 올라오거나 글이 바뀌면 운영자가 확인할 수 있게 그 글과 한국어 번역, 주문 번호를 운영자의 텔레그램으로 보냅니다. 신고된 주문이나 한마디도 같습니다. 라운지 이름과 감정은 보내지 않습니다.</li>
+</ul>
+<p>※ 주문할 때 고르는 감정과 글은 그 자리에서 새로 고르고 적은 것입니다. 일기의 감정과 글은 가져오지 않습니다.</p>
 <h3>사. 서버 접속 기록 (자동 생성)</h3>
 <p>앱이 회사 서버(라운지, 위 나·다의 서버)와 통신할 때, 그리고 칵테일 선물·초대장 링크를 웹 브라우저로 열 때 다음이 자동으로 기록됩니다.</p>
 <p>접속 IP 주소, 앱·기기 정보(사용자 에이전트 — iOS는 앱 빌드 번호와 운영체제 판이 들어 있습니다), 요청 시각, 호출한 기능 이름, 앱 종류·판(오류 진단 기록), 라운지 내부 번호(라운지의 경우)</p>
@@ -324,8 +334,8 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <div class="table-wrap"><table class="cols-3">
 <thead><tr><th>무엇을 위해</th><th>근거</th><th>항목</th></tr></thead>
 <tbody>
-<tr><td>라운지 계정·로그인, 친구 맺기, 고른 친구에게 잔·감정·라벨·스토리·사진 전달, Cheers, 라운지 알림</td><td>제15조제1항제4호(계약 이행 — 로그인 화면에서 이용약관에 동의하고 맺은 라운지 이용계약)</td><td>2-바 1)~4)·6), 2-아</td></tr>
-<tr><td>신고·차단 처리, 이용 정지, 부정 이용 방지</td><td>제15조제1항제4호(계약 이행). 계정을 지운 뒤에도 남기는 신고 기록·신고 증거(최대 90일)는 제15조제1항제6호(정당한 이익 — 신고 확인과 같은 사람의 악용 방지)</td><td>2-바 5)·7)</td></tr>
+<tr><td>라운지 계정·로그인, 친구 맺기, 고른 친구에게 잔·감정·라벨·스토리·사진 전달, Cheers, 칵테일 주문, 라운지 알림</td><td>제15조제1항제4호(계약 이행 — 로그인 화면에서 이용약관에 동의하고 맺은 라운지 이용계약)</td><td>2-바 1)~4)·6)·8), 2-아</td></tr>
+<tr><td>신고·차단 처리, 이용 정지, 칵테일 주문의 운영자 확인, 부정 이용 방지</td><td>제15조제1항제4호(계약 이행). 계정을 지운 뒤에도 남기는 신고 기록·신고 증거(최대 90일)는 제15조제1항제6호(정당한 이익 — 신고 확인과 같은 사람의 악용 방지)</td><td>2-바 5)·7)·8)</td></tr>
 <tr><td>서버 보안</td><td>제15조제1항제6호(정당한 이익 — 서버를 공격과 부정 이용에서 지키는 데 필요한 범위에서만)</td><td>2-사</td></tr>
 <tr><td>법령에 따른 보존(골드 결제·분쟁 기록, 라운지 서버 접속 기록)</td><td>제15조제1항제2호(법령상 의무 — 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조, 「통신비밀보호법」 제15조의2)</td><td>제3항 끝 '법령에 따라 따로 보존하는 정보'</td></tr>
 <tr><td>오류 진단과 문의 대응</td><td>제15조제1항제4호</td><td>2-나</td></tr>
@@ -393,6 +403,8 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <tr><td>〃 — 친구 요청</td><td>보낸 날부터 14일 (수락·거절하면 즉시, 탈퇴하면 탈퇴 정리 때 함께)</td></tr>
 <tr><td>〃 — Cheers 판정 기록</td><td>마지막 Cheers부터 24시간</td></tr>
 <tr><td>〃 — 친구 목록, Cheers 기록, Cheers 댓글, 차단 목록</td><td>친구를 끊거나, 차단을 풀거나, 탈퇴할 때까지 (댓글은 쓴 사람이 지우면 그때 지웁니다. 받은 사람이 지우면 받은 사람 쪽에서만 지웁니다)</td></tr>
+<tr><td>〃 — 칵테일 주문(감정·글·번역)과 그 주문에 만들어 준 칵테일·한마디</td><td><strong>주문한 때부터 24시간</strong> (고쳐도 늘어나지 않습니다. 쓴 사람이나 운영자가 지우거나, 쓴 사람이 탈퇴하거나 이용이 정지되면 즉시. 주문을 지우면 받은 칵테일도 함께 지웁니다)</td></tr>
+<tr><td>〃 — 운영자의 텔레그램으로 보낸 주문 글·한마디</td><td>최대 한 달</td></tr>
 <tr><td>〃 — 라운지 계정(로그인 식별자, 라운지 이름, 초대 코드, 확인 기록, 알림 설정, 마지막 이용일)</td><td>탈퇴할 때까지</td></tr>
 <tr><td>〃 — 초대장 링크</td><td>만든 때부터 7일 (초대 코드를 새로 받거나 탈퇴하는 등으로 그 전에 쓸 수 없게 될 수 있습니다)</td></tr>
 <tr><td>〃 — 신고 기록</td><td>마지막 신고부터 <strong>90일</strong></td></tr>
@@ -421,7 +433,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 </ul>
 <hr />
 <h2>4. 라운지에서 다른 사람에게 보이는 정보</h2>
-<p>라운지는 이용자가 고른 친구에게 그날의 잔을 보여 주는 기능입니다. 무엇을 누구에게 보일지는 이용자가 정합니다. 아래 표의 사람들(초대장·칵테일 선물 링크를 로그인 없이 여는 사람은 빼고)에게는 앱이 나를 알아보는 데 쓰는 라운지 내부 번호(무작위 문자열)도 함께 전달됩니다.</p>
+<p>라운지는 이용자가 고른 친구에게 그날의 잔을 보여 주는 기능입니다. 무엇을 누구에게 보일지는 이용자가 정합니다. 다만 칵테일 주문은 친구가 아닌 라운지 이용자에게도 보입니다. 아래 표의 사람들(초대장·칵테일 선물 링크를 로그인 없이 여는 사람과, 칵테일 주문으로 나를 보는 사람은 빼고)에게는 앱이 나를 알아보는 데 쓰는 라운지 내부 번호(무작위 문자열)도 함께 전달됩니다.</p>
 <div class="table-wrap"><table class="cols-2">
 <thead><tr><th>누구에게</th><th>무엇이</th></tr></thead>
 <tbody>
@@ -436,6 +448,9 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <tr><td>내 초대 코드를 입력한 사람 (로그인한 누구나)</td><td>라운지 이름</td></tr>
 <tr><td>내 초대장 링크를 가진 사람 (로그인하지 않은 사람 포함)</td><td>라운지 이름, 링크를 만들 때 입고 있던 가니시와 들고 있던 칵테일의 잔 모양·색 (최대 7일)</td></tr>
 <tr><td>내 칵테일 선물 링크를 가진 사람 (로그인하지 않은 사람 포함)</td><td>선물에 담은 이름, 모지또 옷(가니시), 고른 마음, 칵테일, 한 마디 (최대 30일). 메신저의 링크 미리보기에는 이름과 모지또 옷만 나옵니다</td></tr>
+<tr><td>라운지에 로그인한 모든 이용자(친구가 아닌 사람 포함 · 서로 차단한 사이는 빼고) — 내가 칵테일을 주문한 경우</td><td>라운지 이름, 주문하면서 고른 감정의 종류와 횟수, 적은 글과 그 번역, 주문한 때 (최대 24시간)</td></tr>
+<tr><td>〃 내가 칵테일을 만들어 준 경우</td><td>라운지 이름, 만들어 준 칵테일과 잔, 가니시, 한마디, 만든 때 (그 주문이 사라질 때까지)</td></tr>
+<tr><td>내가 칵테일을 만들어 준 사람의 폰 알림</td><td>내 라운지 이름, 주문 번호, 알림 종류 (라운지 내부 번호·칵테일·한마디는 넣지 않습니다)</td></tr>
 <tr><td>나를 차단한 사람</td><td>차단할 때의 내 라운지 이름</td></tr>
 <tr><td>친구, 그리고 내가 친구 요청을 보낸 사람의 폰 알림</td><td>내 라운지 이름, 라운지 내부 번호, 알림 종류 (칵테일·감정·스토리는 넣지 않습니다)</td></tr>
 </tbody>
@@ -445,27 +460,29 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <li>공유 범위는 라운지 안에서 친구마다 언제든 바꿀 수 있습니다. 미공개로 바꾸면 그 친구에게서 그 자리에서 내려갑니다.</li>
 <li>초대 코드는 친구를 맺기 위한 것입니다. 코드를 받은 사람은 내 라운지 이름을 볼 수 있으니, 필요하면 앱에서 새 코드로 바꿀 수 있습니다.</li>
 <li>초대장 링크와 칵테일 선물 링크는 받은 사람이 다른 사람에게 다시 보낼 수 있고, 그러면 그 사람도 볼 수 있습니다. 칵테일 선물의 한 마디에는 남이 봐도 괜찮은 말만 써 주세요.</li>
+<li>칵테일 주문의 글과 한마디는 모르는 사람도 봅니다. 이름·연락처처럼 누구인지 알 수 있는 내용은 쓰지 말아 주세요. 내 주문과 내가 만들어 준 칵테일은 앱에서 언제든 고치거나 지울 수 있습니다.</li>
 </ul>
 <p><strong>공유 카드 (Cheers 카드·오늘의 코스터)</strong><br />
 이용자가 공유 단추를 누르면, 카드 그림·영상을 폰에서 만들어 이용자가 고른 앱(인스타그램 스토리 등)으로 바로 넘깁니다. 회사 서버는 거치지 않습니다. Cheers 카드에는 두 사람의 라운지 이름, 몇 번째 Cheers인지, 두 칵테일의 이름과 잔, 두 사람의 모지또(가니시), 날짜, 감정에서 나온 색(친구의 색은 친구가 감정을 보여 준 경우에만)이 담깁니다. 스토리·라벨·사진은 담기지 않습니다. 감정의 이름과 횟수는 글자로 적지 않지만, 잔 무늬와 바탕 색이 그날 감정과 횟수를 반영합니다. 공유한 카드는 이용자가 보낸 곳에 남으며 회사가 거둘 수 없습니다.</p>
 <hr />
 <h2>5. 개인정보의 제3자 제공</h2>
 <p>회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 「개인정보 보호법」 제18조제2항 각 호에 해당하는 경우(법률에 특별한 규정이 있는 경우, 급박한 생명·신체의 이익을 위해 필요한 경우 등)는 예외입니다. 아동·청소년 성착취물처럼 법에 따라 신고해야 하는 내용은 관계 기관에 신고합니다.</p>
-<p>제4항처럼 라운지에서 이용자가 고른 친구에게 정보가 보이는 것은, 이용자의 요청에 따라 서비스를 제공하는 것입니다. 회사가 따로 정보를 넘기는 것이 아닙니다.</p>
+<p>제4항처럼 라운지에서 이용자가 고른 친구에게, 또는 이용자가 남긴 칵테일 주문이 라운지 이용자에게 보이는 것은, 이용자의 요청에 따라 서비스를 제공하는 것입니다. 회사가 따로 정보를 넘기는 것이 아닙니다.</p>
 <hr />
 <h2>6. 개인정보 처리의 위탁</h2>
 <p>회사는 서비스를 위해 다음과 같이 개인정보 처리 업무를 맡깁니다.</p>
 <div class="table-wrap"><table class="cols-2">
 <thead><tr><th>맡는 곳</th><th>맡기는 일</th></tr></thead>
 <tbody>
-<tr><td><strong>Google LLC</strong></td><td>앱 오류 수집·서비스 이용 통계(Firebase Analytics·Crashlytics, 분석용 사본 보관), 라운지 로그인 인증과 계정 기록 보관(Firebase Authentication), 라운지 데이터·칵테일 선물·사진 저장과 서버 운영(Cloud Firestore·Cloud Storage·Cloud Run — 서울), 서버 기록 보관(Cloud Logging), 푸시 알림 발송(Firebase Cloud Messaging), 원격 설정 전달(Firebase Remote Config), 칵테일 선물 요청이 모지또 앱에서 왔는지 확인(Firebase App Check · Android는 Google Play의 앱·기기 확인), 골드 결제 확인(Google Play), 문의 메일 받기·보관(Gmail)</td></tr>
+<tr><td><strong>Google LLC</strong></td><td>앱 오류 수집·서비스 이용 통계(Firebase Analytics·Crashlytics, 분석용 사본 보관), 라운지 로그인 인증과 계정 기록 보관(Firebase Authentication), 라운지 데이터·칵테일 선물·사진 저장과 서버 운영(Cloud Firestore·Cloud Storage·Cloud Run — 서울), 칵테일 주문 글 번역(Cloud Translation), 칵테일 주문 알림을 운영자에게 넘기기(Cloud Pub/Sub), 서버 기록 보관(Cloud Logging), 푸시 알림 발송(Firebase Cloud Messaging), 원격 설정 전달(Firebase Remote Config), 칵테일 선물 요청이 모지또 앱에서 왔는지 확인(Firebase App Check · Android는 Google Play의 앱·기기 확인), 골드 결제 확인(Google Play), 문의 메일 받기·보관(Gmail)</td></tr>
 <tr><td><strong>Apple Inc.</strong></td><td>iPhone 푸시 알림 전달(Apple 푸시 알림 서비스 — 알림에 보낸 사람의 라운지 이름이 실립니다), iPhone에서 칵테일 선물 요청이 모지또 앱에서 왔는지 확인(App Attest)</td></tr>
 <tr><td><strong>Apple Services Pte. Ltd.</strong></td><td>골드 결제 처리(iOS)</td></tr>
 <tr><td><strong>Meta Platforms, Inc.</strong></td><td>모지또 광고의 성과 측정과 광고 노출 맞춤(Meta SDK — Android·iPhone 앱)</td></tr>
+<tr><td><strong>Telegram Messenger Inc.</strong></td><td>새 칵테일 주문과 신고된 주문·한마디를 운영자에게 알리기(텔레그램 봇 — 글과 한국어 번역, 주문 번호만)</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>회사가 개인정보 처리를 맡긴 곳(통계 도구·SDK 포함)은 이 방침에서 약속한 것과 같거나 그 이상의 수준으로 개인정보를 보호합니다. 회사는 이를 계약으로 정하고 관리·감독합니다. 다만 문의 메일함(Gmail)은 지금 개인용 계정이라, 이런 처리 약관 대신 Google 의 일반 서비스 약관과 개인정보처리방침을 따릅니다. 메타(Meta Platforms, Inc.)도 이런 처리 약관 대신 메타 비즈니스 도구 약관과 메타의 개인정보처리방침을 따릅니다.</li>
+<li>회사가 개인정보 처리를 맡긴 곳(통계 도구·SDK 포함)은 이 방침에서 약속한 것과 같거나 그 이상의 수준으로 개인정보를 보호합니다. 회사는 이를 계약으로 정하고 관리·감독합니다. 다만 문의 메일함(Gmail)은 지금 개인용 계정이라, 이런 처리 약관 대신 Google 의 일반 서비스 약관과 개인정보처리방침을 따릅니다. 메타(Meta Platforms, Inc.)도 이런 처리 약관 대신 메타 비즈니스 도구 약관과 메타의 개인정보처리방침을 따릅니다. 텔레그램(Telegram Messenger Inc.)도 이런 처리 약관 대신 텔레그램의 약관과 개인정보처리방침을 따릅니다.</li>
 <li>맡는 곳이나 맡기는 일이 바뀌면 이 방침으로 알립니다.</li>
 <li><strong>카카오·구글·애플 로그인</strong>은 위탁이 아니라, 이용자가 고른 로그인 서비스에서 정보를 받는 것입니다(제2항 아). 각 회사의 로그인 처리는 그 회사의 개인정보처리방침을 따릅니다. 다만 Google은 위 표처럼 로그인 기록 보관(Firebase Authentication)을 맡는 수탁자이기도 합니다.</li>
 <li>백업을 켜면 기록이 이용자 본인의 Google Drive(Android) 또는 iCloud(iOS) 계정에 저장됩니다. 이 저장은 회사 서버를 거치지 않으며, 이용자가 Google·Apple 과 맺은 약관에 따라 관리됩니다.</li>
@@ -481,17 +498,19 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <thead><tr><th>이전받는 자 (연락처)</th><th>나라</th><th>이전하는 항목</th><th>이용 목적</th><th>보유 기간</th></tr></thead>
 <tbody>
 <tr><td>Google LLC (<a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a>) — Firebase Authentication</td><td>미국</td><td>라운지 로그인 식별자(카카오 로그인은 라운지 내부 번호만), 구글 로그인의 메일 주소·이름·프로필 사진 주소, 로그인할 때의 IP 주소·기기 정보</td><td>라운지 로그인 인증</td><td>탈퇴까지 (백업에서는 180일 안에 삭제, IP는 몇 주)</td></tr>
-<tr><td>Google LLC — Firebase Cloud Messaging</td><td>미국 등 Google 데이터센터나 Google Cloud 리전이 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>알림 토큰, 알림 내용(보낸 사람의 라운지 이름과 라운지 내부 번호, 받는 사람의 내부 번호, 알림 종류)</td><td>라운지 알림 발송</td><td>알림 토큰: Google은 삭제를 요청받을 때까지 보관하고, 요청받은 뒤 180일 안에 운영·백업 시스템에서 지웁니다(라운지에서 로그아웃하거나 탈퇴하면 앱이 삭제를 요청합니다) · 알림 내용: 폰에 전달될 때까지 보관합니다(전달하지 못하면 최대 4주)</td></tr>
+<tr><td>Google LLC — Firebase Cloud Messaging</td><td>미국 등 Google 데이터센터나 Google Cloud 리전이 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>알림 토큰, 알림 내용(보낸 사람의 라운지 이름과 라운지 내부 번호, 받는 사람의 내부 번호, 알림 종류 — 칵테일 주문 알림에는 보낸 사람의 내부 번호 대신 주문 번호)</td><td>라운지 알림 발송</td><td>알림 토큰: Google은 삭제를 요청받을 때까지 보관하고, 요청받은 뒤 180일 안에 운영·백업 시스템에서 지웁니다(라운지에서 로그아웃하거나 탈퇴하면 앱이 삭제를 요청합니다) · 알림 내용: 폰에 전달될 때까지 보관합니다(전달하지 못하면 최대 4주)</td></tr>
 <tr><td>Google LLC — Cloud Logging</td><td>미국 등 Google 데이터센터가 있는 나라(저장 위치를 정하지 않음 · 목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>서버 접속 기록(2-사), 오류 진단 기록(2-나), 결제 확인 기록(2-다), 라운지 내부 번호</td><td>서버 운영·오류 진단·보안</td><td>30일 (라운지 서버 접속 기록의 3개월 보관분은 서울 보관함에 따로 둡니다)</td></tr>
 <tr><td>Google LLC — Firebase Crashlytics·Analytics·Remote Config</td><td>미국 등 Google 데이터센터나 Google Cloud 리전이 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>서비스 이용 통계와 오류 정보(세션 기록 포함), 원격 설정 요청(설치 ID와 그 인증 정보, 앱·기기 정보, 접속 IP 주소 — 이용 통계를 끄지 않은 경우 처음 연 시각과 앱 설정 상태도)(2-라)</td><td>서비스 개선·오류 수정·앱 설정 전달</td><td>제3항과 같음(원격 설정 요청은 제3항의 설치 식별자 줄과 같음)</td></tr>
 <tr><td>Google LLC — 분석용 사본(BigQuery)</td><td>미국</td><td>서비스 이용 통계와 오류 정보(2-라)</td><td>서비스 개선·오류 수정</td><td>제3항과 같음</td></tr>
 <tr><td>Google LLC — Google Play 결제 확인</td><td>미국 등 Google 데이터센터가 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>구매 토큰, 상품 종류</td><td>골드 결제 확인</td><td>제3항과 같음</td></tr>
-<tr><td>Apple Inc. (<a href="https://www.apple.com/kr/legal/privacy/contact/">https://www.apple.com/kr/legal/privacy/contact/</a>) — Apple 푸시 알림 서비스</td><td>미국 등 Apple 서버가 있는 나라(Apple은 미국·EU·영국과 글로벌 CBPR 참여국에 서버를 둔다고 밝힙니다)</td><td>알림 토큰, 알림 내용(보낸 사람의 라운지 이름과 라운지 내부 번호, 받는 사람의 내부 번호, 알림 종류)</td><td>iPhone 라운지 알림 전달</td><td>바로 전달하지 못하면(폰이 꺼져 있거나 인터넷에 연결되지 않은 때) 최대 30일 동안 맡아 두었다가 전달합니다. 앱마다 한 건만 맡아 둡니다. 그 밖의 보관은 Apple 방침에 따릅니다.</td></tr>
+<tr><td>Apple Inc. (<a href="https://www.apple.com/kr/legal/privacy/contact/">https://www.apple.com/kr/legal/privacy/contact/</a>) — Apple 푸시 알림 서비스</td><td>미국 등 Apple 서버가 있는 나라(Apple은 미국·EU·영국과 글로벌 CBPR 참여국에 서버를 둔다고 밝힙니다)</td><td>알림 토큰, 알림 내용(보낸 사람의 라운지 이름과 라운지 내부 번호, 받는 사람의 내부 번호, 알림 종류 — 칵테일 주문 알림에는 보낸 사람의 내부 번호 대신 주문 번호)</td><td>iPhone 라운지 알림 전달</td><td>바로 전달하지 못하면(폰이 꺼져 있거나 인터넷에 연결되지 않은 때) 최대 30일 동안 맡아 두었다가 전달합니다. 앱마다 한 건만 맡아 둡니다. 그 밖의 보관은 Apple 방침에 따릅니다.</td></tr>
 <tr><td>Apple Services Pte. Ltd.(대한민국 지사 개인정보 보호 팀: <a href="mailto:privacyoffice_korea@apple.com">privacyoffice_korea@apple.com</a> · 02-737-0448) — App Store 결제</td><td>싱가포르(운영 법인) · 미국·EU·영국 또는 글로벌 CBPR 참여국에 있는 Apple 서버</td><td>결제 정보(이용자가 App Store에서 Apple에 직접 입력하며 회사는 받지 않습니다)</td><td>골드 결제(iOS)</td><td>Apple 방침에 따름</td></tr>
 <tr><td>Google LLC — Gmail (문의 메일함)</td><td>미국 등 Google 데이터센터가 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>보낸 메일 주소, 메일에 적은 내용(2-차)</td><td>문의·신고·요청을 받고 답하기, 보관</td><td>제3항과 같음</td></tr>
 <tr><td>Google LLC — Firebase App Check·Google Play (앱·기기 확인)</td><td>미국 등 Google 데이터센터가 있는 나라(목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>앱 식별값, 앱과 기기가 정상인지 살피는 데 쓰는 앱·기기 정보, 접속 IP 주소</td><td>칵테일 선물 요청이 모지또 앱에서 왔는지 확인</td><td>확인표는 발급 뒤 5분 동안만 쓸 수 있습니다. 그 밖은 Google 방침에 따름</td></tr>
 <tr><td>Apple Inc. — App Attest (iPhone 앱·기기 확인)</td><td>미국 등 Apple 서버가 있는 나라(Apple은 미국·EU·영국과 글로벌 CBPR 참여국에 서버를 둔다고 밝힙니다)</td><td>앱 식별값, 폰이 만든 확인용 키와 그 확인 결과</td><td>iPhone에서 칵테일 선물 요청이 모지또 앱에서 왔는지 확인</td><td>Apple 방침에 따름</td></tr>
 <tr><td>Meta Platforms, Inc. (문의: <a href="https://www.facebook.com/privacy/policy/">https://www.facebook.com/privacy/policy/</a> 의 연락 안내)</td><td>미국 등 Meta 데이터센터가 있는 나라(목록: <a href="https://datacenters.atmeta.com/all-locations/">https://datacenters.atmeta.com/all-locations/</a>)</td><td>2-타의 정보(설치·열기·닫기·첫 쉐-킷·체험·결제 신호와 결제 금액·통화, 메타 도구 오류 기록, 무작위 설치 식별값, 앱·기기 정보, 접속 IP 주소, 메타 광고·링크를 거친 경우의 광고·클릭 표식, Android 10 이하에서 Facebook 앱의 광고 연결용 값)</td><td>모지또 광고의 성과 측정과 노출 맞춤</td><td>Meta 방침에 따름</td></tr>
+<tr><td>Google LLC — Cloud Translation·Cloud Pub/Sub</td><td>미국 등 Google 데이터센터가 있는 나라(처리 위치를 정할 수 없음 · 목록: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>칵테일 주문 글과 그 번역, 신고된 한마디, 주문 번호</td><td>주문 글 번역, 운영자에게 알리기</td><td>번역: 번역하는 동안만 메모리에 잠깐 둡니다 · 알리기: 전달하면 지웁니다(전달하지 못하면 최대 1일)</td></tr>
+<tr><td>Telegram Messenger Inc. (문의: <a href="https://telegram.org/privacy">https://telegram.org/privacy</a>)</td><td>네덜란드 등 Telegram 데이터센터가 있는 나라(Telegram은 전체 목록을 밝히지 않습니다)</td><td>칵테일 주문 글과 그 한국어 번역, 신고된 한마디, 주문 번호</td><td>운영자가 칵테일 주문을 확인하기</td><td>최대 한 달</td></tr>
 </tbody>
 </table></div>
 <p><strong>국외 이전을 거부하는 방법과 그 결과</strong></p>
@@ -504,6 +523,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <li>오류 진단 기록(제2항 나 — 회사 서버 원격 로그): 앱이 작동하는 데 필요해 끌 수 없습니다(Android).</li>
 <li>결제: 골드를 결제하지 않으면 결제 정보는 이전되지 않습니다.</li>
 <li>칵테일 선물의 앱 확인: 칵테일 선물을 만들지 않으면 이전되지 않습니다. 그 밖의 기능은 그대로 쓸 수 있습니다.</li>
+<li>칵테일 주문의 번역과 운영자 확인: 칵테일을 주문하지 않고, 만들어 주는 칵테일에 한마디를 쓰지 않으면 이전되지 않습니다. 라운지의 다른 기능은 그대로 쓸 수 있습니다.</li>
 <li>문의 메일: 메일을 보내지 않으면 이전되지 않습니다. 신고·차단·계정 삭제는 앱 안에서 할 수 있고, 이의 제기·열람 요구·앱을 쓸 수 없을 때의 계정 삭제 요청은 제16항의 전화로도 할 수 있습니다.</li>
 </ul>
 <hr />
@@ -517,19 +537,21 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 </ul>
 <hr />
 <h2>9. 민감한 내용이 공개될 수 있는 경우와 공개하지 않는 방법</h2>
-<p>① 회사는 건강 등 민감정보를 따로 묻거나 모으지 않습니다. 다만 모지또는 감정을 기록하는 앱이라, 이용자가 라벨 이름이나 스토리의 글·사진에 건강 등 민감한 내용을 직접 적었다면 '라벨' 이상(라벨 이름)이나 '스토리'(글·사진)를 고른 친구에게 그 내용이 보일 수 있습니다.</p>
+<p>① 회사는 건강 등 민감정보를 따로 묻거나 모으지 않습니다. 다만 모지또는 감정을 기록하는 앱이라, 이용자가 라벨 이름이나 스토리의 글·사진에 건강 등 민감한 내용을 직접 적었다면 '라벨' 이상(라벨 이름)이나 '스토리'(글·사진)를 고른 친구에게 그 내용이 보일 수 있습니다. 칵테일 주문의 글이나 한마디에 적었다면 친구가 아닌 라운지 이용자에게도 보입니다.</p>
 <p>② <strong>공개하지 않는 방법</strong></p>
 <ul>
 <li>공유 범위는 라운지에 들어갈 때, 그리고 그 뒤 언제든 친구마다 고를 수 있습니다(미공개·감정·라벨·스토리). 낮추거나 미공개로 바꾸면 그 친구에게서 그 자리에서 내려갑니다.</li>
 <li>'라벨' 이상을 고른 친구가 없으면 라벨 이름이, '스토리'를 고른 친구가 없으면 스토리가 서버에 올라가지 않습니다.</li>
 <li>라운지에서 나가면 그날 잔(감정·라벨·스토리·사진)을 바로 지웁니다.</li>
+<li>칵테일 주문은 직접 남길 때만 올라갑니다. 앱에서 지우면 바로 내려갑니다.</li>
 </ul>
 <hr />
 <h2>10. 자동화된 결정 — 라운지 이용 자동 정지</h2>
 <ul>
 <li>서로 다른 이용자 5명 이상이 한 계정을 신고하면, 그 계정의 라운지 이용이 사람의 확인 없이 자동으로 멈춥니다. 이는 신고가 쌓인 계정이 다른 이용자에게 닿지 않게 하기 위한 것입니다.</li>
 <li>이 판단에는 신고 누계(서로 다른 신고자 수)만 씁니다. 신고 내용(라벨·스토리 등)은 자동 판단에 쓰지 않습니다.</li>
-<li>정지되면 그 계정의 라운지에 있는 잔과 친구에게 간 사본, 보낸 친구 요청을 내립니다. 일기와 폰의 기록은 건드리지 않습니다.</li>
+<li>칵테일 주문에서 들어온 신고는 이 수에 넣지 않습니다. 운영자가 직접 확인합니다.</li>
+<li>정지되면 그 계정의 라운지에 있는 잔과 친구에게 간 사본, 보낸 친구 요청, 칵테일 주문과 만들어 준 칵테일을 내립니다. 일기와 폰의 기록은 건드리지 않습니다.</li>
 <li>정지된 이용자는 <a href="mailto:mojitto.bar@gmail.com">mojitto.bar@gmail.com</a> 으로 설명을 요구하거나 이의를 제기할 수 있습니다(제16항의 전화로도 할 수 있습니다). 이때 의견을 함께 낼 수 있습니다. 회사는 요구를 받은 날부터 30일 안에 사람이 다시 검토하고 결과를 알립니다.</li>
 <li>운영자도 신고 내용을 확인한 뒤 이용을 정지하거나 풀 수 있습니다.</li>
 </ul>
@@ -546,6 +568,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <li>친구마다 공유 범위 바꾸기(미공개 포함)</li>
 <li>라운지에서 나가기(서버에서 그날 잔을 지움, 폰의 일기는 그대로)</li>
 <li>그날 기록 삭제(폰의 일기와 서버의 잔을 함께 지움)</li>
+<li>내 칵테일 주문과 내가 만들어 준 칵테일 고치기·지우기</li>
 <li>친구 끊기, 차단·신고, 라운지 알림 끄기, 로그아웃</li>
 <li>라운지 계정 탈퇴(제12항)</li>
 </ul>
@@ -561,13 +584,13 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <hr />
 <h2>12. 라운지 계정 삭제(탈퇴)</h2>
 <p><strong>앱에서 바로 지우기</strong><br />
-칵테일 탭 › 라운지 › 오른쪽 위 사람 모양 단추(내 라운지) › 아래쪽 계정 칸 › <strong>라운지 계정 탈퇴</strong> › 지우기 (더보기 › 칵테일 라운지로도 갈 수 있어요)<br />
+라운지 탭(이 탭이 없는 앱은 칵테일 탭 › 라운지) › 오른쪽 위 사람 모양 단추(내 라운지) › 아래쪽 계정 칸 › <strong>라운지 계정 탈퇴</strong> › 지우기 (더보기 › 칵테일 라운지로도 갈 수 있어요)<br />
 누르는 즉시 로그아웃되고 친구들 화면에서도 내 잔이 내려갑니다. 애플로 로그인했다면 마지막에 애플 확인 창이 한 번 더 뜹니다. 그 창을 닫으면 탈퇴가 취소됩니다.</p>
 <p><strong>앱 없이 요청하기</strong><br />
 폰을 잃어버렸거나, 앱을 지웠거나, 로그인이 되지 않으면 <a href="https://mojitto.bar/delete-account/">https://mojitto.bar/delete-account/</a> 의 안내대로 <a href="mailto:mojitto.bar@gmail.com">mojitto.bar@gmail.com</a> 으로 요청할 수 있습니다(제16항의 전화로도 할 수 있습니다). 회사는 본인임을 확인한 뒤 지우고 답장합니다.</p>
 <p><strong>지워지는 순서</strong></p>
 <ul>
-<li><strong>바로</strong>: 로그인 정보(Google Firebase 인증 기록과 로그인 상태), 초대 코드와 초대장 링크, 카카오 회원번호로 계정을 찾는 기록, 알림을 받을 주소(알림 토큰), 라운지에 있던 잔과 거기 올린 라벨·스토리·사진(친구 화면에서도 내려감)</li>
+<li><strong>바로</strong>: 로그인 정보(Google Firebase 인증 기록과 로그인 상태), 초대 코드와 초대장 링크, 카카오 회원번호로 계정을 찾는 기록, 알림을 받을 주소(알림 토큰), 라운지에 있던 잔과 거기 올린 라벨·스토리·사진(친구 화면에서도 내려감), 칵테일 주문과 만들어 준 칵테일</li>
 <li><strong>몇 분 뒤부터 차례로, 24시간 안에</strong>: 라운지 이름, 친구 관계, Cheers 기록과 댓글, 주고받은 친구 요청, 내 차단 목록, 공유 범위 설정, 내가 한 신고와 그 증거, 이용 정지 기록</li>
 <li>지운 계정은 되돌릴 수 없습니다. 같은 방법으로 다시 로그인하면 아무것도 없는 새 계정이 만들어집니다.</li>
 </ul>
@@ -605,14 +628,14 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <p>⑥ 법령에 따라 보존해야 하는 정보는 다른 정보와 분리해 저장하고, 그 기간이 지나면 지웁니다. 지금 법령에 따라 따로 보존하는 정보와 그 근거·기간은 제3항 끝의 「법령에 따라 따로 보존하는 정보」에 적었습니다.</p>
 <hr />
 <h2>14. 개인정보의 안전성 확보 조치</h2>
-<p>① <strong>필요한 것만 서버에 둡니다.</strong> 일기는 폰 안에만 있습니다. 라운지에는 이용자가 들고 간 그날의 잔 하나만 올라가고, 라벨·스토리·사진은 그것을 볼 친구를 고른 경우에만 올라갑니다. 감정을 누른 시각은 보내지 않습니다. 라운지 서버 기록·라운지 알림·이용 통계에는 감정의 종류를 넣지 않습니다.</p>
-<p>② <strong>짧게 보관합니다.</strong> 라운지의 잔과 내용은 처음 들어간 때부터 24시간이 지나면 지웁니다. 신고된 내용과 Cheers 기록은 제3항의 기간만큼 남습니다.</p>
+<p>① <strong>필요한 것만 서버에 둡니다.</strong> 일기는 폰 안에만 있습니다. 라운지에는 이용자가 들고 간 그날의 잔 하나만 올라가고, 라벨·스토리·사진은 그것을 볼 친구를 고른 경우에만 올라갑니다. 칵테일 주문은 직접 남긴 경우에만 올라갑니다. 감정을 누른 시각은 보내지 않습니다. 라운지 서버 기록·라운지 알림·이용 통계에는 감정의 종류를 넣지 않습니다.</p>
+<p>② <strong>짧게 보관합니다.</strong> 라운지의 잔과 내용은 처음 들어간 때부터, 칵테일 주문은 주문한 때부터 24시간이 지나면 지웁니다. 신고된 내용과 Cheers 기록은 제3항의 기간만큼 남습니다.</p>
 <p>③ <strong>사진의 위치 정보를 지웁니다.</strong> 서버가 사진을 다시 만들어 위치 정보 등 부가 정보 없이 저장하고, 원본은 저장하지 않습니다. 사진은 공개 주소 없이, 볼 자격이 있는지 매번 확인한 뒤에만 전달합니다.</p>
 <p>④ <strong>본인 것만 읽게 합니다.</strong> 데이터베이스는 이용자가 자기 정보만 읽을 수 있게 하고, 쓰기는 서버만 합니다. 신고·이용 정지 기록은 이용자 앱이 읽을 수 없습니다.</p>
 <p>⑤ <strong>친구의 내용을 폰에 남기지 않습니다.</strong> 친구에게서 받은 스토리·사진은 화면에 띄울 때만 메모리에서 쓰고, 폰 저장소나 캐시에 남기지 않습니다. Android에서는 사진 크게 보기 화면의 캡처를 막습니다.</p>
 <p>⑥ <strong>암호화 통신을 씁니다.</strong> 앱과 서버가 주고받는 모든 정보는 암호화된 통신(HTTPS)으로 보냅니다.</p>
 <p>⑦ <strong>기록을 최소로 남깁니다.</strong> 라운지 서버 기록에는 이름·감정·글·알림 토큰·카카오 회원번호를 남기지 않습니다. 오류 진단과 결제 확인 기록(제2항 나·다)에는 닉네임이 함께 남으며 30일 뒤 지워집니다. 로그인 서비스의 토큰은 서버에 저장하지 않습니다.</p>
-<p>⑧ <strong>열람을 제한합니다.</strong> 회사는 라운지에 올라온 스토리와 사진을 서비스 운영 목적으로 열람하지 않으며, 신고 처리에 필요한 경우에 한해 신고된 내용만 확인합니다.</p>
+<p>⑧ <strong>열람을 제한합니다.</strong> 회사는 라운지에 올라온 스토리와 사진을 서비스 운영 목적으로 열람하지 않으며, 신고 처리에 필요한 경우에 한해 신고된 내용만 확인합니다. 칵테일 주문은 모든 라운지 이용자가 보는 글이라, 올라오면 운영자가 글을 확인합니다.</p>
 <p>⑨ <strong>접근 권한을 관리합니다.</strong> 개인정보를 처리하는 시스템의 접근 권한을 업무에 꼭 필요한 최소 인원에게만 줍니다.</p>
 <p>⑩ <strong>관리 계획을 세워 지킵니다.</strong> 개인정보 보호를 위한 내부 관리계획을 세워 시행하고, 해마다 한 번 이상 지키고 있는지 점검합니다. 개인정보를 다루는 컴퓨터와 휴대폰은 저장 공간 전체를 암호화하고, 보안 업데이트를 바로 적용합니다.</p>
 <hr />
@@ -670,17 +693,18 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
 <li>2026년 7월 16일 ~ 2026년 11월 13일 → <a href="https://mojitto.bar/privacy/2026-07-16/">https://mojitto.bar/privacy/2026-07-16/</a></li>
 <li>2020년 12월 8일 ~ 2026년 7월 15일 → <a href="https://mojitto.bar/privacy/2020-12-08/">https://mojitto.bar/privacy/2020-12-08/</a></li>
 </ul>
-<p>④ 이번 개정(2027년 1월 17일 시행)은 메타 광고 성과 측정 항목을 더한 것으로, ①에 따라 2026년 12월 17일에 알렸습니다.</p>
+<p>④ 이번 개정(2027년 1월 17일 시행)은 메타 광고 성과 측정과 칵테일 주문 항목을 더한 것으로, ①에 따라 메타 광고 성과 측정은 2026년 12월 17일에, 칵테일 주문은 2026년 12월 21일에 알렸습니다.</p>
 `,Ho=`<h1>Mojitto Privacy Policy</h1>
 <p>Tapas (타파스) ("we", "us", or the "Company") sets out this Privacy Policy under the Personal Information Protection Act of the Republic of Korea, to protect your personal information and to handle any concerns about it quickly.</p>
 <p>This policy applies to the Mojitto app (Android and iOS) and to the website mojitto.bar. On the stores we appear as "Tapas Maker" (Google Play) and "Junwoo Lee" (App Store, our representative).</p>
-<p>This policy takes effect on January 17, 2027. (Announced on December 17, 2026)</p>
+<p>This policy takes effect on January 17, 2027. (Announced on December 17, 2026; Cocktail Order added on December 21, 2026)</p>
 <p>If there is any difference between this English version and the Korean version, the Korean version prevails.</p>
 <h2>At a glance</h2>
 <ul>
 <li><strong>Your diary stays on your phone.</strong> Unless you choose to show it to friends in the Lounge, your diary titles, entries and photos are not sent to our servers. The times you tapped emotions and your past records are not sent either.</li>
 <li><strong>If you use the Cocktail Lounge, some things go to our servers.</strong> The Lounge is a feature you use by signing in with Kakao, Google or Apple. The cocktail and emotions of the day you bring into the Lounge, plus any labels, story and photos you choose to show to friends you pick, go to our servers in Seoul, Republic of Korea. <strong>We delete them 24 hours after you first enter the Lounge with that drink.</strong> However, reported content is kept for up to 90 days so we can review the report. Your Cheers history with a friend (both cocktails and the dates, and the comments you left each other) is kept until you are no longer friends. Your Lounge account (name and friend list) is kept until you delete it.</li>
 <li><strong>Cocktail gifts are deleted after 30 days.</strong> When you send a friend a cocktail by link, the name, Mojitto outfit, cocktail and short message in the gift are kept on our servers in Seoul, Republic of Korea for 30 days and then deleted. We don't store who sent it. Anyone who has the link can see the gift.</li>
+<li><strong>Cocktail orders can be seen by Lounge users who aren't your friends.</strong> When you order a cocktail in the Lounge, your Lounge name, the emotions you picked and the text you wrote are shown to everyone signed in to the Lounge. When you make a cocktail for someone, your Lounge name, the cocktail and your short message are shown. <strong>We delete them 24 hours after the order was placed.</strong> You can delete them yourself before that. Nothing is taken from your diary entries or emotions.</li>
 <li><strong>You can delete your Lounge account in the app at any time.</strong> If you can't use the app, you can ask us by email by following <a href="https://mojitto.bar/delete-account/">https://mojitto.bar/delete-account/</a>.</li>
 <li><strong>Usage statistics and crash information go to Google Firebase. From app version 2.0, you can turn each of them off in More › App Information › Usage Stats · Crash Info</strong> (versions before 2.0 have no setting to turn them off). They never include your diary entries or photos, but the statistics do include summary values such as the type of cocktail you got that day and how many emotions you tapped. The app has no ads, and we don't collect advertising IDs.</li>
 <li><strong>We measure our ads on Meta (Instagram and Facebook).</strong> We run Mojitto ads on Meta. To measure whether people who saw an ad installed the app, got their first cocktail or paid for Gold, the app (Android 2.5 and iPhone 2.6 and later) sends those signals and device information to Meta when the app is installed or opened and when these things happen. It never sends your diary entries, photos or emotions. If you turn off usage statistics, sending to Meta stops too.</li>
@@ -700,9 +724,9 @@ To learn which features are used and how often, how stable the app is, and where
 <li value="4"><strong>Backup (only if you turn it on)</strong><br />
 To keep your records in your own cloud storage.</li>
 <li value="5"><strong>Providing the Cocktail Lounge</strong><br />
-To create your Lounge account and confirm your sign-in; to connect you with friends; to deliver the day's drink, emotions, labels and story to the friends you choose; to detect and record Cheers; to deliver comments to a friend you had Cheers with; and to send Lounge notifications.</li>
+To create your Lounge account and confirm your sign-in; to connect you with friends; to deliver the day's drink, emotions, labels and story to the friends you choose; to detect and record Cheers; to deliver comments to a friend you had Cheers with; to show cocktail orders and the cocktails made for them to Lounge users (order text is translated into the app's languages); and to send Lounge notifications.</li>
 <li value="6"><strong>Keeping the Lounge safe</strong><br />
-To handle reports and blocks, prevent misuse (including checking that a request to create a cocktail gift comes from the Mojitto app), and suspend Lounge use when necessary; and to fix server problems and keep our servers secure.</li>
+To handle reports and blocks, have an operator check cocktail orders and delete inappropriate ones, prevent misuse (including checking that a request to create a cocktail gift comes from the Mojitto app), and suspend Lounge use when necessary; and to fix server problems and keep our servers secure.</li>
 <li value="7"><strong>Confirming you are 14 or older</strong><br />
 The Lounge is only for people aged 14 or older, so we confirm this.</li>
 <li value="8"><strong>Delivering cocktail gifts</strong><br />
@@ -747,7 +771,7 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <h3>D. Usage statistics and crash information (collected automatically, Android and iOS — from app version 2.0 you can turn them off)</h3>
 <p>We use Google Firebase's analytics tool (Google Analytics for Firebase) and crash-reporting tool (Firebase Crashlytics). What you can turn off from app version 2.0 is usage statistics and crash information. The basic sending for remote settings below can't be turned off (Section 7).</p>
 <ul>
-<li><strong>App usage</strong>: which features you use; the time of day you write records; whether reminders and backup are on, and the reminder hour (hour only); which cocktail you got; the ranges of your emotion count and share of positive emotions (never the types of emotions); the number of labels and the range of how many labels you own; whether a photo is attached; Lounge steps and their results (never names, text, label names or search terms); how often you open, create and send cocktail gifts, the mood you picked, whether you picked the cocktail yourself, whether you wrote a message, and the kind of app you sent it with (never names, messages or links); screens you visit (Android); backup and restore results (success or failure type, and ranges of duration, file size and record count); whether reminders went off and how late they were; and whether you received Lounge notifications. The Android app sends usage statistics even when you haven't opened the app. It sends the results when a reminder goes off, when auto-backup runs, and when a Lounge notification arrives. When a reminder goes off, it also sends the exact-alarm permission and battery-saving status at that moment. When the app starts without a screen, for example after your phone restarts, the app is updated or the time settings change, it records your app settings and the exact-alarm permission again. These values may also be sent when you haven't opened the app.</li>
+<li><strong>App usage</strong>: which features you use; the time of day you write records; whether reminders and backup are on, and the reminder hour (hour only); which cocktail you got; the ranges of your emotion count and share of positive emotions (never the types of emotions); the number of labels and the range of how many labels you own; whether a photo is attached; Lounge steps and their results, including viewing, placing and fulfilling cocktail orders (never names, text, label names or search terms); how often you open, create and send cocktail gifts, the mood you picked, whether you picked the cocktail yourself, whether you wrote a message, and the kind of app you sent it with (never names, messages or links); screens you visit (Android); backup and restore results (success or failure type, and ranges of duration, file size and record count); whether reminders went off and how late they were; and whether you received Lounge notifications. The Android app sends usage statistics even when you haven't opened the app. It sends the results when a reminder goes off, when auto-backup runs, and when a Lounge notification arrives. When a reminder goes off, it also sends the exact-alarm permission and battery-saving status at that moment. When the app starts without a screen, for example after your phone restarts, the app is updated or the time settings change, it records your app settings and the exact-alarm permission again. These values may also be sent when you haven't opened the app.</li>
 <li><strong>App settings</strong>: whether you are a Gold member, your cocktail color setting, whether auto-backup is on, whether you use labels, how often you SHAKE-IT (in levels only), garnishes you own and wear, and similar settings.</li>
 <li><strong>Device information</strong>: device model, OS version, language, time zone, an app installation ID (app instance ID); on Android, the exact-alarm permission and the app's battery-saving status (standby bucket and background restriction); and on iOS app versions before 2.0, the identifier for vendor (IDFV — the iOS app doesn't send it from version 2.0).</li>
 <li><strong>Approximate location</strong>: country and city estimated from your IP address. We don't collect precise location.</li>
@@ -806,7 +830,7 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <p><strong>5) Reports and suspensions</strong></p>
 <ul>
 <li>Report record: the internal Lounge IDs of the reporter and the reported person, the reported person's name at the time, the reason (chosen from a fixed list — there is no free-text box), and when it was reported</li>
-<li>Report evidence: a copy of what the reporter could see of the other person at the moment of the report, based on the sharing range and Cheers (label names, the full story title and text, and photos), plus the cocktail and diary date, and the Cheers comments the reported person left for the reporter (up to the latest 50). Emotions are not included in report evidence.</li>
+<li>Report evidence: a copy of what the reporter could see of the other person at the moment of the report, based on the sharing range and Cheers (label names, the full story title and text, and photos), plus the cocktail and diary date, and the Cheers comments the reported person left for the reporter (up to the latest 50) and, for a report made in cocktail orders, the text of the reported order or the reported cocktail and short message. Emotions are not included in report evidence.</li>
 <li>Suspension record: the number of reports, whether Lounge use is suspended and when, and an operator's note</li>
 </ul>
 <p><strong>6) Notifications</strong></p>
@@ -819,6 +843,15 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <ul>
 <li>The number of requests per feature, per day (to block excessive requests)</li>
 </ul>
+<p><strong>8) Cocktail orders</strong></p>
+<ul>
+<li>Orders: the types and counts of the emotions you picked for the order, the text you wrote (20–200 characters) and its translations (the app's five languages), and when you ordered</li>
+<li>Cocktails made for an order: the cocktail, a short message (up to 200 characters — left out if you write none), the garnish you were wearing, and when it was made</li>
+<li>Who ordered and who made the cocktail is stored by internal Lounge ID. Only the Lounge name is shown on screen.</li>
+<li><strong>Translation</strong>: So that people who use other languages can read it, order text is translated with Google's translation service. We send only the text, never your name. Short messages are not translated.</li>
+<li><strong>Operator check</strong>: When an order is placed or its text is changed, the text, its Korean translation and the order number are sent to our operator's Telegram so the operator can check it. The same goes for reported orders and reported short messages. Lounge names and emotions are not sent.</li>
+</ul>
+<p>The emotions and text of an order are ones you pick and write on the spot. Nothing is taken from the emotions or text in your diary.</p>
 <h3>G. Server access logs (created automatically)</h3>
 <p>When the app communicates with our servers (the Lounge, and the servers in B and C), and when a cocktail gift link or invitation link is opened in a web browser, the following is recorded automatically:</p>
 <p>IP address, app and device information (user agent — on iOS this includes the app build number and OS version), time of the request, the name of the function called, app type and version (in error-diagnosis logs), and your internal Lounge ID (for the Lounge).</p>
@@ -844,8 +877,8 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <div class="table-wrap"><table class="cols-3">
 <thead><tr><th>Purpose</th><th>Legal basis</th><th>Items</th></tr></thead>
 <tbody>
-<tr><td>Lounge account and sign-in, friends, delivering drinks, emotions, labels, stories and photos to the friends you choose, Cheers, Lounge notifications</td><td>Article 15(1)(4) (performing a contract — the Lounge contract formed when you agree to the Terms of Use on the sign-in screen)</td><td>2-F 1)–4), 6); 2-H</td></tr>
-<tr><td>Handling reports and blocks, suspensions, preventing misuse</td><td>Article 15(1)(4) (performing a contract). Report records and report evidence kept after an account is deleted (up to 90 days) are processed under Article 15(1)(6) (legitimate interest — reviewing reports and preventing misuse by the same person)</td><td>2-F 5), 7)</td></tr>
+<tr><td>Lounge account and sign-in, friends, delivering drinks, emotions, labels, stories and photos to the friends you choose, Cheers, cocktail orders, Lounge notifications</td><td>Article 15(1)(4) (performing a contract — the Lounge contract formed when you agree to the Terms of Use on the sign-in screen)</td><td>2-F 1)–4), 6), 8); 2-H</td></tr>
+<tr><td>Handling reports and blocks, suspensions, operator checks of cocktail orders, preventing misuse</td><td>Article 15(1)(4) (performing a contract). Report records and report evidence kept after an account is deleted (up to 90 days) are processed under Article 15(1)(6) (legitimate interest — reviewing reports and preventing misuse by the same person)</td><td>2-F 5), 7), 8)</td></tr>
 <tr><td>Server security</td><td>Article 15(1)(6) (legitimate interest — only to the extent needed to protect our servers from attacks and misuse)</td><td>2-G</td></tr>
 <tr><td>Keeping records as required by law (Gold payment and dispute records, Lounge server access logs)</td><td>Article 15(1)(2) (legal obligation — Article 6 of the Act on the Consumer Protection in Electronic Commerce, Etc., and Article 15-2 of the Protection of Communications Secrets Act)</td><td>"Information kept separately because the law requires it" at the end of Section 3</td></tr>
 <tr><td>Diagnosing errors and answering questions</td><td>Article 15(1)(4)</td><td>2-B</td></tr>
@@ -913,6 +946,8 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <tr><td>″ — friend requests</td><td>14 days from sending (right away if accepted or declined; removed during account-deletion cleanup if either account is deleted)</td></tr>
 <tr><td>″ — Cheers check record</td><td>24 hours from the last Cheers</td></tr>
 <tr><td>″ — friend list, Cheers history, Cheers comments, block list</td><td>Until you unfriend, unblock, or delete your account (a comment is deleted when its writer deletes it; if the receiver deletes it, it is removed only on the receiver's side)</td></tr>
+<tr><td>″ — cocktail orders (emotions, text and translations) and the cocktails and short messages made for them</td><td><strong>24 hours from when the order was placed</strong> (editing doesn't extend it. Deleted right away if the writer or an operator deletes it, or if the writer deletes their account or is suspended. Deleting an order also deletes the cocktails made for it)</td></tr>
+<tr><td>″ — order text and short messages sent to our operator's Telegram</td><td>Up to one month</td></tr>
 <tr><td>″ — Lounge account (sign-in identifier, Lounge name, invite code, confirmation records, notification settings, last-use date)</td><td>Until you delete your account</td></tr>
 <tr><td>″ — Invitation links</td><td>7 days from creation (they may stop working sooner, for example if you get a new invite code or delete your account)</td></tr>
 <tr><td>″ — report records</td><td><strong>90 days</strong> from the last report</td></tr>
@@ -941,7 +976,7 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 </ul>
 <hr />
 <h2>4. What other people can see in the Lounge</h2>
-<p>The Lounge lets you show the day's drink to friends you choose. You decide what to show and to whom. Everyone in the table below (except people who open an invitation link or a cocktail gift link without signing in) also receives the internal Lounge ID (a random string) the app uses to recognize you.</p>
+<p>The Lounge lets you show the day's drink to friends you choose. You decide what to show and to whom. However, cocktail orders are also shown to Lounge users who aren't your friends. Everyone in the table below (except people who open an invitation link or a cocktail gift link without signing in, and people who see you through a cocktail order) also receives the internal Lounge ID (a random string) the app uses to recognize you.</p>
 <div class="table-wrap"><table class="cols-2">
 <thead><tr><th>Who</th><th>What they can see</th></tr></thead>
 <tbody>
@@ -956,6 +991,9 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <tr><td>Anyone signed in who enters your invite code</td><td>Your Lounge name</td></tr>
 <tr><td>Anyone who has your invitation link (including people who aren't signed in)</td><td>Your Lounge name, the garnish you were wearing and the glass shape and color of the cocktail you were holding when you made the link (up to 7 days)</td></tr>
 <tr><td>Anyone who has your cocktail gift link (including people who aren't signed in)</td><td>The name, Mojitto outfit (garnish), mood, cocktail and message in the gift (up to 30 days). A messenger's link preview shows only the name and the Mojitto outfit</td></tr>
+<tr><td>Everyone signed in to the Lounge (including people who aren't your friends; except when either of you has blocked the other) — if you order a cocktail</td><td>Your Lounge name, the types and counts of the emotions you picked for the order, the text you wrote and its translations, and when you ordered (up to 24 hours)</td></tr>
+<tr><td>″ if you make a cocktail for someone</td><td>Your Lounge name, the cocktail and glass you made, your garnish, your short message, and when you made it (until that order disappears)</td></tr>
+<tr><td>Phone notifications of the person you made a cocktail for</td><td>Your Lounge name, the order number and the type of notification (never your internal Lounge ID, the cocktail or your short message)</td></tr>
 <tr><td>People who blocked you</td><td>Your Lounge name at the time they blocked you</td></tr>
 <tr><td>Phone notifications of your friends and of people you send a friend request to</td><td>Your Lounge name, your internal Lounge ID and the type of notification (never your cocktail, emotions or story)</td></tr>
 </tbody>
@@ -965,27 +1003,29 @@ To measure how well the Mojitto ads we run on Meta (Instagram and Facebook) lead
 <li>You can change the sharing range for each friend in the Lounge at any time. When you set a friend to Hidden, your drink is removed from that friend right away.</li>
 <li>Your invite code is for adding friends. Anyone who has it can see your Lounge name, so you can change it to a new code in the app if needed.</li>
 <li>An invitation link or a cocktail gift link can be passed on by the person who receives it, and then that person can see it too. Please write only words you're comfortable with others seeing in a gift message.</li>
+<li>People you don't know can see the text of cocktail orders and short messages. Please don't write anything that shows who you are, such as your name or contact details. You can edit or delete your order and the cocktails you made for others in the app at any time.</li>
 </ul>
 <p><strong>Share cards (Cheers card and Today's Coaster)</strong><br />
 When you tap Share, the card image or video is created on your phone and passed directly to the app you choose (such as Instagram Stories). It doesn't go through our servers. A Cheers card contains both people's Lounge names, which Cheers it is, the names and glasses of both cocktails, both people's Mojitto (garnish), the date, and colors that come from emotions (your friend's color only if your friend chose to show you their emotions). It does not contain stories, labels or photos. The names and counts of emotions are not written on it, but the pattern in the glasses and the background colors reflect that day's emotions and how many times they were tapped. A shared card stays wherever you send it, and we can't take it back.</p>
 <hr />
 <h2>5. Providing personal information to third parties</h2>
 <p>We don't provide your personal information to third parties. The exceptions are the cases listed in Article 18(2) of the Personal Information Protection Act (for example, where a law specifically provides for it, or where it is urgently needed to protect someone's life or physical safety). We report content that the law requires to be reported, such as child sexual abuse material, to the relevant authorities.</p>
-<p>When friends you choose can see your information in the Lounge, as described in Section 4, we are providing the service at your request. We are not separately handing over your information.</p>
+<p>When friends you choose can see your information in the Lounge, or Lounge users can see a cocktail order you placed, as described in Section 4, we are providing the service at your request. We are not separately handing over your information.</p>
 <hr />
 <h2>6. Entrusting processing to service providers</h2>
 <p>We entrust the following processing to service providers:</p>
 <div class="table-wrap"><table class="cols-2">
 <thead><tr><th>Provider</th><th>Work entrusted</th></tr></thead>
 <tbody>
-<tr><td><strong>Google LLC</strong></td><td>Crash reporting and usage statistics (Firebase Analytics and Crashlytics, and storage of analysis copies); Lounge sign-in and storage of sign-in records (Firebase Authentication); storing Lounge data, cocktail gifts and photos and running our servers (Cloud Firestore, Cloud Storage, Cloud Run — Seoul); storing server logs (Cloud Logging); sending push notifications (Firebase Cloud Messaging); delivering remote settings (Firebase Remote Config); checking that cocktail gift requests come from the Mojitto app (Firebase App Check; on Android, Google Play's app and device check); checking Gold payments (Google Play); receiving and storing support emails (Gmail)</td></tr>
+<tr><td><strong>Google LLC</strong></td><td>Crash reporting and usage statistics (Firebase Analytics and Crashlytics, and storage of analysis copies); Lounge sign-in and storage of sign-in records (Firebase Authentication); storing Lounge data, cocktail gifts and photos and running our servers (Cloud Firestore, Cloud Storage, Cloud Run — Seoul); translating the text of cocktail orders (Cloud Translation); passing cocktail order alerts to our operator (Cloud Pub/Sub); storing server logs (Cloud Logging); sending push notifications (Firebase Cloud Messaging); delivering remote settings (Firebase Remote Config); checking that cocktail gift requests come from the Mojitto app (Firebase App Check; on Android, Google Play's app and device check); checking Gold payments (Google Play); receiving and storing support emails (Gmail)</td></tr>
 <tr><td><strong>Apple Inc.</strong></td><td>Delivering iPhone push notifications (Apple Push Notification service — notifications include the sender's Lounge name); checking on iPhone that cocktail gift requests come from the Mojitto app (App Attest)</td></tr>
 <tr><td><strong>Apple Services Pte. Ltd.</strong></td><td>Processing Gold payments (iOS)</td></tr>
 <tr><td><strong>Meta Platforms, Inc.</strong></td><td>Measuring Mojitto ads and tuning who sees them (Meta SDK — Android and iPhone apps)</td></tr>
+<tr><td><strong>Telegram Messenger Inc.</strong></td><td>Alerting our operator to new cocktail orders and to reported orders and short messages (Telegram bot — only the text, its Korean translation and the order number)</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>Each service provider we use, including analytics tools and SDKs, protects your information to at least the standard promised in this policy. We set this out in our contracts with them and oversee them. Our support mailbox (Gmail), however, is currently a personal account, so it is governed by Google's general Terms of Service and Privacy Policy rather than such processing terms. Meta (Meta Platforms, Inc.) is likewise governed by the Meta Business Tools Terms and Meta's Privacy Policy rather than such processing terms.</li>
+<li>Each service provider we use, including analytics tools and SDKs, protects your information to at least the standard promised in this policy. We set this out in our contracts with them and oversee them. Our support mailbox (Gmail), however, is currently a personal account, so it is governed by Google's general Terms of Service and Privacy Policy rather than such processing terms. Meta (Meta Platforms, Inc.) is likewise governed by the Meta Business Tools Terms and Meta's Privacy Policy rather than such processing terms. Telegram (Telegram Messenger Inc.) is likewise governed by Telegram's terms and Privacy Policy rather than such processing terms.</li>
 <li>If a provider or the work entrusted changes, we will announce it through this policy.</li>
 <li><strong>Signing in with Kakao, Google or Apple</strong> is not entrustment. It means we receive information from the sign-in service you choose (Section 2-H). Each company's own privacy policy applies to how it handles sign-in. Google, however, is also our service provider for storing sign-in records (Firebase Authentication), as shown above.</li>
 <li>If you turn on backup, your records are saved to your own Google Drive (Android) or iCloud (iOS) account. This doesn't go through our servers, and it is governed by the terms you have with Google or Apple.</li>
@@ -1001,17 +1041,19 @@ When you tap Share, the card image or video is created on your phone and passed 
 <thead><tr><th>Recipient (contact)</th><th>Country</th><th>Information transferred</th><th>Purpose</th><th>Retention</th></tr></thead>
 <tbody>
 <tr><td>Google LLC (<a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a>) — Firebase Authentication</td><td>United States</td><td>Lounge sign-in identifier (for Kakao sign-in, only the internal Lounge ID); for Google sign-in, email address, name and profile photo URL; IP address and device information at sign-in</td><td>Lounge sign-in</td><td>Until account deletion (removed from backups within 180 days; IP for a few weeks)</td></tr>
-<tr><td>Google LLC — Firebase Cloud Messaging</td><td>The United States and other countries where Google has data centers or Google Cloud regions (lists: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>Push token; notification content (the sender's Lounge name and internal Lounge ID, the recipient's internal ID, notification type)</td><td>Sending Lounge notifications</td><td>Push token: Google keeps it until asked to delete it, and deletes it from its production and backup systems within 180 days of the request (the app makes this request when you sign out of the Lounge or delete your account) · Notification content: kept until it is delivered to the phone (up to 4 weeks if it can't be delivered)</td></tr>
+<tr><td>Google LLC — Firebase Cloud Messaging</td><td>The United States and other countries where Google has data centers or Google Cloud regions (lists: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>Push token; notification content (the sender's Lounge name and internal Lounge ID, the recipient's internal ID, notification type — cocktail order notifications carry the order number instead of the sender's internal ID)</td><td>Sending Lounge notifications</td><td>Push token: Google keeps it until asked to delete it, and deletes it from its production and backup systems within 180 days of the request (the app makes this request when you sign out of the Lounge or delete your account) · Notification content: kept until it is delivered to the phone (up to 4 weeks if it can't be delivered)</td></tr>
 <tr><td>Google LLC — Cloud Logging</td><td>The United States and other countries where Google has data centers (no storage location set · list: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>Server access logs (2-G), error diagnosis records (2-B), payment check records (2-C), internal Lounge ID</td><td>Running servers, diagnosing errors, security</td><td>30 days (the 3-month copy of Lounge server access logs is kept separately in Seoul)</td></tr>
 <tr><td>Google LLC — Firebase Crashlytics, Analytics and Remote Config</td><td>The United States and other countries where Google has data centers or Google Cloud regions (lists: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a> · <a href="https://cloud.google.com/about/locations">https://cloud.google.com/about/locations</a>)</td><td>Usage statistics and crash information (including session records); remote-settings requests (installation ID and its authentication token, app and device information, IP address — and, if you haven't turned off usage statistics, the time you first opened the app and your app settings) (2-D)</td><td>Improving the service, fixing errors, delivering app settings</td><td>As in Section 3 (remote-settings requests: as for the installation ID in Section 3)</td></tr>
 <tr><td>Google LLC — analysis copies (BigQuery)</td><td>United States</td><td>Usage statistics and crash information (2-D)</td><td>Improving the service, fixing errors</td><td>As in Section 3</td></tr>
 <tr><td>Google LLC — Google Play payment checks</td><td>The United States and other countries where Google has data centers (list: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>Purchase token, product type</td><td>Checking Gold payments</td><td>As in Section 3</td></tr>
-<tr><td>Apple Inc. (<a href="https://www.apple.com/kr/legal/privacy/contact/">https://www.apple.com/kr/legal/privacy/contact/</a>) — Apple Push Notification service</td><td>The United States and other countries where Apple has servers (Apple states that it has servers in the United States, the EU, the UK and Global CBPR participating countries)</td><td>Push token; notification content (the sender's Lounge name and internal Lounge ID, the recipient's internal ID, notification type)</td><td>Delivering Lounge notifications on iPhone</td><td>If a notification can't be delivered right away (when the phone is off or not connected to the internet), Apple holds it for up to 30 days and then delivers it. Only one notification is held per app. Any other retention follows Apple's policy.</td></tr>
+<tr><td>Apple Inc. (<a href="https://www.apple.com/kr/legal/privacy/contact/">https://www.apple.com/kr/legal/privacy/contact/</a>) — Apple Push Notification service</td><td>The United States and other countries where Apple has servers (Apple states that it has servers in the United States, the EU, the UK and Global CBPR participating countries)</td><td>Push token; notification content (the sender's Lounge name and internal Lounge ID, the recipient's internal ID, notification type — cocktail order notifications carry the order number instead of the sender's internal ID)</td><td>Delivering Lounge notifications on iPhone</td><td>If a notification can't be delivered right away (when the phone is off or not connected to the internet), Apple holds it for up to 30 days and then delivers it. Only one notification is held per app. Any other retention follows Apple's policy.</td></tr>
 <tr><td>Apple Services Pte. Ltd. (Korea branch privacy team: <a href="mailto:privacyoffice_korea@apple.com">privacyoffice_korea@apple.com</a> · +82-2-737-0448) — App Store payments</td><td>Singapore (operating entity) · Apple servers in the United States, the EU, the UK or Global CBPR participating countries</td><td>Payment information (you enter it directly with Apple in the App Store; we don't receive it)</td><td>Gold payments (iOS)</td><td>Under Apple's policy</td></tr>
 <tr><td>Google LLC — Gmail (support mailbox)</td><td>The United States and other countries where Google has data centers (list: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>Your email address and what you write (2-J)</td><td>Receiving, answering and storing questions, reports and requests</td><td>As in Section 3</td></tr>
 <tr><td>Google LLC — Firebase App Check and Google Play (app and device check)</td><td>The United States and other countries where Google has data centers (list: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>App identifier, app and device information used to check that the app and the device are genuine, connecting IP address</td><td>Checking that cocktail gift requests come from the Mojitto app</td><td>A token can be used only for 5 minutes after it is issued. Any other retention follows Google's policy.</td></tr>
 <tr><td>Apple Inc. — App Attest (iPhone app and device check)</td><td>The United States and other countries where Apple has servers (Apple states that it has servers in the United States, the EU, the UK and Global CBPR participating countries)</td><td>App identifier, a verification key created by the phone and the result of checking it</td><td>Checking on iPhone that cocktail gift requests come from the Mojitto app</td><td>Follows Apple's policy</td></tr>
 <tr><td>Meta Platforms, Inc. (contact: see the contact details at <a href="https://www.facebook.com/privacy/policy/">https://www.facebook.com/privacy/policy/</a>)</td><td>The United States and other countries where Meta has data centers (list: <a href="https://datacenters.atmeta.com/all-locations/">https://datacenters.atmeta.com/all-locations/</a>)</td><td>The information in 2-L (install, open, close, first SHAKE-IT, trial and payment signals with the amount and currency paid; Meta tool error records; a random installation ID; app and device information; connecting IP address; ad or click markers if you came through a Meta ad or link; and, on Android 10 or earlier, the Facebook app's ad-attribution value)</td><td>Measuring Mojitto ads and tuning who sees them</td><td>Follows Meta's policy</td></tr>
+<tr><td>Google LLC — Cloud Translation and Cloud Pub/Sub</td><td>The United States and other countries where Google has data centers (the processing location can't be set · list: <a href="https://www.google.com/about/datacenters/locations/">https://www.google.com/about/datacenters/locations/</a>)</td><td>Cocktail order text and its translations, reported short messages, order number</td><td>Translating order text, alerting our operator</td><td>Translation: held briefly in memory while translating · Alerts: deleted once delivered (up to 1 day if they can't be delivered)</td></tr>
+<tr><td>Telegram Messenger Inc. (contact: <a href="https://telegram.org/privacy">https://telegram.org/privacy</a>)</td><td>The Netherlands and other countries where Telegram has data centers (Telegram doesn't publish a full list)</td><td>Cocktail order text and its Korean translation, reported short messages, order number</td><td>Our operator checking cocktail orders</td><td>Up to one month</td></tr>
 </tbody>
 </table></div>
 <p><strong>How to refuse a transfer, and what happens if you do</strong></p>
@@ -1023,6 +1065,7 @@ When you tap Share, the card image or video is created on your phone and passed 
 <li>Remote settings: Of the remote settings fetched when the app starts (Section 2-D), sending the installation ID, app and device information, and IP address is needed for the app to work and can't be turned off. (The time you first opened the app and your app settings are left out when you turn off usage statistics.)</li>
 <li>Error-diagnosis records (Section 2-B — remote logs sent to our servers): These are needed for the app to work and can't be turned off (Android).</li>
 <li>Payments: If you don't buy Gold, no payment information is transferred.</li>
+<li>Translation and operator check of cocktail orders: Nothing is transferred if you don't order a cocktail and don't write a short message on a cocktail you make. You can keep using the rest of the Lounge.</li>
 <li>App check for cocktail gifts: Nothing is transferred unless you create a cocktail gift. You can keep using everything else.</li>
 <li>Support email: If you don't email us, nothing is transferred. You can report, block and delete your account in the app, and you can also make objections, access requests or account-deletion requests (when you can't use the app) by phone as in Section 16.</li>
 </ul>
@@ -1038,12 +1081,13 @@ When you tap Share, the card image or video is created on your phone and passed 
 <hr />
 <h2>9. Sensitive content that may be shown, and how to keep it private</h2>
 <ol>
-<li value="1">We don't ask for or collect sensitive information, such as information about your health. However, Mojitto is an app for recording emotions, so if label names or the text and photos of a story include sensitive matters such as your health, friends you chose "Labels" or more (label names) or "Story" (text and photos) for may see them.</li>
+<li value="1">We don't ask for or collect sensitive information, such as information about your health. However, Mojitto is an app for recording emotions, so if label names or the text and photos of a story include sensitive matters such as your health, friends you chose "Labels" or more (label names) or "Story" (text and photos) for may see them. If you write such matters in a cocktail order or a short message, Lounge users who aren't your friends can see them too.</li>
 <li value="2"><strong>How to keep it private</strong>
 <ul>
 <li>You can choose a sharing range for each friend when you enter the Lounge and at any time after that (Hidden, Emotions, Labels, Story). Lowering it or choosing Hidden takes it down from that friend right away.</li>
 <li>If no friend is set to "Labels" or more, label names are not sent to our servers; if no friend is set to "Story", your story is not sent.</li>
 <li>Leaving the Lounge deletes the day's drink (emotions, labels, story and photos) right away.</li>
+<li>Cocktail orders are posted only when you place one yourself. If you delete one in the app, it is taken down right away.</li>
 </ul></li>
 </ol>
 <hr />
@@ -1051,7 +1095,8 @@ When you tap Share, the card image or video is created on your phone and passed 
 <ul>
 <li>If 5 or more different users report the same account, that account's Lounge use is suspended automatically, without a person reviewing it. This keeps accounts with many reports from reaching other users.</li>
 <li>This decision uses only the number of reports (the number of different reporters). It does not use the reported content (labels, stories and so on).</li>
-<li>When an account is suspended, its drinks in the Lounge, copies sent to friends, and pending friend requests it sent are removed. The diary and records on the phone are not touched.</li>
+<li>Reports made in cocktail orders are not counted in this number. Our operator reviews them directly.</li>
+<li>When an account is suspended, its drinks in the Lounge, copies sent to friends, pending friend requests it sent, its cocktail orders and the cocktails it made are removed. The diary and records on the phone are not touched.</li>
 <li>A suspended user can ask for an explanation or object by emailing <a href="mailto:mojitto.bar@gmail.com">mojitto.bar@gmail.com</a> (they can also call the number in Section 16). They can send their own comments with it. A person will review the case again and tell you the result within 30 days of receiving the request.</li>
 <li>Our operator can also suspend or lift a suspension after reviewing reports.</li>
 </ul>
@@ -1069,6 +1114,7 @@ When you tap Share, the card image or video is created on your phone and passed 
 <li>Change the sharing range for each friend (including Hidden)</li>
 <li>Leave the Lounge (deletes the day's drink from our servers; your diary on the phone stays)</li>
 <li>Delete that day's record (deletes both the diary entry on your phone and the drink on our servers)</li>
+<li>Edit or delete your cocktail order and the cocktails you made for others</li>
 <li>Unfriend, block or report; turn off Lounge notifications; sign out</li>
 <li>Delete your Lounge account (Section 12)</li>
 </ul></li>
@@ -1085,13 +1131,13 @@ When you tap Share, the card image or video is created on your phone and passed 
 <hr />
 <h2>12. Deleting your Lounge account</h2>
 <p><strong>Delete it in the app</strong><br />
-Cocktail tab › Lounge › person button at the top right (My Lounge) › account row near the bottom › <strong>Delete Lounge account</strong> › Delete (you can also get there from More › Cocktail Lounge)<br />
+Lounge tab (in apps without this tab, Cocktail tab › Lounge) › person button at the top right (My Lounge) › account row near the bottom › <strong>Delete Lounge account</strong> › Delete (you can also get there from More › Cocktail Lounge)<br />
 You are signed out right away, and your drink disappears from your friends' screens. If you signed in with Apple, an Apple confirmation appears at the end. Closing it cancels the deletion.</p>
 <p><strong>Request it without the app</strong><br />
 If you lost your phone, removed the app, or can't sign in, you can email <a href="mailto:mojitto.bar@gmail.com">mojitto.bar@gmail.com</a> by following <a href="https://mojitto.bar/delete-account/">https://mojitto.bar/delete-account/</a> (you can also call the number in Section 16). We will confirm it's you, delete the account and reply.</p>
 <p><strong>What is deleted, and when</strong></p>
 <ul>
-<li><strong>Right away</strong>: sign-in information (Google Firebase sign-in records and your signed-in state), your invite code and invitation links, the record used to find your account by Kakao member number, the address for your notifications (push tokens), and drinks you brought into the Lounge together with the labels, stories and photos you shared with them (they also disappear from friends' screens)</li>
+<li><strong>Right away</strong>: sign-in information (Google Firebase sign-in records and your signed-in state), your invite code and invitation links, the record used to find your account by Kakao member number, the address for your notifications (push tokens), and drinks you brought into the Lounge together with the labels, stories and photos you shared with them (they also disappear from friends' screens), and your cocktail orders and the cocktails you made</li>
 <li><strong>Starting a few minutes later, step by step, within 24 hours</strong>: your Lounge name, friendships, Cheers history and comments, friend requests you sent and received, your block list, sharing range settings, reports you made and their evidence, and suspension records</li>
 <li>Deletion can't be undone. If you sign in again the same way, a new empty account is created.</li>
 </ul>
@@ -1132,14 +1178,14 @@ Gold memberships and subscriptions are separate from your Lounge account, so del
 <hr />
 <h2>14. How we keep personal information safe</h2>
 <ol>
-<li value="1"><strong>Only what's needed goes to our servers.</strong> Your diary stays on your phone. Only the one drink you bring into the Lounge for the day is sent, and labels, stories and photos are sent only if you choose friends to see them. We never send the times you tapped emotions. We never put the types of emotions into Lounge server logs, Lounge notifications or usage statistics.</li>
-<li value="2"><strong>We keep it briefly.</strong> Lounge drinks and their content are deleted 24 hours after you first enter. Reported content and Cheers history are kept for the periods in Section 3.</li>
+<li value="1"><strong>Only what's needed goes to our servers.</strong> Your diary stays on your phone. Only the one drink you bring into the Lounge for the day is sent, and labels, stories and photos are sent only if you choose friends to see them. Cocktail orders are sent only when you place one yourself. We never send the times you tapped emotions. We never put the types of emotions into Lounge server logs, Lounge notifications or usage statistics.</li>
+<li value="2"><strong>We keep it briefly.</strong> Lounge drinks and their content are deleted 24 hours after you first enter, and cocktail orders 24 hours after they are placed. Reported content and Cheers history are kept for the periods in Section 3.</li>
 <li value="3"><strong>We remove photo location data.</strong> Our server re-creates each photo and saves it without location or other embedded data, and doesn't keep the original. Photos are delivered without public links, only after checking every time that the viewer is allowed to see them.</li>
 <li value="4"><strong>You can read only your own data.</strong> The database lets each user read only their own information, and only our server can write to it. Report and suspension records can't be read by the app.</li>
 <li value="5"><strong>Friends' content is not kept on your phone.</strong> Stories and photos received from friends are held only in memory while shown on screen, and are not saved to the phone's storage or cache. On Android, screenshots are blocked on the full-screen photo view.</li>
 <li value="6"><strong>Encrypted connections.</strong> All information between the app and our servers is sent over encrypted connections (HTTPS).</li>
 <li value="7"><strong>Minimal logs.</strong> Lounge server logs don't record names, emotions, text, push tokens or Kakao member numbers. Error-diagnosis and payment-check logs (Section 2-B and 2-C) include your nickname and are deleted after 30 days. We don't store sign-in service tokens on our servers.</li>
-<li value="8"><strong>Limited viewing.</strong> We don't view stories and photos posted in the Lounge for operating the service. We check only reported content, and only when needed to handle a report.</li>
+<li value="8"><strong>Limited viewing.</strong> We don't view stories and photos posted in the Lounge for operating the service. We check only reported content, and only when needed to handle a report. Cocktail orders are seen by all Lounge users, so our operator checks the text when one is placed.</li>
 <li value="9"><strong>Access control.</strong> Access to systems that process personal information is given only to the minimum number of people who need it for their work.</li>
 <li value="10"><strong>We follow a written plan.</strong> We have an internal management plan for protecting personal information and check at least once a year that we follow it. Computers and phones used to handle personal information are fully encrypted and kept up to date with security updates.</li>
 </ol>
@@ -1196,7 +1242,7 @@ Gold memberships and subscriptions are separate from your Lounge account, so del
 <li>July 16, 2026 – November 13, 2026 (in Korean): <a href="https://mojitto.bar/privacy/2026-07-16/">https://mojitto.bar/privacy/2026-07-16/</a></li>
 <li>December 8, 2020 – July 15, 2026 (in Korean): <a href="https://mojitto.bar/privacy/2020-12-08/">https://mojitto.bar/privacy/2020-12-08/</a></li>
 </ul></li>
-<li value="4">This revision (effective January 17, 2027) adds a section on measuring our ads on Meta, and was announced on December 17, 2026, under paragraph 1.</li>
+<li value="4">This revision (effective January 17, 2027) adds sections on measuring our ads on Meta and on cocktail orders. Under paragraph 1, the first was announced on December 17, 2026 and the second on December 21, 2026.</li>
 </ol>
 `,Uo=`<h1>모지또 개인정보처리방침</h1>
 <p>타파스(이하 '회사')는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 빠르게 처리할 수 있도록 다음과 같이 개인정보처리방침을 둡니다.</p>
@@ -3333,7 +3379,7 @@ Gold memberships and subscriptions are separate from your Lounge account, so del
     font-weight: 700;
     background: rgba(255, 255, 255, 0.06);
   }
-`,fs=e=>{let t=document.getElementById(e);t&&t.scrollIntoView({behavior:`smooth`,block:`start`})},ps=e=>e.split($o).flatMap((e,t)=>t===0?[e]:[(0,L.jsx)(`a`,{href:`mailto:${$o}`,children:$o},t),e]),ms=()=>{let e=Ro(Po),t=Ro(Fo);return(0,x.useEffect)(()=>(document.title=`개인정보처리방침 | 모지또`,()=>{document.title=`모지또 | Mojitto`}),[]),(0,L.jsxs)(L.Fragment,{children:[(0,L.jsx)(uo,{}),(0,L.jsxs)(ro,{children:[(0,L.jsx)(mo,{}),(0,L.jsxs)(es,{children:[(0,L.jsx)(ts,{children:(0,L.jsx)(rs,{type:`button`,onClick:()=>fs(`privacy-en`),children:`English`})}),!e&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsxs)(is,{"aria-labelledby":`policy-notice-title`,"data-policy-notice":``,children:[(0,L.jsx)(as,{id:`policy-notice-title`,children:`12월 17일부터 방침에 칵테일 선물·초대장 링크 항목이 더해져요`}),(0,L.jsx)(os,{children:ps(zo.ko)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2026-12-17/`,children:`바뀌는 점 — 변경 전·후 비교표`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-12-17`),children:`새 방침 전문`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-11-22`),children:`지금 방침 전문(2026년 11월 22일 시행)`})]}),(0,L.jsxs)(cs,{lang:`en`,children:[(0,L.jsx)(as,{children:`Cocktail gifts and invitation links are added to the Privacy Policy from December 17`}),(0,L.jsx)(os,{children:ps(zo.en)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2026-12-17/`,children:`Comparison table (in Korean)`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-en`),children:`New Privacy Policy in English`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-current-en`),children:`Current Privacy Policy in English`})]})]})]}),(0,L.jsx)(ls,{children:`새 방침 · 2026년 12월 17일부터 시행`}),(0,L.jsx)(ds,{id:`privacy-2026-12-17`,lang:`ko`,dangerouslySetInnerHTML:Yo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`New policy · effective December 17, 2026`}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Xo}),(0,L.jsxs)(`section`,{id:`privacy-2026-11-22`,"data-policy-current":``,children:[(0,L.jsx)(us,{}),(0,L.jsx)(ls,{children:`지금 시행 중인 방침 · 2026년 11월 22일 ~ 2026년 12월 16일`}),(0,L.jsx)(ds,{lang:`ko`,dangerouslySetInnerHTML:Zo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`Current policy · November 22 – December 16, 2026`}),(0,L.jsx)(ds,{id:`privacy-current-en`,lang:`en`,dangerouslySetInnerHTML:Qo})]})]}),e&&!t&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsxs)(is,{"aria-labelledby":`policy-notice-title`,"data-policy-notice":``,children:[(0,L.jsx)(as,{id:`policy-notice-title`,children:`1월 17일부터 방침에 메타 광고 성과 측정 항목이 더해져요`}),(0,L.jsx)(os,{children:ps(Bo.ko)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2027-01-17/`,children:`바뀌는 점 — 변경 전·후 비교표`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2027-01-17`),children:`새 방침 전문`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-12-17`),children:`지금 방침 전문(2026년 12월 17일 시행)`})]}),(0,L.jsxs)(cs,{lang:`en`,children:[(0,L.jsx)(as,{children:`Measuring our ads on Meta is added to the Privacy Policy from January 17`}),(0,L.jsx)(os,{children:ps(Bo.en)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2027-01-17/`,children:`Comparison table (in Korean)`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-en`),children:`New Privacy Policy in English`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-current-en`),children:`Current Privacy Policy in English`})]})]})]}),(0,L.jsx)(ls,{children:`새 방침 · 2027년 1월 17일부터 시행`}),(0,L.jsx)(ds,{id:`privacy-2027-01-17`,lang:`ko`,dangerouslySetInnerHTML:qo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`New policy · effective January 17, 2027`}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Jo}),(0,L.jsxs)(`section`,{id:`privacy-2026-12-17`,"data-policy-current":``,children:[(0,L.jsx)(us,{}),(0,L.jsx)(ls,{children:`지금 시행 중인 방침 · 2026년 12월 17일 ~ 2027년 1월 16일`}),(0,L.jsx)(ds,{lang:`ko`,dangerouslySetInnerHTML:Yo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`Current policy · December 17, 2026 – January 16, 2027`}),(0,L.jsx)(ds,{id:`privacy-current-en`,lang:`en`,dangerouslySetInnerHTML:Xo})]})]}),t&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsx)(ds,{id:`privacy-2027-01-17`,lang:`ko`,dangerouslySetInnerHTML:qo}),(0,L.jsx)(us,{}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Jo})]})]})]})]})},hs=()=>{let{pathname:e}=ht(),t=(0,x.useRef)(!0);return(0,x.useLayoutEffect)(()=>{if(t.current){t.current=!1;return}window.scrollTo({top:0,left:0,behavior:`instant`})},[e]),null},gs=()=>(0,L.jsxs)(Pn,{children:[(0,L.jsx)(hs,{}),(0,L.jsxs)(Kt,{children:[(0,L.jsx)(Wt,{path:`/`,element:(0,L.jsx)(No,{})}),(0,L.jsx)(Wt,{path:`/privacy`,element:(0,L.jsx)(ms,{})}),(0,L.jsx)(Wt,{path:`*`,element:(0,L.jsx)(Ut,{to:`/`,replace:!0})})]})]}),_s=function(e,t){return Object.defineProperty?Object.defineProperty(e,"raw",{value:t}):e.raw=t,e},vs=Ya(ys||=_s([`
+`,fs=e=>{let t=document.getElementById(e);t&&t.scrollIntoView({behavior:`smooth`,block:`start`})},ps=e=>e.split($o).flatMap((e,t)=>t===0?[e]:[(0,L.jsx)(`a`,{href:`mailto:${$o}`,children:$o},t),e]),ms=()=>{let e=Ro(Po),t=Ro(Fo);return(0,x.useEffect)(()=>(document.title=`개인정보처리방침 | 모지또`,()=>{document.title=`모지또 | Mojitto`}),[]),(0,L.jsxs)(L.Fragment,{children:[(0,L.jsx)(uo,{}),(0,L.jsxs)(ro,{children:[(0,L.jsx)(mo,{}),(0,L.jsxs)(es,{children:[(0,L.jsx)(ts,{children:(0,L.jsx)(rs,{type:`button`,onClick:()=>fs(`privacy-en`),children:`English`})}),!e&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsxs)(is,{"aria-labelledby":`policy-notice-title`,"data-policy-notice":``,children:[(0,L.jsx)(as,{id:`policy-notice-title`,children:`12월 17일부터 방침에 칵테일 선물·초대장 링크 항목이 더해져요`}),(0,L.jsx)(os,{children:ps(zo.ko)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2026-12-17/`,children:`바뀌는 점 — 변경 전·후 비교표`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-12-17`),children:`새 방침 전문`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-11-22`),children:`지금 방침 전문(2026년 11월 22일 시행)`})]}),(0,L.jsxs)(cs,{lang:`en`,children:[(0,L.jsx)(as,{children:`Cocktail gifts and invitation links are added to the Privacy Policy from December 17`}),(0,L.jsx)(os,{children:ps(zo.en)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2026-12-17/`,children:`Comparison table (in Korean)`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-en`),children:`New Privacy Policy in English`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-current-en`),children:`Current Privacy Policy in English`})]})]})]}),(0,L.jsx)(ls,{children:`새 방침 · 2026년 12월 17일부터 시행`}),(0,L.jsx)(ds,{id:`privacy-2026-12-17`,lang:`ko`,dangerouslySetInnerHTML:Yo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`New policy · effective December 17, 2026`}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Xo}),(0,L.jsxs)(`section`,{id:`privacy-2026-11-22`,"data-policy-current":``,children:[(0,L.jsx)(us,{}),(0,L.jsx)(ls,{children:`지금 시행 중인 방침 · 2026년 11월 22일 ~ 2026년 12월 16일`}),(0,L.jsx)(ds,{lang:`ko`,dangerouslySetInnerHTML:Zo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`Current policy · November 22 – December 16, 2026`}),(0,L.jsx)(ds,{id:`privacy-current-en`,lang:`en`,dangerouslySetInnerHTML:Qo})]})]}),e&&!t&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsxs)(is,{"aria-labelledby":`policy-notice-title`,"data-policy-notice":``,children:[(0,L.jsx)(as,{id:`policy-notice-title`,children:`1월 17일부터 방침에 메타 광고 성과 측정·칵테일 주문 항목이 더해져요`}),(0,L.jsx)(os,{children:ps(Bo.ko)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2027-01-17/`,children:`바뀌는 점 — 변경 전·후 비교표`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2027-01-17`),children:`새 방침 전문`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-2026-12-17`),children:`지금 방침 전문(2026년 12월 17일 시행)`})]}),(0,L.jsxs)(cs,{lang:`en`,children:[(0,L.jsx)(as,{children:`Measuring our ads on Meta and Cocktail Order are added to the Privacy Policy from January 17`}),(0,L.jsx)(os,{children:ps(Bo.en)}),(0,L.jsxs)(ss,{children:[(0,L.jsx)(`a`,{href:`/privacy/changes-2027-01-17/`,children:`Comparison table (in Korean)`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-en`),children:`New Privacy Policy in English`}),(0,L.jsx)(ns,{type:`button`,onClick:()=>fs(`privacy-current-en`),children:`Current Privacy Policy in English`})]})]})]}),(0,L.jsx)(ls,{children:`새 방침 · 2027년 1월 17일부터 시행`}),(0,L.jsx)(ds,{id:`privacy-2027-01-17`,lang:`ko`,dangerouslySetInnerHTML:qo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`New policy · effective January 17, 2027`}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Jo}),(0,L.jsxs)(`section`,{id:`privacy-2026-12-17`,"data-policy-current":``,children:[(0,L.jsx)(us,{}),(0,L.jsx)(ls,{children:`지금 시행 중인 방침 · 2026년 12월 17일 ~ 2027년 1월 16일`}),(0,L.jsx)(ds,{lang:`ko`,dangerouslySetInnerHTML:Yo}),(0,L.jsx)(us,{}),(0,L.jsx)(ls,{lang:`en`,children:`Current policy · December 17, 2026 – January 16, 2027`}),(0,L.jsx)(ds,{id:`privacy-current-en`,lang:`en`,dangerouslySetInnerHTML:Xo})]})]}),t&&(0,L.jsxs)(L.Fragment,{children:[(0,L.jsx)(ds,{id:`privacy-2027-01-17`,lang:`ko`,dangerouslySetInnerHTML:qo}),(0,L.jsx)(us,{}),(0,L.jsx)(ds,{id:`privacy-en`,lang:`en`,dangerouslySetInnerHTML:Jo})]})]})]})]})},hs=()=>{let{pathname:e}=ht(),t=(0,x.useRef)(!0);return(0,x.useLayoutEffect)(()=>{if(t.current){t.current=!1;return}window.scrollTo({top:0,left:0,behavior:`instant`})},[e]),null},gs=()=>(0,L.jsxs)(Pn,{children:[(0,L.jsx)(hs,{}),(0,L.jsxs)(Kt,{children:[(0,L.jsx)(Wt,{path:`/`,element:(0,L.jsx)(No,{})}),(0,L.jsx)(Wt,{path:`/privacy`,element:(0,L.jsx)(ms,{})}),(0,L.jsx)(Wt,{path:`*`,element:(0,L.jsx)(Ut,{to:`/`,replace:!0})})]})]}),_s=function(e,t){return Object.defineProperty?Object.defineProperty(e,"raw",{value:t}):e.raw=t,e},vs=Ya(ys||=_s([`
 /* http://meyerweb.com/eric/tools/css/reset/
    v5.0.1 | 20191019
    License: none (public domain)
