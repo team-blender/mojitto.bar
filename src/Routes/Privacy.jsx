@@ -17,7 +17,7 @@ import prevEn from "../Assets/Policy/privacy-2026-11-22.en.html?raw";
 // 라이브 앱(골드 화면·라운지 로그인 화면)이 https://mojitto.bar/#/privacy 로 여는 쪽.
 //
 // ~ 2026-12-16: 맨 위 공고 상자(12-17 개정) → 새 방침(2026-12-17 시행 — 칵테일 선물·앱 확인·초대장 링크 항목) 한·영 → 지금 방침(2026-11-22 판) 한·영.
-// 2026-12-17 0시(한국 시각) 공고 ~ 2027-01-16: 맨 위 공고 상자(1-17 개정) → 새 방침(2027-01-17 시행 — 메타 광고 성과 측정 항목) 한·영 → 지금 방침(2026-12-17 판) 한·영.
+// 2026-12-17 0시(한국 시각) 공고 ~ 2027-01-16: 맨 위 공고 상자(1-17 개정) → 새 방침(2027-01-17 시행 — 메타 광고 성과 측정·칵테일 주문 항목) 한·영 → 지금 방침(2026-12-17 판) 한·영.
 // 2027-01-17 0시(한국 시각)부터: 새 방침(2027-01-17 판) 한·영만. 바뀌는 순간은 policySchedule.js 한 곳에서 정한다.
 // (앞 개정: 2026-12-09 공고 → 2026-12-17 시행(칵테일 선물) · 2026-11-14 공고 → 2026-11-22 시행(Cheers 댓글) · 2026-11-06 공고 → 2026-11-14 시행. 옛 판은 /privacy/<시행일>/ 정적 쪽에 있다.)
 // 새 방침 글은 원고에서 만든 조각(src/Assets/Policy)을 그대로 넣는다 — 글을 여기서 고치지 않는다.
@@ -321,7 +321,7 @@ const MojitoPrivacy = () => {
           {giftInEffect && !metaInEffect && (
             <>
               <Notice aria-labelledby="policy-notice-title" data-policy-notice="">
-                <NoticeTitle id="policy-notice-title">1월 17일부터 방침에 메타 광고 성과 측정 항목이 더해져요</NoticeTitle>
+                <NoticeTitle id="policy-notice-title">1월 17일부터 방침에 메타 광고 성과 측정·칵테일 주문 항목이 더해져요</NoticeTitle>
                 <NoticeText>{withMailLink(NOTICE.ko)}</NoticeText>
                 <NoticeLinks>
                   <a href="/privacy/changes-2027-01-17/">바뀌는 점 — 변경 전·후 비교표</a>
@@ -333,7 +333,7 @@ const MojitoPrivacy = () => {
                   </LinkButton>
                 </NoticeLinks>
                 <NoticeEnglish lang="en">
-                  <NoticeTitle>Measuring our ads on Meta is added to the Privacy Policy from January 17</NoticeTitle>
+                  <NoticeTitle>Measuring our ads on Meta and Cocktail Order are added to the Privacy Policy from January 17</NoticeTitle>
                   <NoticeText>{withMailLink(NOTICE.en)}</NoticeText>
                   <NoticeLinks>
                     <a href="/privacy/changes-2027-01-17/">Comparison table (in Korean)</a>
