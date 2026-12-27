@@ -482,6 +482,7 @@
   var mock = local && query.get("mock");
   if (local && query.get("api")) API = query.get("api");
   function send(body) {
+    $("toast").hidden = true;
     return mock ? new Promise(function (ok) { setTimeout(function () { ok({ status: Number(query.get("status") || 200), body: { made: !query.get("status"), error: query.get("error") } }); }, 400); }) : call("makeOrderGlassByLink", body, 20000);
   }
   function peek() {
