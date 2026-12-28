@@ -44,12 +44,15 @@
   .logo img { height: 18px; display: block; }
   .top { padding: 14px 16px 22px; text-align: center; }
   .top small { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-  .top h1 { margin-top: 4px; font: 500 24px/1.4 var(--title); white-space: pre-line; }
+  .top h1 { margin-top: 4px; min-height: 2.8em; font: 500 24px/1.4 var(--title); white-space: pre-line; } /* 두 줄 자리 — 주문서를 받아 오는 동안에도 레일이 제자리에 있다 */
 
-  /* 레일과 주문서 — 앱 주문 상세와 같은 값(레일 4 · gray4, 종이 gray6 · 아래 톱니 4) */
+  /* 레일과 주문서 — 앱 주문 상세와 같은 값(레일 4 · gray4 · 주문서 윗단 2 를 레일이 문다 · 레일 밑 그림자 10, 종이 gray6 · 아래 톱니 4) */
   .drink { fill: var(--drink); }
   .box:focus-visible { outline: 1px solid var(--g2); outline-offset: 0; }
-  .rail { height: 4px; background: var(--g4); }
+  .rail { position: relative; z-index: 1; height: 4px; background: var(--g4); }
+  /* 🚨 그림자를 더 진하게 하지 않는다 — 주문서 윗단이 바탕보다 어두워지면 레일과 틈이 벌어져 보인다(앱 OrderRail) */
+  .rail::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; background: linear-gradient(rgba(0, 0, 0, 0.1), transparent); pointer-events: none; }
+  .feed { margin-top: -2px; overflow: hidden; } /* 레일 위로 올라간 종이는 안 보인다 */
   .slip { margin: 0 16px; padding: 20px 0 24px; background: var(--g6);
     -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 3.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 8px 4px repeat-x;
     mask: linear-gradient(#000 0 0) top / 100% calc(100% - 3.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 8px 4px repeat-x; }
@@ -60,6 +63,25 @@
   .text { padding: 14px 16px 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
   .swap { display: block; padding: 10px 16px 0; font-size: 12px; color: var(--g1); text-decoration: underline; text-underline-offset: 3px; }
   .time { padding: 16px 16px 0; font-size: 12px; color: var(--g2); }
+
+  /* 들어올 때 — 주문서가 레일 밑에서 영수증처럼 뽑혀 내려온다(빅터 2026-12-29 '접속 시 레일이 있고 주문서 영수증처럼 내려오는 모션').
+     앱(LoungeOrderCallMotion)과 같은 박자: 250ms 뒤 짧게(0~270) · 조금(345~690) · 길게(770~1450) 세 번.
+     🚨 나오는 동안은 늘 같은 속도다(처음·끝 40ms 만 부드럽게) — 확 나왔다 느려지기를 되풀이하면 툭툭 끊겨 보인다.
+     wait = 주문서를 받아 오는 중이거나 화면이 뒤에 있다(로고와 레일만) · enter = 뽑혀 나온다. 다 나오면 아래 칸들이 뜬다 */
+  .wait .top, .wait .form, .wait .about, .wait .foot { visibility: hidden; }
+  .wait .slip { transform: translateY(-100%); }
+  .enter .top { animation: show 0.3s ease-out both; }
+  .enter .slip { animation: feed 1450ms linear 250ms both; }
+  .enter .form, .enter .about, .enter .foot { animation: show 0.35s ease-out 1750ms both; }
+  @keyframes show { from { opacity: 0; } }
+  @keyframes feed {
+    0% { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.148, 0, 0.852, 1); }
+    18.62% { transform: translateY(-80.43%); animation-timing-function: linear; }
+    23.79% { transform: translateY(-80.43%); animation-timing-function: cubic-bezier(0.116, 0, 0.884, 1); }
+    47.59% { transform: translateY(-54.47%); animation-timing-function: linear; }
+    53.1% { transform: translateY(-54.47%); animation-timing-function: cubic-bezier(0.059, 0, 0.941, 1); }
+    100% { transform: translateY(0); }
+  }
 
   .form { padding: 20px 16px 0; display: grid; gap: 12px; }
   .box { width: 100%; border-radius: 10px; background: var(--g6); }
@@ -122,7 +144,8 @@
   .gone p { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
   .gone button { margin-top: 14px; min-width: 160px; height: 48px; padding: 0 22px; border-radius: 12px; background: #fff; color: #111; font-size: 15px; font-weight: 600; }
   .gone a { margin-top: 12px; color: #fff; font-size: 14px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* 움직임을 줄인 기기 — 주문서는 처음부터 다 나와 있다 */
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -170,7 +193,6 @@
         </symbol>
 </defs></svg>
 
-<div class="gone" id="loading"><img src="../gift/logo.png" alt="Mojitto" /></div>
 <div class="gone" id="gone" hidden>
   <img src="../gift/logo.png" alt="Mojitto" />
   <h1 id="goneTitle"></h1>
@@ -179,17 +201,17 @@
   <a href="https://mojitto.bar/" data-t="learn"></a>
 </div>
 
-<div class="page" id="page" hidden>
+<div class="page wait" id="page">
   <div class="logo"><img src="../gift/logo.png" alt="Mojitto" /></div>
   <main id="make">
     <div class="top"><small data-t="bar"></small><h1 id="title"></h1></div>
     <div class="rail"></div>
-    <div class="slip">
+    <div class="feed"><div class="slip">
       <div class="emo" id="emotions"></div>
       <div class="text" id="text"></div>
       <button class="swap" id="swap" type="button" hidden></button>
       <div class="time" id="time"></div>
-    </div>
+    </div></div>
     <form class="form" id="form" novalidate>
       <button class="box row" id="open" type="button" aria-haspopup="dialog"><span id="picked" data-t="pick"></span><svg id="pickedGlass" viewBox="0 0 71 116" aria-hidden="true" hidden><use /></svg></button>
       <input class="box" id="name" type="text" autocomplete="nickname" enterkeyhint="next" />
@@ -326,7 +348,7 @@
   function gone(kind) {
     $("goneTitle").textContent = T[kind][0]; $("goneText").textContent = T[kind][1];
     $("retry").hidden = kind !== "offline"; // 앱 안 브라우저는 새로 고침이 숨어 있다
-    $("loading").hidden = true; $("page").hidden = true; $("gone").hidden = false;
+    $("page").hidden = true; $("gone").hidden = false;
     document.body.classList.remove("picking");
   }
 
@@ -505,10 +527,15 @@
     if (got.status !== 200 || !window.__GIFT_COCKTAILS) return gone("offline");
     order = got.body;
     renderOrder(); buildList();
-    $("loading").hidden = true; $("page").hidden = false;
     var made = mine().made, one = CATALOG.filter(function (c) { return c[0] === made; })[0];
-    if (one) showDone(one);
+    if (one) { $("page").classList.remove("wait"); return showDone(one); } // 이미 만들어 준 주문 — 뽑혀 나올 주문서가 없다
+    enter();
   });
+  // 주문서는 화면이 앞에 있을 때 뽑혀 나온다 — 다른 탭에서 열렸으면 돌아온 순간에(앱도 화면이 앞에 올 때까지 기다린다)
+  function enter() {
+    if (document.visibilityState === "hidden") return document.addEventListener("visibilitychange", enter, { once: true });
+    $("page").classList.replace("wait", "enter");
+  }
 })();
 </script>
 </body>
