@@ -263,7 +263,7 @@
       <a class="btn" id="appStore" href="https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&amp;ct=cocktail_order&amp;mt=8">App Store</a>
     </div>
   </section>
-  <div class="foot"><span data-t="brand"></span> · <a href="/#/privacy" data-t="privacy"></a> · <a href="/terms/" data-t="terms"></a></div>
+  <div class="foot"><span data-t="brand"></span> · <a href="/#/privacy" target="_blank" rel="noopener" data-t="privacy"></a> · <a href="/terms/" target="_blank" rel="noopener" data-t="terms"></a></div>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -358,15 +358,18 @@
   $("close").setAttribute("aria-label", T.close);
   $("retry").onclick = function () { location.reload(); };
 
-  var token = (/^#([A-Za-z0-9]{20})$/.exec(location.hash) || [])[1];
+  // 소문자로 내린다 — 서버가 그렇게 대조한다(어떤 앱은 주소를 대문자로 바꿔 보낸다). 대·소문자로 저장 이름이 갈리면 한 브라우저가 두 잔이 된다
+  var token = ((/^#([A-Za-z0-9]{20})$/.exec(location.hash) || [])[1] || "").toLowerCase();
   var order = null, cocktail = null, busy = false, showOriginal = false;
 
   // 이 브라우저가 이 주문에 만든 것 — 열쇠가 같으면 다시 보내도 한 잔이다. 저장을 막은 브라우저에서는 이 화면이 떠 있는 동안만 기억한다
+  // 저장된 것이 늘 먼저다 — 같은 브라우저의 다른 탭이 그새 만들었으면 그 열쇠로 보낸다(두 잔이 되지 않게)
   var saved = null;
   function mine() {
-    if (saved) return saved;
-    try { saved = JSON.parse(localStorage.getItem("mojitto-order:" + token)); } catch (e) {}
-    if (!saved || !saved.key) {
+    var kept = null;
+    try { kept = JSON.parse(localStorage.getItem("mojitto-order:" + token)); } catch (e) {}
+    if (kept && kept.key) saved = kept;
+    if (!saved) {
       var bytes = crypto.getRandomValues(new Uint8Array(16));
       saved = { key: Array.from(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("") };
     }
@@ -375,8 +378,9 @@
   function keep() { try { localStorage.setItem("mojitto-order:" + token, JSON.stringify(saved)); } catch (e) {} }
 
   function call(name, body, ms) {
-    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, ms);
-    return fetch(API + name, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), credentials: "omit", signal: ctrl.signal })
+    // 제한 시간을 못 거는 옛 브라우저는 없이 부른다(칵테일 선물 화면과 같다)
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { ctrl && ctrl.abort(); }, ms);
+    return fetch(API + name, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), credentials: "omit", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (json) { return { status: r.status, body: json }; }); })
       .catch(function () { return { status: 0, body: {} }; })
       .then(function (got) { clearTimeout(timer); return got; });
@@ -390,8 +394,15 @@
   }
 
   var toastTimer = 0;
+  // 휴대폰은 키보드가 올라와도 아래에 붙인 것을 밀어 올리지 않는다 — 가려진 만큼 띠를 올린다
+  var view = window.visualViewport;
+  function liftToast() {
+    var covered = view ? Math.max(0, window.innerHeight - view.height - view.offsetTop) : 0;
+    $("toast").style.marginBottom = covered ? covered + "px" : "";
+  }
+  if (view) { view.addEventListener("resize", liftToast); view.addEventListener("scroll", liftToast); }
   function toast(text) {
-    $("toast").textContent = text; $("toast").hidden = false;
+    $("toast").textContent = text; $("toast").hidden = false; liftToast();
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("toast").hidden = true; }, 3500);
   }
 
@@ -442,10 +453,21 @@
   // ── 주문서 ──
   function renderTime() {
     var left = Math.floor((order.openUntil - Date.now()) / 60000), hours = Math.floor(left / 60);
-    if (left < 0) return !busy && $("done").hidden && gone("over");
+    if (left < 0) return !busy && $("done").hidden && confirmOver();
     var ordered = new Date(order.orderedAt), day = new Intl.DateTimeFormat(lang, { weekday: "short" }).format(ordered);
     $("time").textContent = (ordered.getMonth() + 1) + "/" + ordered.getDate() + " (" + day + ") · " +
       (hours === 1 && T.hour ? T.hour : fill(hours ? T.hours : T.minutes, { h: hours || Math.max(1, left) }));
+  }
+  // 이 기기 시계로는 끝났다 — 끝났는지는 서버가 정한다(시계가 빠른 기기에서 살아 있는 주문이 끝난 것으로 보이지 않게). 한 번만 묻는다
+  var asked = false;
+  function confirmOver() {
+    if (asked) return;
+    asked = true;
+    $("time").textContent = fill(T.minutes, { h: 1 });
+    peek().then(function (got) {
+      if (busy || !$("done").hidden) return;
+      if (got.status === 410) gone("over"); else if (got.status === 404) gone("gone");
+    });
   }
   function renderText() {
     var moved = order.translation && order.translation !== order.text;
@@ -507,8 +529,14 @@
     history.pushState({ sheet: true }, "");
     document.body.classList.add("picking"); $("page").inert = true; $("close").focus({ preventScroll: true });
   }
-  function closeSheet() { if (document.body.classList.contains("picking")) history.back(); }
-  window.addEventListener("popstate", function () { document.body.classList.remove("picking"); $("page").inert = false; });
+  // 닫기가 겹쳐 와도 '뒤로'는 한 번만 — 두 번이면 쪽을 떠나 쓰던 글이 사라진다
+  var closing = false;
+  function closeSheet() { if (document.body.classList.contains("picking") && !closing) { closing = true; history.back(); } }
+  window.addEventListener("popstate", function () {
+    var was = document.body.classList.contains("picking");
+    closing = false; document.body.classList.remove("picking"); $("page").inert = false;
+    if (was && !$("page").hidden) $("open").focus({ preventScroll: true }); // 화면 읽기·키보드가 연 자리로 돌아온다
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
   $("open").onclick = openSheet; $("close").onclick = closeSheet; $("dim").onclick = closeSheet;
 
@@ -537,12 +565,16 @@
     send(body).then(function (got) {
       busy = false; syncSend();
       var code = got.body.error || "";
-      if (got.status === 200 && got.body.made) { me.made = one[0]; keep(); return showDone(one); }
+      if (got.status === 200 && got.body.made) {
+        // 답이 끊겨 다시 보낸 것이면 앞서 간 잔이 그대로다 — 서버가 알려 준 그 잔을 보인다(지금 고른 잔이 아니라)
+        var sent = CATALOG.filter(function (c) { return c[0] === got.body.cocktailId; })[0] || one;
+        me.made = sent[0]; saved = me; keep(); return showDone(sent);
+      }
       if (got.status === 404) return gone("gone");
       if (got.status === 410) return gone("over");
       if (code === "TEXT_NOT_ALLOWED") return toast(T.badText);
       if (code.indexOf("NAME_") === 0) { toast(T.badName); return $("name").focus(); }
-      toast(code === "ORDER_FULL" ? T.full : got.status ? T.again : T.offline[1]);
+      toast(code === "ORDER_FULL" ? T.full : T.again); // 못 보냈을 때도 '다시 열어 주세요'가 아니다 — 다시 열면 쓴 글이 사라진다
     });
   });
 
@@ -592,7 +624,7 @@
       text: "면접에서 또 떨어졌어요. 이번엔 될 줄 알았는데 집에 오는 길이 길더라고요.", translation: lang === "ko" ? null : "I didn’t get the job again. I really thought this was the one, and the way home felt long." } });
   }
   if (mock) token = token || "MOCKMOCKMOCKMOCKMOCK";
-  if (!token || !window.fetch || !window.AbortController) return gone("gone");
+  if (!token || !window.fetch) return gone("gone");
   var names = new Promise(function (ok) {
     var js = document.createElement("script");
     js.src = "../gift/l/" + lang + ".js"; js.onload = js.onerror = ok;
@@ -609,7 +641,7 @@
     var made = mine().made, one = CATALOG.filter(function (c) { return c[0] === made; })[0];
     if (one) { $("page").classList.remove("wait"); return showDone(one); } // 이미 만들어 준 주문 — 뽑혀 나올 주문서가 없다
     dressed.then(enter);
-  });
+  }).catch(function () { gone("offline"); });
   // 주문서는 화면이 앞에 있을 때 뽑혀 나온다 — 다른 탭에서 열렸으면 돌아온 순간에(앱도 화면이 앞에 올 때까지 기다린다)
   function enter() {
     if (document.visibilityState === "hidden") return document.addEventListener("visibilitychange", enter, { once: true });
