@@ -118,7 +118,11 @@
   .btn[aria-disabled="true"] { background: var(--g4); color: #8d8d8d; }
   .btn:active { opacity: 0.8; }
   .form .btn { margin-top: 8px; }
-  .rules { font-size: 12px; line-height: 1.55; color: var(--g2); text-align: center; }
+  /* 주의사항 — **문장마다 한 줄**(빅터 2026-12-29 '줄나뉨 잘해줘' · 글의 줄바꿈 = 문장 끝 · 스크립트가 문장마다 칸을 따로 만든다).
+     한 줄에 다 안 들어가는 문장은 낱말 사이·쉼표 뒤에서만 끊고(낱말 중간에서 끊지 않는다) 줄 길이를 고르게 맞춘다 — 낱말·글자 하나만 아래로 떨어지지 않게.
+     끊을 자리가 하나도 없이 넘칠 때만 아무 데서나 끊는다(아주 좁은 화면의 안전장치) */
+  .rules { font-size: 12px; line-height: 1.55; color: var(--g2); text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  .rules span { display: block; text-wrap: balance; }
 
   /* 만들어 준 뒤 — 칵테일 선물의 장면과 같은 모양(잔 색 벽 · 모지또 · 잔) */
   .scene { position: relative; margin: 0 16px 20px; aspect-ratio: 806 / 640; border-radius: 20px; overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--w0);
@@ -289,7 +293,7 @@
       gone: ["열 수 없는 주문이에요", "링크가 잘렸거나 주문이 지워졌을 수 있어요."], over: ["이미 끝난 주문이에요", "주문은 하루 동안 칵테일을 받을 수 있어요."],
       offline: ["주문을 불러오지 못했어요", "연결을 확인하고 잠시 뒤 다시 열어 주세요."],
       badText: "심한 말이나 연락처, 링크는 쓸 수 없어요", badName: "쓸 수 없는 이름이에요. 다른 이름을 적어 주세요", full: "이 주문은 칵테일을 더 받을 수 없어요", again: "잠시 뒤 다시 시도해 줄래요?",
-      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요. 신고가 들어오면 확인해서 규칙을 어긴 내용은 내릴 수 있어요" },
+      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요.\n신고가 들어오면 확인해서 규칙을 어긴 내용은 내릴 수 있어요" },
     en: { brand: "Mojitto", page: "Cocktail Order", title: "{n}\nordered a cocktail", hours: "{h} hours left", hour: "1 hour left", minutes: "{h} min left",
       original: "See original", translated: "English translation", pick: "Pick a cocktail", name: "Your name", say: "A word for {n} (up to 200 characters)", make: "Make a cocktail", close: "Close",
       to: "For {n}", glass: "A glass of\n{c}", mine: "Order a cocktail on Mojitto too", newTitle: "New to Mojitto?", intro: "Daily emotions with cocktails!",
@@ -297,7 +301,7 @@
       gone: ["This order can’t be opened", "The link may be cut off, or the order may have been deleted."], over: ["This order is already closed", "Orders take cocktails for one day."],
       offline: ["Couldn’t load the order", "Check your connection and try again in a moment."],
       badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?",
-      rules: "Abuse, harassment and sexual content aren’t allowed. If something is reported, we review it and may remove anything that breaks the rules." },
+      rules: "Abuse, harassment and sexual content aren’t allowed.\nIf something is reported, we review it and may remove anything that breaks the rules." },
     ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
       original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
       to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
@@ -305,7 +309,7 @@
       gone: ["開けないオーダーです", "リンクが途中で切れているか、オーダーが削除された可能性があります。"], over: ["もう終わったオーダーです", "オーダーがカクテルを受け取れるのは一日です。"],
       offline: ["オーダーを読み込めませんでした", "接続を確認して、少ししてからもう一度開いてください。"],
       badText: "ひどい言葉や連絡先、リンクは書けません", badName: "使えない名前です。別の名前を入力してください", full: "このオーダーはこれ以上カクテルを受け取れません", again: "少し待ってから、もう一度お試しください",
-      rules: "悪口・いやがらせ・性的な内容は禁止です。通報があったら確認し、ルールに違反した内容は削除することがあります" },
+      rules: "悪口・いやがらせ・性的な内容は禁止です。\n通報があったら確認し、ルールに違反した内容は削除することがあります" },
     "zh-Hans": { brand: "魔吉多", page: "鸡尾酒点单", title: "{n}\n点了一杯鸡尾酒", hours: "还剩 {h} 小时", minutes: "还剩 {h} 分钟",
       original: "查看原文", translated: "简体中文翻译", pick: "选一杯鸡尾酒", name: "我的名字", say: "给 {n} 的一句话（最多 200 字）", make: "为对方调一杯鸡尾酒", close: "关闭",
       to: "给 {n}", glass: "一杯{c}", mine: "我也在魔吉多点一杯鸡尾酒", newTitle: "第一次用魔吉多？", intro: "用鸡尾酒表达今天的心情",
@@ -313,7 +317,7 @@
       gone: ["无法打开这张点单", "链接可能不完整，或者点单已被删除。"], over: ["这张点单已经结束了", "点单可以在一天内收到鸡尾酒。"],
       offline: ["没能加载点单", "请检查网络，稍后再打开。"],
       badText: "不能写过激的话、联系方式或链接", badName: "这个名字不能用，请换一个", full: "这张点单不能再收鸡尾酒了", again: "请稍后再试一下好吗？",
-      rules: "不允许辱骂、骚扰和色情内容。收到举报后我们会核实，并可能删除违反规则的内容" },
+      rules: "不允许辱骂、骚扰和色情内容。\n收到举报后我们会核实，并可能删除违反规则的内容" },
     "zh-Hant": { brand: "魔吉多", page: "雞尾酒點單", title: "{n}\n點了一杯雞尾酒", hours: "還剩 {h} 小時", minutes: "還剩 {h} 分鐘",
       original: "查看原文", translated: "繁體中文翻譯", pick: "選一杯雞尾酒", name: "我的名字", say: "給 {n} 的一句話（最多 200 字）", make: "為對方調一杯雞尾酒", close: "關閉",
       to: "給 {n}", glass: "一杯{c}", mine: "我也在魔吉多點一杯雞尾酒", newTitle: "第一次用魔吉多？", intro: "用雞尾酒表現出今天的心情",
@@ -321,7 +325,7 @@
       gone: ["無法開啟這張點單", "連結可能不完整，或者點單已被刪除。"], over: ["這張點單已經結束了", "點單可以在一天內收到雞尾酒。"],
       offline: ["無法載入點單", "請檢查網路，稍後再開啟。"],
       badText: "不能寫過激的話、聯絡方式或連結", badName: "這個名字不能用，請換一個", full: "這張點單不能再收雞尾酒了", again: "請稍後再試一次好嗎？",
-      rules: "不允許辱罵、騷擾和色情內容。收到檢舉後我們會查證，並可能刪除違反規則的內容" }
+      rules: "不允許辱罵、騷擾和色情內容。\n收到檢舉後我們會查證，並可能刪除違反規則的內容" }
   };
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), query = new URLSearchParams(location.search);
 
@@ -346,6 +350,11 @@
   document.documentElement.lang = lang;
   document.title = T.page + " | " + T.brand;
   Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = T[el.getAttribute("data-t")]; });
+  // 주의사항은 문장마다 한 줄 — 문장마다 칸을 따로 두어야 줄 길이를 문장별로 고르게 맞출 수 있다
+  Array.prototype.forEach.call(document.querySelectorAll(".rules"), function (el) {
+    el.textContent = "";
+    T.rules.split("\n").forEach(function (line) { var row = document.createElement("span"); row.textContent = line; el.appendChild(row); });
+  });
   $("close").setAttribute("aria-label", T.close);
   $("retry").onclick = function () { location.reload(); };
 
