@@ -42,9 +42,12 @@
   .page { max-width: 480px; margin: 0 auto; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .logo { height: 60px; display: grid; place-items: center; }
   .logo img { height: 18px; display: block; }
-  .top { padding: 14px 16px 22px; text-align: center; }
-  .top small { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-  .top h1 { margin-top: 4px; min-height: 2.8em; font: 500 24px/1.4 var(--title); white-space: pre-line; } /* 두 줄 자리 — 주문서를 받아 오는 동안에도 레일이 제자리에 있다 */
+  .top { padding: 14px 16px 0; text-align: center; }
+  .top h1 { min-height: 2.8em; font: 500 20px/1.4 var(--title); white-space: pre-line; } /* 두 줄 자리 — 주문서를 받아 오는 동안에도 레일이 제자리에 있다 */
+  /* 주문한 사람의 모지또 — 제목 아래에서 레일을 딛고 선다(빅터 2026-12-29 · 앱 주문 줄의 모지또와 같은 자리).
+     그림 판 540×436 에서 보이는 발은 위에서 389 — 판 바닥까지 남는 47(폭의 8.7%)만큼 내려야 발이 레일에 붙는다(앱 LoungeMascotArt.bodyFootCanvasY) */
+  .owner { --w: 150px; position: relative; width: var(--w); aspect-ratio: 540 / 436; margin: 20px auto calc(var(--w) * -0.087); } /* 위 20 = 가장 높은 모자(팝콘)를 쓰고 뛰어도 제목에 닿지 않는다 */
+  .owner img, .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* 레일과 주문서 — 앱 주문 상세와 같은 값(레일 4 · gray4 · 주문서 윗단 2 를 레일이 문다 · 레일 밑 그림자 10, 종이 gray6 · 아래 톱니 4) */
   .drink { fill: var(--drink); }
@@ -73,7 +76,17 @@
   .enter .top { animation: show 0.3s ease-out both; }
   .enter .slip { animation: feed 1450ms linear 250ms both; }
   .enter .form, .enter .about, .enter .foot { animation: show 0.35s ease-out 1750ms both; }
+  /* 모지또는 주문서가 다 나온 순간(250 + 1450)부터 폴짝폴짝 뛴다(빅터 2026-12-29) — 한 번 = 앱(LoungeOrderCallMotion.hop)과 같은 0.4초 · 제 키의 1/5 · 사인 곡선.
+     두 번 뛰고 쉬기를 되풀이한다 */
+  .enter .owner { animation: hop 2400ms 1700ms infinite; }
   @keyframes show { from { opacity: 0; } }
+  @keyframes hop {
+    0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
+    8.33% { transform: translateY(calc(var(--w) * -0.1615)); animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
+    16.67% { transform: translateY(0); animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
+    25% { transform: translateY(calc(var(--w) * -0.1615)); animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
+    33.33%, 100% { transform: translateY(0); }
+  }
   @keyframes feed {
     0% { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.148, 0, 0.852, 1); }
     18.62% { transform: translateY(-80.43%); animation-timing-function: linear; }
@@ -97,6 +110,7 @@
   .btn[aria-disabled="true"] { background: var(--g4); color: #8d8d8d; }
   .btn:active { opacity: 0.8; }
   .form .btn { margin-top: 8px; }
+  .rules { font-size: 12px; line-height: 1.55; color: var(--g2); text-align: center; }
 
   /* 만들어 준 뒤 — 칵테일 선물의 장면과 같은 모양(잔 색 벽 · 모지또 · 잔) */
   .scene { position: relative; margin: 0 16px 20px; aspect-ratio: 806 / 640; border-radius: 20px; overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--w0);
@@ -110,9 +124,9 @@
   .words small { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
   .words h1 { margin-top: 4px; font: 500 24px/1.4 var(--title); white-space: pre-line; }
   .mascot { position: absolute; bottom: -2.5cqw; left: 25.8cqw; width: 30.3cqw; aspect-ratio: 540 / 436; transform: scaleX(-1); }
-  .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .scene > svg { position: absolute; bottom: 0; left: 50cqw; width: 19.6cqw; height: 32cqw; }
   .pad { padding: 0 16px; }
+  @media (max-width: 340px) { .pad .btn { font-size: 14px; } } /* 아주 좁은 폰 — 일본어 '自分もモジットで…'가 버튼 끝까지 찬다 */
 
   .about { margin: 28px 16px 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
   .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
@@ -204,7 +218,7 @@
 <div class="page wait" id="page">
   <div class="logo"><img src="../gift/logo.png" alt="Mojitto" /></div>
   <main id="make">
-    <div class="top"><small data-t="bar"></small><h1 id="title"></h1></div>
+    <div class="top"><h1 id="title"></h1><div class="owner" id="owner" aria-hidden="true"><img src="../invite/mojitto/BASE.png" alt="" /><img src="../invite/mojitto/EYE_BASIC.png" alt="" /><img src="../invite/mojitto/MOUTH_BASIC.png" alt="" /></div></div>
     <div class="rail"></div>
     <div class="feed"><div class="slip">
       <div class="emo" id="emotions"></div>
@@ -217,12 +231,13 @@
       <input class="box" id="name" type="text" autocomplete="nickname" enterkeyhint="next" />
       <textarea class="box" id="say" rows="3"></textarea>
       <button class="btn primary" id="send" type="submit" aria-disabled="true" data-t="make"></button>
+      <p class="rules" data-t="rules"></p>
     </form>
   </main>
   <main id="done" hidden>
     <div class="scene">
       <div class="words"><small id="toWhom"></small><h1 id="oneGlass" tabindex="-1"></h1></div>
-      <div class="mascot" aria-hidden="true"><img src="../invite/mojitto/BASE.png" alt="" /><img src="../invite/mojitto/EYE_BASIC.png" alt="" /><img src="../invite/mojitto/MOUTH_BASIC.png" alt="" /></div>
+      <div class="mascot" id="ownerDone" aria-hidden="true"><img src="../invite/mojitto/BASE.png" alt="" /><img src="../invite/mojitto/EYE_BASIC.png" alt="" /><img src="../invite/mojitto/MOUTH_BASIC.png" alt="" /></div>
       <svg id="doneGlass" viewBox="0 0 71 116" aria-hidden="true"><use /></svg>
     </div>
     <div class="pad"><a class="btn primary" id="mine" data-t="mine" href="https://mojitto.bar/"></a></div>
@@ -259,41 +274,46 @@
   var GOOD = [3, 6, 7, 10, 13, 16, 17, 23, 26];
   var NAME_MAX = 20, TEXT_MAX = 200;
   var TEXT = {
-    ko: { brand: "모지또", page: "칵테일 주문", bar: "모지또 바에서", title: "{n} 님이\n칵테일을 주문했어요", hours: "{h}시간 남음", minutes: "{h}분 남음",
+    ko: { brand: "모지또", page: "칵테일 주문", title: "{n} 님이\n칵테일을 주문했어요", hours: "{h}시간 남음", minutes: "{h}분 남음",
       original: "원문 보기", translated: "한국어 번역", pick: "칵테일 고르기", name: "내 이름", say: "{n}에게 한마디 (최대 200자)", make: "칵테일 만들어 주기", close: "닫기",
-      to: "{n}에게", glass: "{c} 한 잔", mine: "나도 칵테일 주문하기", newTitle: "모지또가 처음이라면", intro: "칵테일로 표현하는 오늘의 기분",
+      to: "{n}에게", glass: "{c} 한 잔", mine: "나도 모지또에서 칵테일 주문하기", newTitle: "모지또가 처음이라면", intro: "칵테일로 표현하는 오늘의 기분",
       privacy: "개인정보처리방침", terms: "이용약관", learn: "모지또 알아보기", retry: "다시 열기",
       gone: ["열 수 없는 주문이에요", "링크가 잘렸거나 주문이 지워졌을 수 있어요."], over: ["이미 끝난 주문이에요", "주문은 하루 동안 칵테일을 받을 수 있어요."],
       offline: ["주문을 불러오지 못했어요", "연결을 확인하고 잠시 뒤 다시 열어 주세요."],
-      badText: "심한 말이나 연락처, 링크는 쓸 수 없어요", badName: "쓸 수 없는 이름이에요. 다른 이름을 적어 주세요", full: "이 주문은 칵테일을 더 받을 수 없어요", again: "잠시 뒤 다시 시도해 줄래요?" },
-    en: { brand: "Mojitto", page: "Cocktail Order", bar: "From the Mojitto bar", title: "{n}\nordered a cocktail", hours: "{h} hours left", hour: "1 hour left", minutes: "{h} min left",
+      badText: "심한 말이나 연락처, 링크는 쓸 수 없어요", badName: "쓸 수 없는 이름이에요. 다른 이름을 적어 주세요", full: "이 주문은 칵테일을 더 받을 수 없어요", again: "잠시 뒤 다시 시도해 줄래요?",
+      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요. 신고가 들어오면 확인해서 규칙을 어긴 내용은 내릴 수 있어요" },
+    en: { brand: "Mojitto", page: "Cocktail Order", title: "{n}\nordered a cocktail", hours: "{h} hours left", hour: "1 hour left", minutes: "{h} min left",
       original: "See original", translated: "English translation", pick: "Pick a cocktail", name: "Your name", say: "A word for {n} (up to 200 characters)", make: "Make a cocktail", close: "Close",
-      to: "For {n}", glass: "A glass of\n{c}", mine: "Order a cocktail too", newTitle: "New to Mojitto?", intro: "Daily emotions with cocktails!",
+      to: "For {n}", glass: "A glass of\n{c}", mine: "Order a cocktail on Mojitto too", newTitle: "New to Mojitto?", intro: "Daily emotions with cocktails!",
       privacy: "Privacy Policy", terms: "Terms of Use", learn: "Learn about Mojitto", retry: "Try again",
       gone: ["This order can’t be opened", "The link may be cut off, or the order may have been deleted."], over: ["This order is already closed", "Orders take cocktails for one day."],
       offline: ["Couldn’t load the order", "Check your connection and try again in a moment."],
-      badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?" },
-    ja: { brand: "モジット", page: "カクテルオーダー", bar: "モジットのバーから", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
+      badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?",
+      rules: "Abuse, harassment and sexual content aren’t allowed. If something is reported, we review it and may remove anything that breaks the rules." },
+    ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
       original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
-      to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
+      to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
       privacy: "個人情報処理方針", terms: "利用規約", learn: "モジットについて", retry: "もう一度開く",
       gone: ["開けないオーダーです", "リンクが途中で切れているか、オーダーが削除された可能性があります。"], over: ["もう終わったオーダーです", "オーダーがカクテルを受け取れるのは一日です。"],
       offline: ["オーダーを読み込めませんでした", "接続を確認して、少ししてからもう一度開いてください。"],
-      badText: "ひどい言葉や連絡先、リンクは書けません", badName: "使えない名前です。別の名前を入力してください", full: "このオーダーはこれ以上カクテルを受け取れません", again: "少し待ってから、もう一度お試しください" },
-    "zh-Hans": { brand: "魔吉多", page: "鸡尾酒点单", bar: "来自魔吉多酒吧", title: "{n}\n点了一杯鸡尾酒", hours: "还剩 {h} 小时", minutes: "还剩 {h} 分钟",
+      badText: "ひどい言葉や連絡先、リンクは書けません", badName: "使えない名前です。別の名前を入力してください", full: "このオーダーはこれ以上カクテルを受け取れません", again: "少し待ってから、もう一度お試しください",
+      rules: "悪口・いやがらせ・性的な内容は禁止です。通報があったら確認し、ルールに違反した内容は削除することがあります" },
+    "zh-Hans": { brand: "魔吉多", page: "鸡尾酒点单", title: "{n}\n点了一杯鸡尾酒", hours: "还剩 {h} 小时", minutes: "还剩 {h} 分钟",
       original: "查看原文", translated: "简体中文翻译", pick: "选一杯鸡尾酒", name: "我的名字", say: "给 {n} 的一句话（最多 200 字）", make: "为对方调一杯鸡尾酒", close: "关闭",
-      to: "给 {n}", glass: "一杯{c}", mine: "我也点一杯鸡尾酒", newTitle: "第一次用魔吉多？", intro: "用鸡尾酒表达今天的心情",
+      to: "给 {n}", glass: "一杯{c}", mine: "我也在魔吉多点一杯鸡尾酒", newTitle: "第一次用魔吉多？", intro: "用鸡尾酒表达今天的心情",
       privacy: "个人信息处理方针", terms: "使用条款", learn: "了解魔吉多", retry: "重新打开",
       gone: ["无法打开这张点单", "链接可能不完整，或者点单已被删除。"], over: ["这张点单已经结束了", "点单可以在一天内收到鸡尾酒。"],
       offline: ["没能加载点单", "请检查网络，稍后再打开。"],
-      badText: "不能写过激的话、联系方式或链接", badName: "这个名字不能用，请换一个", full: "这张点单不能再收鸡尾酒了", again: "请稍后再试一下好吗？" },
-    "zh-Hant": { brand: "魔吉多", page: "雞尾酒點單", bar: "來自魔吉多酒吧", title: "{n}\n點了一杯雞尾酒", hours: "還剩 {h} 小時", minutes: "還剩 {h} 分鐘",
+      badText: "不能写过激的话、联系方式或链接", badName: "这个名字不能用，请换一个", full: "这张点单不能再收鸡尾酒了", again: "请稍后再试一下好吗？",
+      rules: "不允许辱骂、骚扰和色情内容。收到举报后我们会核实，并可能删除违反规则的内容" },
+    "zh-Hant": { brand: "魔吉多", page: "雞尾酒點單", title: "{n}\n點了一杯雞尾酒", hours: "還剩 {h} 小時", minutes: "還剩 {h} 分鐘",
       original: "查看原文", translated: "繁體中文翻譯", pick: "選一杯雞尾酒", name: "我的名字", say: "給 {n} 的一句話（最多 200 字）", make: "為對方調一杯雞尾酒", close: "關閉",
-      to: "給 {n}", glass: "一杯{c}", mine: "我也點一杯雞尾酒", newTitle: "第一次用魔吉多？", intro: "用雞尾酒表現出今天的心情",
+      to: "給 {n}", glass: "一杯{c}", mine: "我也在魔吉多點一杯雞尾酒", newTitle: "第一次用魔吉多？", intro: "用雞尾酒表現出今天的心情",
       privacy: "個人資料處理方針", terms: "使用條款", learn: "認識魔吉多", retry: "重新開啟",
       gone: ["無法開啟這張點單", "連結可能不完整，或者點單已被刪除。"], over: ["這張點單已經結束了", "點單可以在一天內收到雞尾酒。"],
       offline: ["無法載入點單", "請檢查網路，稍後再開啟。"],
-      badText: "不能寫過激的話、聯絡方式或連結", badName: "這個名字不能用，請換一個", full: "這張點單不能再收雞尾酒了", again: "請稍後再試一次好嗎？" }
+      badText: "不能寫過激的話、聯絡方式或連結", badName: "這個名字不能用，請換一個", full: "這張點單不能再收雞尾酒了", again: "請稍後再試一次好嗎？",
+      rules: "不允許辱罵、騷擾和色情內容。收到檢舉後我們會查證，並可能刪除違反規則的內容" }
   };
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), query = new URLSearchParams(location.search);
 
@@ -360,6 +380,34 @@
 
   function nameOf(id) { return (window.__GIFT_COCKTAILS || {})[id]; }
   function paintGlass(svg, one) { svg.querySelector("use").setAttribute("href", "#glass-" + one[1]); svg.style.setProperty("--drink", "#" + one[2]); }
+
+  // ── 주문한 사람의 모지또(레일 위 · 만들어 준 뒤 장면) — 이름은 앱 MascotItem 과 같고 그림은 초대장·선물과 같은 폴더다.
+  //    부위마다 하나. 그림이 없는 이름(이 쪽이 모르는 새 옷)은 벗기고, 눈·입이면 기본 얼굴로 돌린다 → 새 옷이 생겨도 그림만 넣으면 된다 ──
+  function dress(worn) {
+    var bySlot = {}, made = [];
+    (Array.isArray(worn) ? worn : []).slice(0, 8).forEach(function (n) {
+      var m = /^(EYE|MOUTH|HEAD|BODY)_[A-Z0-9]+$/.exec(String(n));
+      if (m && !bySlot[m[1]]) bySlot[m[1]] = m[0];
+    });
+    [$("owner"), $("ownerDone")].forEach(function (box) {
+      box.textContent = "";
+      [["BASE"], [bySlot.EYE || "EYE_BASIC", "EYE_BASIC"], [bySlot.MOUTH || "MOUTH_BASIC", "MOUTH_BASIC"], [bySlot.HEAD], [bySlot.BODY]].forEach(function (layer) {
+        if (!layer[0]) return;
+        var im = document.createElement("img"), src = "../invite/mojitto/" + layer[0] + ".png", tried = 0;
+        im.alt = ""; im.src = src;
+        // 못 받으면 한 번 더 받아 본다(잠깐 끊긴 통신) — 그래도 없으면 모르는 옷이다
+        im.onerror = function () {
+          if (!tried++) return setTimeout(function () { im.src = src; }, 400);
+          im.onerror = null;
+          if (layer[1] && layer[1] !== layer[0]) im.src = "../invite/mojitto/" + layer[1] + ".png"; else im.remove();
+        };
+        box.append(im); made.push(im);
+      });
+    });
+    // 옷이 다 그려질 때까지(길어도 1.5초) — 맨몸으로 섰다가 옷이 툭 생기지 않게
+    var drawn = Promise.all(made.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; }));
+    return Promise.race([drawn, new Promise(function (ok) { setTimeout(ok, 1500); })]);
+  }
 
   // ── 주문서 ──
   function renderTime() {
@@ -500,7 +548,7 @@
   else if (/Android/.test(ua)) $("mine").href = $("play").href;
 
   // ── 열기 — 주문서와 그 언어의 칵테일 이름이 둘 다 와야 한다 ──
-  // 내 맥(localhost)에서만 ?mock=1 로 서버 없이 본다 · ?api= 로 시험 서버를 본다
+  // 내 맥(localhost)에서만 ?mock=1 로 서버 없이 본다(&wear=HEAD_CROWN,BODY_SCARF 로 모지또 옷) · ?api= 로 시험 서버를 본다
   var mock = local && query.get("mock");
   if (local && query.get("api")) API = query.get("api");
   function send(body) {
@@ -510,7 +558,7 @@
   function peek() {
     if (!mock) return call("peekOrder", { token: token, lang: lang }, 12000);
     var now = Date.now();
-    return Promise.resolve({ status: 200, body: { name: query.get("name") || "빅터", emotions: [{ id: 4, count: 5 }, { id: 11, count: 3 }, { id: 5, count: 2 }], orderedAt: now - 1800000, openUntil: now + 84600000,
+    return Promise.resolve({ status: 200, body: { name: query.get("name") || "빅터", garnish: (query.get("wear") || "").split(",").filter(Boolean), emotions: [{ id: 4, count: 5 }, { id: 11, count: 3 }, { id: 5, count: 2 }], orderedAt: now - 1800000, openUntil: now + 84600000,
       text: "면접에서 또 떨어졌어요. 이번엔 될 줄 알았는데 집에 오는 길이 길더라고요.", translation: lang === "ko" ? null : "I didn’t get the job again. I really thought this was the one, and the way home felt long." } });
   }
   if (mock) token = token || "MOCKMOCKMOCKMOCKMOCK";
@@ -527,9 +575,10 @@
     if (got.status !== 200 || !window.__GIFT_COCKTAILS) return gone("offline");
     order = got.body;
     renderOrder(); buildList();
+    var dressed = dress(order.garnish);
     var made = mine().made, one = CATALOG.filter(function (c) { return c[0] === made; })[0];
     if (one) { $("page").classList.remove("wait"); return showDone(one); } // 이미 만들어 준 주문 — 뽑혀 나올 주문서가 없다
-    enter();
+    dressed.then(enter);
   });
   // 주문서는 화면이 앞에 있을 때 뽑혀 나온다 — 다른 탭에서 열렸으면 돌아온 순간에(앱도 화면이 앞에 올 때까지 기다린다)
   function enter() {
