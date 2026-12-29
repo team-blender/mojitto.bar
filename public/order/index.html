@@ -42,11 +42,13 @@
   .page { max-width: 480px; margin: 0 auto; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .logo { height: 60px; display: grid; place-items: center; }
   .logo img { height: 18px; display: block; }
-  .top { padding: 14px 16px 0; text-align: center; }
-  .top h1 { min-height: 2.8em; font: 500 20px/1.4 var(--title); white-space: pre-line; } /* 두 줄 자리 — 주문서를 받아 오는 동안에도 레일이 제자리에 있다 */
-  /* 주문한 사람의 모지또 — 제목 아래에서 레일을 딛고 선다(빅터 2026-12-29 · 앱 주문 줄의 모지또와 같은 자리).
-     그림 판 540×436 에서 보이는 발은 위에서 389 — 판 바닥까지 남는 47(폭의 8.7%)만큼 내려야 발이 레일에 붙는다(앱 LoungeMascotArt.bodyFootCanvasY) */
-  .owner { --w: 150px; position: relative; width: var(--w); aspect-ratio: 540 / 436; margin: 20px auto calc(var(--w) * -0.087); } /* 위 20 = 가장 높은 모자(팝콘)를 쓰고 뛰어도 제목에 닿지 않는다 */
+  /* 제목과 그 아래 레일을 딛고 선 주문한 사람의 모지또(빅터 2026-12-29 · 앱 주문 줄의 모지또와 같은 자리).
+     제목은 **입은 모습의 보이는 꼭대기**에서 16 위에 붙는다(--head = 그 꼭대기가 그림 판 높이에서 차지하는 몫 · 스크립트가 잰다 · 못 재면 0 = 판 꼭대기).
+     맨몸이든 높은 모자든 사이가 같고, 뛰어도(최대 12) 닿지 않는다. 칸 높이는 가장 높은 모자 + 제목 두 줄에 맞춰 두어 레일이 늘 제자리다 */
+  .top { --w: 150px; min-height: calc(86px + var(--w) * 0.7315); padding: 14px 16px 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+  .top h1 { margin-bottom: calc(16px - var(--w) * 0.8074 * var(--head, 0)); font: 500 20px/1.4 var(--title); white-space: pre-line; }
+  /* 그림 판 540×436 · 길이 단위 em = 모지또 폭. 쉬는 자세는 판이 6 내려앉아 있다(앱 MascotView.restDropPx) — 보이는 발(389)이 그때 레일 윗선에 닿게 41(= 436 − 389 − 6)만큼 내린다 */
+  .owner { position: relative; flex: none; font-size: var(--w); width: 1em; aspect-ratio: 540 / 436; margin-bottom: -0.0759em; transform-origin: 49.79% 61.04%; transform: translateY(0.0111em); }
   .owner img, .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* 레일과 주문서 — 앱 주문 상세와 같은 값(레일 4 · gray4 · 주문서 윗단 2 를 레일이 문다 · 레일 밑 그림자 10, 종이 gray6 · 아래 톱니 4) */
@@ -76,16 +78,22 @@
   .enter .top { animation: show 0.3s ease-out both; }
   .enter .slip { animation: feed 1450ms linear 250ms both; }
   .enter .form, .enter .about, .enter .foot { animation: show 0.35s ease-out 1750ms both; }
-  /* 모지또는 주문서가 다 나온 순간(250 + 1450)부터 폴짝폴짝 뛴다(빅터 2026-12-29) — 한 번 = 앱(LoungeOrderCallMotion.hop)과 같은 0.4초 · 제 키의 1/5 · 사인 곡선.
-     두 번 뛰고 쉬기를 되풀이한다 */
-  .enter .owner { animation: hop 2400ms 1700ms infinite; }
+  /* 모지또는 주문서가 다 나온 순간(250 + 1450)부터 뛴다 — **감정 입력 화면의 모지또와 같은 움직임**(빅터 2026-12-29 '감정 입력 화면에서 뛰는 애니메이션으로').
+     앱 MascotView 의 실측 표(원본 움직이는 그림을 잰 것 · 30fps)를 그대로 옮겼다: 뛰어올라 잠깐 머물고 → 내려와 좌우로 기우뚱 → 내려앉아 쉰다 · 4.017초마다.
+     🚨 값을 손으로 고치지 말 것 — 앱 표가 바뀌면 표에서 다시 뽑는다(축 = 무게중심 49.79% 61.04% · 순서 = 늘림 → 돌림 → 옮김) */
+  .enter .owner { animation: jump 4017ms linear 1700ms infinite; }
   @keyframes show { from { opacity: 0; } }
-  @keyframes hop {
-    0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
-    8.33% { transform: translateY(calc(var(--w) * -0.1615)); animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
-    16.67% { transform: translateY(0); animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
-    25% { transform: translateY(calc(var(--w) * -0.1615)); animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
-    33.33%, 100% { transform: translateY(0); }
+  @keyframes jump {
+    0% { transform: translate(0em, 0em) rotate(0deg) scaleX(1); } 0.83% { transform: translate(0em, -0.0016em) rotate(0deg) scaleX(1); } 1.66% { transform: translate(0em, -0.0056em) rotate(0deg) scaleX(1); }
+    2.49% { transform: translate(0em, -0.0113em) rotate(0deg) scaleX(1); } 3.32% { transform: translate(0em, -0.0183em) rotate(0deg) scaleX(1); } 4.15% { transform: translate(0em, -0.0263em) rotate(0deg) scaleX(1); }
+    4.98% { transform: translate(0em, -0.0349em) rotate(0deg) scaleX(1); } 5.81% { transform: translate(0em, -0.0441em) rotate(0.15deg) scaleX(0.9917); } 6.64% { transform: translate(0em, -0.0535em) rotate(0.51deg) scaleX(0.975); }
+    7.47% { transform: translate(0.0001em, -0.0627em) rotate(0.97deg) scaleX(0.9583); } 8.3% { transform: translate(0.0001em, -0.0667em) rotate(1.26deg) scaleX(0.95); } 11.62% { transform: translate(0.0001em, -0.0667em) rotate(1.26deg) scaleX(0.95); }
+    12.45% { transform: translate(0.0001em, -0.0667em) rotate(1.01deg) scaleX(0.9572); } 13.28% { transform: translate(0em, -0.05em) rotate(0.79deg) scaleX(0.9643); } 14.11% { transform: translate(0em, -0.0333em) rotate(0.6deg) scaleX(0.9714); }
+    14.94% { transform: translate(0em, -0.0167em) rotate(0.42deg) scaleX(0.9786); } 15.77% { transform: translate(0em, 0em) rotate(0.27deg) scaleX(0.9857); } 16.6% { transform: translate(0.0021em, 0em) rotate(-1.21deg) scaleX(0.9931); }
+    17.43% { transform: translate(0.0042em, 0em) rotate(-2.67deg) scaleX(1.0003); } 18.26% { transform: translate(0.0063em, -0.0001em) rotate(-4deg) scaleX(1.0003); } 19.09% { transform: translate(0.0084em, -0.0003em) rotate(-5.34deg) scaleX(1); }
+    19.92% { transform: translate(0.0076em, -0.0002em) rotate(-4.86deg) scaleX(1.0001); } 20.75% { transform: translate(0.004em, 0em) rotate(-2.57deg) scaleX(1.0003); } 21.57% { transform: translate(0.0004em, 0em) rotate(-0.29deg) scaleX(1.0001); }
+    22.4% { transform: translate(-0.0031em, -0.0001em) rotate(2deg) scaleX(0.9994); } 23.23% { transform: translate(-0.0022em, 0.0031em) rotate(1.43deg) scaleX(0.9996); } 24.06% { transform: translate(-0.0014em, 0.0063em) rotate(0.86deg) scaleX(0.9998); }
+    24.89% { transform: translate(-0.0004em, 0.0095em) rotate(0.29deg) scaleX(0.9999); } 25.72% { transform: translate(0em, 0.0111em) rotate(0deg) scaleX(1); } 100% { transform: translate(0em, 0.0111em) rotate(0deg) scaleX(1); }
   }
   @keyframes feed {
     0% { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.148, 0, 0.852, 1); }
@@ -404,9 +412,22 @@
         box.append(im); made.push(im);
       });
     });
-    // 옷이 다 그려질 때까지(길어도 1.5초) — 맨몸으로 섰다가 옷이 툭 생기지 않게
-    var drawn = Promise.all(made.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; }));
+    // 옷이 다 그려질 때까지(길어도 1.5초) — 맨몸으로 섰다가 옷이 툭 생기지 않게. 다 그려졌으면 제목을 그 꼭대기 위에 붙인다
+    var drawn = Promise.all(made.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; })).then(function () {
+      $("title").style.setProperty("--head", headOf($("owner").children));
+    });
     return Promise.race([drawn, new Promise(function (ok) { setTimeout(ok, 1500); })]);
+  }
+  // 입은 모습의 보이는 꼭대기 — 그림 판 높이에 대한 몫(맨몸 0.36 · 높은 모자 0.04). 쉬는 자세로 내려앉은 6 을 더한다. 못 재면 0(판 꼭대기 — 제목이 가장 멀다)
+  function headOf(layers) {
+    try {
+      var W = 135, H = 109, c = document.createElement("canvas"), g;
+      c.width = W; c.height = H; g = c.getContext("2d", { willReadFrequently: true });
+      Array.prototype.forEach.call(layers, function (im) { if (im.naturalWidth) g.drawImage(im, 0, 0, W, H); });
+      var px = g.getImageData(0, 0, W, H).data;
+      for (var i = 3; i < px.length; i += 4) if (px[i] > 16) return (Math.floor(i / 4 / W) * 4 + 6) / 436;
+    } catch (e) {}
+    return 0;
   }
 
   // ── 주문서 ──
