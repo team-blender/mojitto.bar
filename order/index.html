@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>칵테일 주문 | 모지또</title>
+<meta name="description" content="친구가 모지또에서 칵테일을 주문했어요. 눌러서 칵테일을 만들어 주세요." />
+<!-- 주문서는 사람마다 다른 주소라 검색에 올리지 않는다 -->
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#121212" />
+<meta name="color-scheme" content="dark" />
+<!-- 이 주소를 바로 공유했을 때의 기본 카드 — 이름·모지또가 든 카드는 order.mojitto.bar/o/… 가 만든다 -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="모지또" />
+<meta property="og:title" content="칵테일 주문이 도착했어요" />
+<meta property="og:description" content="눌러서 칵테일을 만들어 주세요" />
+<meta property="og:image" content="https://mojitto.bar/order/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.png" />
+<!-- 주문서 링크(빅터 2026-12-27) — 모지또를 쓰지 않는 사람이 주문서를 보고 칵테일을 만들어 준다. 서버 = lounge/order_links.py(SCHEMA 부록 B-26).
+     토큰은 주소의 '#' 뒤에만 있어 웹 서버로 가지 않는다. 쓴 이름과 한마디는 '만들어 주기'를 누를 때만 우리 서버로 간다. -->
+<style>
+  @font-face { font-family: "MojittoStylish"; src: url("../gift/fonts/gmarket-medium.otf") format("opentype"); font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --g1: #b9b9b9; --g2: #7a7a7a; --g4: #363636; --g6: #262626; --g7: #1e1e1e; --g8: #121212;
+    --font: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --title: "MojittoStylish", var(--font);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; -webkit-tap-highlight-color: transparent; }
+  ::-webkit-scrollbar { display: none; }
+  [hidden] { display: none !important; }
+  html, body { background: var(--g8); }
+  body { color: #fff; font: 16px/1.5 var(--font); word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+  html:lang(ja) body, html:lang(zh-Hans) body, html:lang(zh-Hant) body { word-break: normal; line-break: strict; }
+  body.picking { overflow: hidden; }
+  button, input, textarea { font: inherit; color: inherit; border: 0; background: none; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .page { max-width: 480px; margin: 0 auto; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .logo { height: 60px; display: grid; place-items: center; }
+  .logo img { height: 18px; display: block; }
+  /* 제목과 그 아래 레일을 딛고 선 주문한 사람의 모지또(빅터 2026-12-29 · 앱 주문 줄의 모지또와 같은 자리).
+     제목은 **입은 모습의 보이는 꼭대기**에서 16 위에 붙는다(--head = 그 꼭대기가 그림 판 높이에서 차지하는 몫 · 스크립트가 잰다 · 못 재면 0 = 판 꼭대기).
+     맨몸이든 높은 모자든 사이가 같고, 뛰어도(최대 12) 닿지 않는다. 칸 높이는 가장 높은 모자 + 제목 두 줄에 맞춰 두어 레일이 늘 제자리다 */
+  .top { --w: 150px; min-height: calc(86px + var(--w) * 0.7315); padding: 14px 16px 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+  .top h1 { margin-bottom: calc(16px - var(--w) * 0.8074 * var(--head, 0)); font: 500 20px/1.4 var(--title); white-space: pre-line; }
+  /* 그림 판 540×436 · 길이 단위 em = 모지또 폭. 쉬는 자세는 판이 6 내려앉아 있다(앱 MascotView.restDropPx) — 보이는 발(389)이 그때 레일 윗선에 닿게 41(= 436 − 389 − 6)만큼 내린다 */
+  .owner { position: relative; flex: none; font-size: var(--w); width: 1em; aspect-ratio: 540 / 436; margin-bottom: -0.0759em; transform-origin: 49.79% 61.04%; transform: translateY(0.0111em); }
+  .owner img, .mascot img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* 레일과 주문서 — 앱 주문 상세와 같은 값(레일 4 · gray4 · 주문서 윗단 2 를 레일이 문다 · 레일 밑 그림자 10, 종이 gray6 · 아래 톱니 4) */
+  .drink { fill: var(--drink); }
+  .box:focus-visible { outline: 1px solid var(--g2); outline-offset: 0; }
+  .rail { position: relative; z-index: 1; height: 4px; background: var(--g4); }
+  /* 🚨 그림자를 더 진하게 하지 않는다 — 주문서 윗단이 바탕보다 어두워지면 레일과 틈이 벌어져 보인다(앱 OrderRail) */
+  .rail::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; background: linear-gradient(rgba(0, 0, 0, 0.1), transparent); pointer-events: none; }
+  .feed { margin-top: -2px; overflow: hidden; } /* 레일 위로 올라간 종이는 안 보인다 */
+  .slip { margin: 0 16px; padding: 20px 0 24px; background: var(--g6);
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 3.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 8px 4px repeat-x;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 3.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 8px 4px repeat-x; }
+  .emo { display: flex; gap: 16px; padding: 0 16px; overflow-x: auto; font-size: 12px; color: var(--g1); }
+  .emo span { flex: none; display: flex; align-items: center; }
+  .emo img { width: 24px; height: 24px; margin-right: 6px; }
+  .emo i { margin-left: 4px; font-style: normal; color: var(--g2); }
+  .text { padding: 14px 16px 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
+  .swap { display: block; padding: 10px 16px 0; font-size: 12px; color: var(--g1); text-decoration: underline; text-underline-offset: 3px; }
+  .time { padding: 16px 16px 0; font-size: 12px; color: var(--g2); }
+
+  /* 들어올 때 — 주문서가 레일 밑에서 영수증처럼 뽑혀 내려온다(빅터 2026-12-29 '접속 시 레일이 있고 주문서 영수증처럼 내려오는 모션').
+     앱(LoungeOrderCallMotion)과 같은 박자: 250ms 뒤 짧게(0~270) · 조금(345~690) · 길게(770~1450) 세 번.
+     🚨 나오는 동안은 늘 같은 속도다(처음·끝 40ms 만 부드럽게) — 확 나왔다 느려지기를 되풀이하면 툭툭 끊겨 보인다.
+     wait = 주문서를 받아 오는 중이거나 화면이 뒤에 있다(로고와 레일만) · enter = 뽑혀 나온다. 다 나오면 아래 칸들이 뜬다 */
+  .wait .top, .wait .form, .wait .about, .wait .foot { visibility: hidden; }
+  .wait .slip { transform: translateY(-100%); }
+  .enter .top { animation: show 0.3s ease-out both; }
+  .enter .slip { animation: feed 1450ms linear 250ms both; }
+  .enter .form, .enter .about, .enter .foot { animation: show 0.35s ease-out 1750ms both; }
+  /* 모지또는 주문서가 다 나온 순간(250 + 1450)부터 뛴다 — **감정 입력 화면의 모지또와 같은 움직임**(빅터 2026-12-29 '감정 입력 화면에서 뛰는 애니메이션으로').
+     앱 MascotView 의 실측 표(원본 움직이는 그림을 잰 것 · 30fps)를 그대로 옮겼다: 뛰어올라 잠깐 머물고 → 내려와 좌우로 기우뚱 → 내려앉아 쉰다 · 4.017초마다.
+     🚨 값을 손으로 고치지 말 것 — 앱 표가 바뀌면 표에서 다시 뽑는다(축 = 무게중심 49.79% 61.04% · 순서 = 늘림 → 돌림 → 옮김) */
+  .enter .owner { animation: jump 4017ms linear 1700ms infinite; }
+  @keyframes show { from { opacity: 0; } }
+  @keyframes jump {
+    0% { transform: translate(0em, 0em) rotate(0deg) scaleX(1); } 0.83% { transform: translate(0em, -0.0016em) rotate(0deg) scaleX(1); } 1.66% { transform: translate(0em, -0.0056em) rotate(0deg) scaleX(1); }
+    2.49% { transform: translate(0em, -0.0113em) rotate(0deg) scaleX(1); } 3.32% { transform: translate(0em, -0.0183em) rotate(0deg) scaleX(1); } 4.15% { transform: translate(0em, -0.0263em) rotate(0deg) scaleX(1); }
+    4.98% { transform: translate(0em, -0.0349em) rotate(0deg) scaleX(1); } 5.81% { transform: translate(0em, -0.0441em) rotate(0.15deg) scaleX(0.9917); } 6.64% { transform: translate(0em, -0.0535em) rotate(0.51deg) scaleX(0.975); }
+    7.47% { transform: translate(0.0001em, -0.0627em) rotate(0.97deg) scaleX(0.9583); } 8.3% { transform: translate(0.0001em, -0.0667em) rotate(1.26deg) scaleX(0.95); } 11.62% { transform: translate(0.0001em, -0.0667em) rotate(1.26deg) scaleX(0.95); }
+    12.45% { transform: translate(0.0001em, -0.0667em) rotate(1.01deg) scaleX(0.9572); } 13.28% { transform: translate(0em, -0.05em) rotate(0.79deg) scaleX(0.9643); } 14.11% { transform: translate(0em, -0.0333em) rotate(0.6deg) scaleX(0.9714); }
+    14.94% { transform: translate(0em, -0.0167em) rotate(0.42deg) scaleX(0.9786); } 15.77% { transform: translate(0em, 0em) rotate(0.27deg) scaleX(0.9857); } 16.6% { transform: translate(0.0021em, 0em) rotate(-1.21deg) scaleX(0.9931); }
+    17.43% { transform: translate(0.0042em, 0em) rotate(-2.67deg) scaleX(1.0003); } 18.26% { transform: translate(0.0063em, -0.0001em) rotate(-4deg) scaleX(1.0003); } 19.09% { transform: translate(0.0084em, -0.0003em) rotate(-5.34deg) scaleX(1); }
+    19.92% { transform: translate(0.0076em, -0.0002em) rotate(-4.86deg) scaleX(1.0001); } 20.75% { transform: translate(0.004em, 0em) rotate(-2.57deg) scaleX(1.0003); } 21.57% { transform: translate(0.0004em, 0em) rotate(-0.29deg) scaleX(1.0001); }
+    22.4% { transform: translate(-0.0031em, -0.0001em) rotate(2deg) scaleX(0.9994); } 23.23% { transform: translate(-0.0022em, 0.0031em) rotate(1.43deg) scaleX(0.9996); } 24.06% { transform: translate(-0.0014em, 0.0063em) rotate(0.86deg) scaleX(0.9998); }
+    24.89% { transform: translate(-0.0004em, 0.0095em) rotate(0.29deg) scaleX(0.9999); } 25.72% { transform: translate(0em, 0.0111em) rotate(0deg) scaleX(1); } 100% { transform: translate(0em, 0.0111em) rotate(0deg) scaleX(1); }
+  }
+  @keyframes feed {
+    0% { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.148, 0, 0.852, 1); }
+    18.62% { transform: translateY(-80.43%); animation-timing-function: linear; }
+    23.79% { transform: translateY(-80.43%); animation-timing-function: cubic-bezier(0.116, 0, 0.884, 1); }
+    47.59% { transform: translateY(-54.47%); animation-timing-function: linear; }
+    53.1% { transform: translateY(-54.47%); animation-timing-function: cubic-bezier(0.059, 0, 0.941, 1); }
+    100% { transform: translateY(0); }
+  }
+
+  .form { padding: 20px 16px 0; display: grid; gap: 12px; }
+  .box { width: 100%; border-radius: 10px; background: var(--g6); }
+  .row { height: 54px; padding: 0 16px; display: flex; align-items: center; text-align: left; }
+  .row span { flex: 1; }
+  .row.on span { font-family: var(--title); }
+  .row svg { width: 22px; height: 36px; }
+  input.box { height: 54px; padding: 0 16px; }
+  textarea.box { min-height: 96px; padding: 14px 16px; resize: none; line-height: 1.5; display: block; }
+  .box::placeholder { color: var(--g2); opacity: 1; }
+  .btn { width: 100%; height: 54px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none; color: #fff; background: #1c1c1c; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .btn.primary { background: #fff; color: #111; border: 0; }
+  .btn[aria-disabled="true"] { background: var(--g4); color: #8d8d8d; }
+  .btn:active { opacity: 0.8; }
+  .form .btn { margin-top: 8px; }
+  /* 주의사항 — **문장마다 한 줄**(빅터 2026-12-29 '줄나뉨 잘해줘' · 글의 줄바꿈 = 문장 끝 · 스크립트가 문장마다 칸을 따로 만든다).
+     한 줄에 다 안 들어가는 문장은 낱말 사이·쉼표 뒤에서만 끊고(낱말 중간에서 끊지 않는다) 줄 길이를 고르게 맞춘다 — 낱말·글자 하나만 아래로 떨어지지 않게.
+     끊을 자리가 하나도 없이 넘칠 때만 아무 데서나 끊는다(아주 좁은 화면의 안전장치) */
+  .rules { font-size: 12px; line-height: 1.55; color: var(--g2); text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  .rules span { display: block; text-wrap: balance; }
+
+  /* 만들어 준 뒤 — 칵테일 선물의 장면과 같은 모양(잔 색 벽 · 모지또 · 잔) */
+  .scene { position: relative; margin: 0 16px 20px; aspect-ratio: 806 / 640; border-radius: 20px; overflow: hidden; isolation: isolate; container-type: inline-size; background: var(--w0);
+    -webkit-clip-path: inset(0 round 20px); clip-path: inset(0 round 20px); }
+  .scene::before { content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(28px);
+    background: radial-gradient(42% 30% at 30% 22%, var(--w1), transparent 72%), radial-gradient(50% 40% at 78% 45%, var(--w2), transparent 70%),
+      radial-gradient(45% 35% at 22% 62%, var(--w3), transparent 70%), radial-gradient(70% 40% at 60% 95%, var(--w4), transparent 70%), var(--w0); }
+  .scene::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .words { position: absolute; left: 16px; right: 16px; top: calc((100% - 32cqw) / 2); transform: translateY(-50%); text-align: center; }
+  .words small { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+  .words h1 { margin-top: 4px; font: 500 24px/1.4 var(--title); white-space: pre-line; }
+  .mascot { position: absolute; bottom: -2.5cqw; left: 25.8cqw; width: 30.3cqw; aspect-ratio: 540 / 436; transform: scaleX(-1); }
+  .scene > svg { position: absolute; bottom: 0; left: 50cqw; width: 19.6cqw; height: 32cqw; }
+  .pad { padding: 0 16px; }
+  @media (max-width: 340px) { .pad .btn { font-size: 14px; } } /* 아주 좁은 폰 — 일본어 '自分もモジットで…'가 버튼 끝까지 찬다 */
+
+  .about { margin: 28px 16px 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
+  .about h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .about p { font-size: 15px; color: rgba(255, 255, 255, 0.68); }
+  .stores { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .foot { padding-top: 28px; text-align: center; font-size: 12px; color: rgba(185, 185, 185, 0.5); }
+  .foot a { color: inherit; }
+
+  /* 칵테일 고르기 시트 */
+  .dim { position: fixed; inset: 0; z-index: 2; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; max-width: 480px; margin: 0 auto; height: 88vh; height: 88dvh; display: flex; flex-direction: column; background: var(--g7); border-radius: 30px 30px 0 0; overflow: hidden;
+    transform: translateY(102%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.32s; }
+  .picking .dim { opacity: 1; pointer-events: auto; }
+  .picking .sheet { transform: none; visibility: visible; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .sheet h2 { padding: 26px 60px 14px 26px; font-size: 20px; line-height: 1.3; }
+  .x { position: absolute; right: 16px; top: 14px; width: 46px; height: 46px; display: grid; place-items: center; }
+  .x svg { width: 26px; height: 26px; }
+  .list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .pick { width: 100%; margin-bottom: 10px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: var(--g6); text-align: left; }
+  .pick[aria-pressed="true"] { border-color: #fff; }
+  .pick svg { flex: none; width: 36px; height: 59px; }
+  .pick b { display: block; font: 500 16px/1.4 var(--title); }
+  .pick span span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--g1); }
+
+  .toast { position: fixed; left: 16px; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 5; max-width: 448px; margin: 0 auto; padding: 14px 16px; border-radius: 10px; background: #fff; color: #111; font-size: 14px; text-align: center; }
+  .gone { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 24px; text-align: center; }
+  .gone img { height: 20px; margin-bottom: 18px; }
+  .gone h1 { font: 500 22px/1.4 var(--title); }
+  .gone p { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
+  .gone button { margin-top: 14px; min-width: 160px; height: 48px; padding: 0 22px; border-radius: 12px; background: #fff; color: #111; font-size: 15px; font-weight: 600; }
+  .gone a { margin-top: 12px; color: #fff; font-size: 14px; }
+  /* 움직임을 줄인 기기 — 주문서는 처음부터 다 나와 있다 */
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="glass-a" viewBox="0 0 71 116">
+          <path class="drink" d="M24.18 89.39l1 1c2.34 2.33 4.93 2.55 8.22 2.55 3.28 0 6.76-1.22 9.1-3.55 9.98-9.96 2.77-29.84 2.77-29.84-1.28-3.89-1.57-11.23-1.57-11.23-0.4-6.36 0.73-15.56 2.07-19.89 0.46-1.48 1.15-2.99-0.39-2.99l-23.36 0.01c-1.54 0-1.58 1.5-1.12 2.99 1.34 4.33 2.47 13.53 2.07 19.9 0 0-0.28 7.34-1.57 11.23 0 0-7.22 19.88 2.77 29.84"/>
+          <path fill="#fff" fill-rule="evenodd" d="M25.18 88.39c-9.98-9.96-2.77-28.84-2.77-28.84 1.28-3.89 1.57-11.23 1.57-11.23 0.4-6.36-0.73-14.56-2.07-18.89-0.46-1.48-0.42-2.99 1.12-2.99h21.36c1.54 0 0.85 1.5 0.39 2.99-1.35 4.33-2.47 12.53-2.07 18.9 0 0 0.28 7.34 1.57 11.23 0 0 7.22 18.88-2.77 28.84-2.34 2.33-4.82 3.55-8.1 3.55-3.28 0-5.88-1.22-8.22-3.55m12.47 20.97a2.58 2.58 0 0 1-2.02-2.53v-8.56c0-1.38 0.87-2.61 2.18-3.02 2.05-0.65 3.95-1.75 5.5-3.3 11.2-11.18 4.3-32.36 4.3-32.36-1.44-4.36-1.76-12.6-1.76-12.6-0.45-7.14 2.01-16.34 3.52-21.2 0.52-1.66-0.72-3.35-2.45-3.35H19.87c-1.73 0-2.97 1.68-2.45 3.35 1.51 4.86 3.97 14.06 3.52 21.2 0 0-0.32 8.24-1.76 12.6 0 0-6.9 21.18 4.3 32.36a13.48 13.48 0 0 0 5.36 3.26c1.29 0.42 2.15 1.64 2.15 3.01v8.62c0 1.21-0.82 2.25-1.99 2.52l-11.53 2.66c-0.85 0.2-1.55 0.9-1.62 1.78-0.09 1.16 0.81 2.13 1.93 2.13h31.73c1.14 0 2.04-0.98 1.94-2.15-0.08-0.89-0.79-1.59-1.65-1.78z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.17 25.99c-0.87-0.77-4.38-4.29-2.19-9.84 0.15-0.37 0.69-0.33 0.77 0.07 0.39 2.05 1.49 5.99 4.39 8.08 0.25 0.18 0.2 0.57-0.09 0.69l-2.47 1.05a0.39 0.39 0 0 1-0.41-0.06"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.98 22.74c-0.14-1.14-0.46-5.61 2.14-8.95 0.25-0.32 0.76-0.09 0.7 0.31-0.29 2.13-0.66 6.35 0.45 9.06a0.4 0.4 0 0 1-0.46 0.54l-2.53-0.62a0.4 0.4 0 0 1-0.3-0.34m11.45 0.97l3.11-11.39c0.14-0.51 0.64-0.83 1.16-0.74 1.69 0.32 5.35 1.35 8.04 4.37a2.22 2.22 0 0 1-0.04 2.98l-7.27 10.02z"/>
+        </symbol>
+<symbol id="glass-b" viewBox="0 0 71 116">
+          <path class="drink" d="M49.01,103.49 L51.27,41.82a3.71,3.71 0,0 0,-3.71 -3.85h-27.13a3.71,3.71 0,0 0,-3.71 3.82l1.81,61.67a3.85,3.85 0,0 0,3.84 3.73h22.8a3.85,3.85 0,0 0,3.84 -3.7"/>
+          <path fill="#fff" fill-rule="evenodd" d="M48.01,102.49a3.85,3.85 0,0 1,-3.84 3.7L23.37,106.19a3.85,3.85 0,0 1,-3.84 -3.73l-1.81,-59.67a3.71,3.71 0,0 1,3.71 -3.82h25.13a3.71,3.71 0,0 1,3.71 3.85zM48.96,34.43L19.03,34.43a4.42,4.42 0,0 0,-4.42 4.55l2.16,72.5a4.58,4.58 0,0 0,4.58 4.44L46.11,115.93a4.58,4.58 0,0 0,4.58 -4.41l2.69,-72.5a4.42,4.42 0,0 0,-4.42 -4.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m34.34,101.45 l6.95,-81.5"/>
+          <path fill="#fff" fill-rule="evenodd" d="M28.21,41.79c1.02,-2.1 1.6,-4.64 1.47,-6.97 -0.15,-2.59 -1.58,-4.81 -3.82,-6.08 -2.3,-1.29 -5.7,-1.84 -8.22,-0.96 -0.26,0.09 -0.51,0.2 -0.75,0.34 -0.68,0.39 0.05,2.33 0.25,2.88 0.56,1.56 1.45,2.98 2.5,4.25 0.99,1.2 2.14,2.27 3.36,3.23 0.45,0.35 5.14,3.48 5.22,3.32"/>
+          <path fill="#fff" fill-rule="evenodd" d="M35.83,27.52c0.32,0.04 0.57,0.21 0.67,0.6 0.31,1.25 0.24,2.57 0.14,3.84 -0.18,2.46 -1.02,5.06 -3.14,6.52 -0.78,0.54 -1.67,0.88 -2.6,1.06 -0.21,0.04 -1.88,0.38 -1.96,0.23 -0.88,-1.76 -1.19,-3.99 -0.76,-5.91 0.34,-1.55 1.22,-2.91 2.43,-3.93 0.8,-0.67 1.72,-1.19 2.68,-1.61 0.57,-0.24 1.77,-0.89 2.54,-0.8"/>
+        </symbol>
+<symbol id="glass-c" viewBox="0 0 71 116">
+          <path class="drink" d="M57.78,45.88c1.78,-1.81 0.52,-4.89 -2,-4.9l-42.33,-0.07c-2.52,-0 -3.78,3.09 -2,4.89l20.57,27.75a3.32,3.32 0,0 0,5.35 -0.01z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.45,46.9 L37.1,72.23a2.95,2.95 0,0 1,-4.82 0.01L13.78,46.83c-1.6,-1.65 -0.47,-4.48 1.8,-4.48l38.07,0.06c2.27,0 3.4,2.83 1.8,4.48m4.17,-9.79 l-50.15,-0.03c-2.83,-0 -4.25,3.53 -2.25,5.59l22.59,30.6a12.27,12.27 0,0 1,2.38 7.28v26.01c0,1.23 -0.82,2.29 -1.98,2.57l-11.66,2.75c-0.88,0.21 -1.51,1.02 -1.51,1.95 0,1.11 0.87,2 1.94,2h31.61c0.99,0 1.92,-0.7 2.07,-1.71 0.15,-1.07 -0.53,-2.05 -1.52,-2.27l-12.3,-2.73c-1.18,-0.26 -2.02,-1.33 -2.02,-2.58v-25.64c0,-2.62 0.83,-5.16 2.36,-7.24l22.69,-30.96c2,-2.06 0.59,-5.59 -2.24,-5.59"/>
+          <path fill="none" stroke="#fff" stroke-width="2.16" stroke-linecap="round" d="m36.08,63.9 l21.65,-36.65"/>
+          <path fill="#fff" fill-rule="evenodd" d="M27.41,35.54c0,2.85 -2.24,5.16 -5.01,5.16 -2.77,0 -5.01,-2.31 -5.01,-5.16 0,-2.85 2.24,-5.16 5.01,-5.16 2.77,0 5.01,2.31 5.01,5.16"/>
+        </symbol>
+<symbol id="glass-d" viewBox="0 0 71 116">
+          <path class="drink" d="M34.84,78.66c1.97,0 4.5,-0.43 6.25,-1.34 4.08,-2.12 7.32,-5.37 9.48,-7.99 2.65,-3.21 4.18,-7.98 4.2,-12.15 0.05,-9.77 -4.19,-22.65 -6.12,-28.01 -0.55,-1.51 -2.55,-2.52 -4.16,-2.52L24.48,26.66a3.8,3.8 0,0 0,-3.58 2.51c-1.93,5.36 -6.17,18.24 -6.13,28.02 0.02,4.13 1.52,8.88 4.14,12.07 2.17,2.63 5.43,5.92 9.55,8.06 1.75,0.91 4.41,1.34 6.38,1.34"/>
+          <path fill="#fff" fill-rule="evenodd" d="M34.84,77.45c-1.86,0 -4.37,-0.41 -6.01,-1.28 -3.88,-2.04 -6.96,-5.18 -9,-7.69 -2.47,-3.04 -3.88,-7.57 -3.9,-11.51 -0.04,-9.32 3.95,-21.61 5.78,-26.72a3.58,3.58 0,0 1,3.37 -2.39h18.87c1.52,0 3.41,0.96 3.92,2.4 1.82,5.11 5.81,17.39 5.77,26.71 -0.02,3.97 -1.46,8.52 -3.96,11.58 -2.04,2.5 -5.1,5.6 -8.94,7.62 -1.65,0.87 -4.04,1.27 -5.89,1.27m2.78,3.61c6.18,-2.03 11.02,-6.78 14.02,-10.44 2.95,-3.61 4.66,-8.14 4.69,-12.82 0.05,-10.97 -4.64,-25.41 -6.79,-31.43a4.23,4.23 0,0 0,-3.98 -2.83H24.12a4.23,4.23 0,0 0,-3.98 2.83c-2.15,6.03 -6.84,20.47 -6.79,31.43 0.02,4.67 1.72,9.19 4.66,12.79 3,3.67 7.85,8.43 14.04,10.47l0.36,0.13v25.69a2.58,2.58 0,0 1,-1.99 2.52l-11.53,2.66c-0.85,0.2 -1.55,0.9 -1.62,1.78a1.95,1.95 0,0 0,1.93 2.12H50.94a1.96,1.96 0,0 0,1.94 -2.14c-0.08,-0.89 -0.79,-1.59 -1.65,-1.78l-12.17,-2.64a2.58,2.58 0,0 1,-2.02 -2.53V81.24z"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.56,24.66c0.94,-4.94 -2.15,-9.7 -6.92,-10.63 -4.76,-0.93 -9.38,2.33 -10.32,7.28l-0.44,2.3 8.62,1.68 7.2,1.4a1.44,1.44 0,0 0,1.69 -1.16z"/>
+        </symbol>
+<symbol id="glass-e" viewBox="0 0 71 116">
+          <path class="drink" d="M56.78,103.32 L57.04,62.16c0.08,-2.18 -1.61,-4 -3.71,-4h-36.13c-2.09,0 -3.77,1.8 -3.71,3.97l-0.19,41.16c0.06,2.16 1.76,3.87 3.84,3.87h35.79c2.07,0 3.77,-1.7 3.84,-3.84"/>
+          <path fill="#fff" fill-rule="evenodd" d="M55.47,102.28c-0.08,2.14 -1.77,3.84 -3.84,3.84L18.83,106.12c-2.08,0 -3.78,-1.72 -3.84,-3.87l0.19,-39.16c-0.06,-2.17 1.62,-3.97 3.71,-3.97h33.13c2.11,0 3.79,1.81 3.71,4zM15.49,54.36a4.42,4.42 0,0 0,-4.42 4.55c0.05,1.66 0.1,19.16 0.16,52.5a4.58,4.58 0,0 0,4.58 4.44h38.77a4.58,4.58 0,0 0,4.58 -4.41l0.69,-52.5a4.42,4.42 0,0 0,-4.42 -4.59z"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="m37.11,99.42 l6.16,-57.87"/>
+          <path fill="#fff" fill-rule="evenodd" d="M44.99,72.76c-0.29,3.3 -2.75,5.78 -5.5,5.54 -2.75,-0.24 -4.75,-3.11 -4.46,-6.41 0.29,-3.3 2.75,-5.78 5.51,-5.54 2.75,0.24 4.75,3.11 4.46,6.41M43.47,86.21c-0.35,3.3 -2.85,5.73 -5.6,5.45 -2.75,-0.29 -4.69,-3.19 -4.34,-6.49 0.35,-3.3 2.85,-5.73 5.6,-5.44 2.75,0.29 4.69,3.19 4.34,6.49"/>
+          <path fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width=".986" d="M43.71,38.03m-2.96,0a2.96,2.96 0,1 1,5.92 0a2.96,2.96 0,1 1,-5.92 0"/>
+        </symbol>
+<symbol id="glass-f" viewBox="0 0 71 116">
+          <path class="drink" d="M30.8,79.25s3.45,2.31 7.34,0c9.27,-6.55 8.62,-37.88 8.04,-47.4 -0.12,-2.01 -1.86,-3.58 -3.97,-3.58L26.73,28.28c-2.11,0 -3.85,1.57 -3.97,3.58 -0.58,9.51 -1.23,40.85 8.04,47.4"/>
+          <path fill="#fff" fill-rule="evenodd" d="M31.04,77.62c-8.65,-6.12 -8.05,-35.41 -7.51,-44.3 0.11,-1.88 1.74,-3.34 3.7,-3.34h14.45c1.97,0 3.59,1.47 3.7,3.34 0.54,8.89 1.15,38.18 -7.51,44.3 -3.63,2.16 -6.85,0 -6.85,0m20.01,34.43 l-12.1,-2.64c-1.17,-0.25 -2.01,-1.31 -2.01,-2.53V84.3c0,-0.43 0.24,-0.82 0.63,-0.98 0.36,-0.15 0.72,-0.33 1.08,-0.55 10.56,-7.47 9.82,-43.22 9.16,-54.07 -0.14,-2.29 -2.12,-4.08 -4.52,-4.08h-17.64c-2.4,0 -4.38,1.79 -4.52,4.08 -0.66,10.85 -1.4,46.6 9.16,54.07 0,0 0.5,0.33 1.34,0.64 0.42,0.16 0.71,0.56 0.71,1.02v22.47c0,1.21 -0.82,2.25 -1.98,2.52l-11.46,2.66c-0.85,0.2 -1.54,0.9 -1.62,1.78 -0.09,1.16 0.81,2.13 1.92,2.13H50.76c1.13,0 2.03,-0.98 1.93,-2.14 -0.08,-0.89 -0.79,-1.59 -1.65,-1.78"/>
+          <path fill="#fff" fill-rule="evenodd" d="M45.67,35.62c4.99,0 9.04,-4.11 9.04,-9.18 0,-5.07 -4.05,-9.18 -9.04,-9.18 -4.99,0 -9.04,4.11 -9.04,9.18 0,4.59 3.31,8.39 7.64,9.07"/>
+        </symbol>
+<symbol id="glass-h" viewBox="0 0 71 116">
+          <path class="drink" d="M17.07,32.51L17.07,86.24c0,0.81 0.36,1.58 0.98,2.07 8.65,6.86 20.56,7.04 29.4,0.43l0.55,-0.41a2.73,2.73 0,0 0,1.08 -2.19L49.07,32.51c0,-2.72 -2.11,-4.93 -4.71,-4.93L21.77,27.58c-2.6,0 -4.71,2.2 -4.71,4.93"/>
+          <path fill="#fff" fill-rule="evenodd" d="M15.35,29.52L15.35,85.29c-0.07,1.58 1.11,3.87 6.21,6.1 1.38,0.6 4.14,2.28 4.74,5.34v9.13c0.04,0.73 0,2.47 -0.83,2.7l-10.35,3.21c-0.51,0.26 -1.42,1.16 -1.02,2.7 0.17,0.47 0.81,1.44 2.03,1.54h35.42c0.63,-0.13 1.9,-0.77 1.9,-2.31 0,-0.51 -0.38,-1.67 -1.9,-2.18l-9.81,-2.64c-0.75,-0.2 -1.57,-0.56 -1.74,-1.34 -0.08,-0.4 -0.08,-0.9 -0.08,-1.67v-9.09c0.38,-1.8 1.31,-4.1 4,-5.15 1.82,-0.71 6.1,-2.71 7,-5.22 0.1,-0.28 0.12,-0.58 0.12,-0.88L51.05,74.22C56.57,74.09 61,69.49 61,63.84L61,53.45c0,-5.65 -4.43,-10.25 -9.95,-10.39v-13.55c0,-2.49 -1.99,-4.52 -4.43,-4.52L19.79,25c-2.45,0 -4.43,2.02 -4.43,4.52M57.45,63.84c0,3.66 -2.85,6.64 -6.41,6.77L51.05,46.68c3.56,0.13 6.41,3.11 6.41,6.77zM17.99,34.84v49.27c0,0.75 0.34,1.45 0.93,1.9a23.03,23.03 0,0 0,27.69 0.4l0.51,-0.37a2.48,2.48 0,0 0,1.01 -2.01L48.14,34.84c0,-2.49 -1.99,-4.52 -4.43,-4.52h-21.28c-2.45,0 -4.43,2.02 -4.43,4.52"/>
+          <path fill="none" stroke="#fff" stroke-width="2.129" stroke-linecap="round" d="M33,82.13 L37,15"/>
+        </symbol>
+</defs></svg>
+
+<div class="gone" id="gone" hidden>
+  <img src="../gift/logo.png" alt="Mojitto" />
+  <h1 id="goneTitle"></h1>
+  <p id="goneText"></p>
+  <button type="button" id="retry" data-t="retry" hidden></button>
+  <a href="https://mojitto.bar/" data-t="learn"></a>
+</div>
+
+<div class="page wait" id="page">
+  <div class="logo"><img src="../gift/logo.png" alt="Mojitto" /></div>
+  <main id="make">
+    <div class="top"><h1 id="title"></h1><div class="owner" id="owner" aria-hidden="true"><img src="../invite/mojitto/BASE.png" alt="" /><img src="../invite/mojitto/EYE_BASIC.png" alt="" /><img src="../invite/mojitto/MOUTH_BASIC.png" alt="" /></div></div>
+    <div class="rail"></div>
+    <div class="feed"><div class="slip">
+      <div class="emo" id="emotions"></div>
+      <div class="text" id="text"></div>
+      <button class="swap" id="swap" type="button" hidden></button>
+      <div class="time" id="time"></div>
+    </div></div>
+    <form class="form" id="form" novalidate>
+      <button class="box row" id="open" type="button" aria-haspopup="dialog"><span id="picked" data-t="pick"></span><svg id="pickedGlass" viewBox="0 0 71 116" aria-hidden="true" hidden><use /></svg></button>
+      <input class="box" id="name" type="text" autocomplete="nickname" enterkeyhint="next" />
+      <textarea class="box" id="say" rows="3"></textarea>
+      <button class="btn primary" id="send" type="submit" aria-disabled="true" data-t="make"></button>
+      <p class="rules" data-t="rules"></p>
+    </form>
+  </main>
+  <main id="done" hidden>
+    <div class="scene">
+      <div class="words"><small id="toWhom"></small><h1 id="oneGlass" tabindex="-1"></h1></div>
+      <div class="mascot" id="ownerDone" aria-hidden="true"><img src="../invite/mojitto/BASE.png" alt="" /><img src="../invite/mojitto/EYE_BASIC.png" alt="" /><img src="../invite/mojitto/MOUTH_BASIC.png" alt="" /></div>
+      <svg id="doneGlass" viewBox="0 0 71 116" aria-hidden="true"><use /></svg>
+    </div>
+    <div class="pad"><a class="btn primary" id="mine" data-t="mine" href="https://mojitto.bar/"></a></div>
+  </main>
+  <section class="about">
+    <h2 data-t="newTitle"></h2>
+    <p data-t="intro"></p>
+    <div class="stores">
+      <!-- 출처 표시는 낱말뿐이다(누구의 주문인지·토큰 없음) -->
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=co.teamblender.mojitto&amp;referrer=utm_source%3Dcocktail_order%26utm_medium%3Dshare_link%26utm_campaign%3Dcocktail_order">Google Play</a>
+      <a class="btn" id="appStore" href="https://apps.apple.com/app/apple-store/id1631717082?pt=123432191&amp;ct=cocktail_order&amp;mt=8">App Store</a>
+    </div>
+  </section>
+  <div class="foot"><span data-t="brand"></span> · <a href="/#/privacy" target="_blank" rel="noopener" data-t="privacy"></a> · <a href="/terms/" target="_blank" rel="noopener" data-t="terms"></a></div>
+</div>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle" data-t="pick"></h2>
+  <button class="x" id="close" type="button"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4.4 21.6 21.6 4.4M21.6 21.6 4.4 4.4" stroke="#fff" stroke-width="2" stroke-linecap="round" /></svg></button>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var API = "https://lounge-api-giyxgubu4q-du.a.run.app/";
+  // 칵테일 [번호, 잔 모양, 색, 분위기] — 앱 도감 순서. 골드 전용 잔은 없다(앱에서도 골드 회원만 고른다). 이름·스토리는 ../gift/l/<언어>.js
+  var CATALOG = [[1,"b","E62E2E","C"],[3,"d","B31745","C"],[6,"c","FF7933","A"],[7,"f","FFD43F","A"],[9,"a","FDECB6","B"],[11,"c","009AFF","D"],[15,"c","93C8D6","C"],[19,"b","B2E645","B"],[33,"c","06C2EE","C"],[35,"a","D3E246","B"],[36,"c","88D7AB","B"],[39,"b","DBE6D0","C"],[42,"b","9FEE25","B"],[48,"h","B96B48","C"],[50,"c","EBDFC1","A"],[51,"f","FFD881","A"],[52,"e","FF5933","A"],[53,"b","2A9154","A"],[54,"c","FF9C19","A"],[55,"c","FFBF1C","A"],[56,"a","30BBF2","A"],[57,"b","E6AC5C","B"],[58,"d","FF4433","B"],[59,"h","FFD56C","B"],[60,"c","E6962E","C"],[61,"c","E67F2E","C"],[62,"c","C9E673","C"],[63,"c","E2E6A1","C"],[64,"c","FED785","C"],[65,"b","FF6C06","C"],[66,"e","E69B28","D"],[67,"c","D9E6A1","D"],[68,"c","C1343C","D"],[69,"b","D7E62E","D"],[70,"c","C7CC8F","D"],[71,"h","822032","D"],[72,"e","FF9C4D","D"],[73,"c","6A58E6","D"],[74,"c","FF8995","D"],[75,"c","F4B032","A"],[76,"e","C41111","D"],[77,"e","FB8F00","D"],[78,"c","06D6F1","D"],[79,"b","E9EEDA","D"],[80,"c","FFBE01","A"],[81,"e","FFDC73","D"],[82,"d","FF5B59","A"],[83,"h","FBB758","D"],[87,"b","00AFD8","C"],[90,"c","FFAD99","A"],[91,"c","A67532","A"],[92,"c","B28A6B","B"],[93,"c","CCFFB2","B"],[94,"c","E6456D","B"],[95,"b","CC4429","B"],[96,"b","FFFDCC","B"],[97,"b","FFB9B2","B"],[98,"b","FFEE99","C"],[99,"b","E6CF5C","C"],[100,"c","CCB97A","D"],[101,"c","CC8B29","D"]];
+  // 감정 이름(앱 문구) · 그림은 e/<번호>.png · 긍정 감정(어울리는 칵테일을 먼저 보일 때 쓴다 — 앱 LoungeCommentMood 와 같다)
+  var EMOTIONS = {"ko":{"1":"화남","2":"멘붕","3":"행복","4":"슬픔","5":"걱정","6":"신남","7":"설렘","8":"덤덤","9":"답답","10":"뿌듯","11":"피곤","12":"우울","13":"평온","14":"짜증","15":"아픔","16":"감동","17":"후련","18":"힘듦","19":"공허","20":"심심","21":"질투","22":"불안","23":"기대","24":"외로움","25":"무서움","26":"고마움","27":"미안함","28":"후회","29":"창피","30":"실망"},"en":{"1":"Anger","2":"Panic","3":"Happy","4":"Sad","5":"Worried","6":"Excited","7":"Fluttered","8":"Calm","9":"Frustrated","10":"Proud","11":"Tired","12":"Depressed","13":"Peaceful","14":"Annoyed","15":"Sick","16":"Touched","17":"Relieved","18":"Exhausted","19":"Empty","20":"Bored","21":"Jealousy","22":"Anxiety","23":"Expectation","24":"Loneliness","25":"Scared","26":"Grateful","27":"Sorry","28":"Regret","29":"Embarrassed","30":"Disappointed"},"ja":{"1":"怒る","2":"メンタル崩壊","3":"幸せ","4":"悲しい","5":"心配","6":"楽しい","7":"ドキドキ","8":"平然","9":"もどかしい","10":"満足","11":"疲れた","12":"憂うつ","13":"平穏","14":"イライラ","15":"痛い","16":"感動","17":"すっきり","18":"ヘトヘト","19":"虚しい","20":"退屈","21":"嫉妬","22":"不安","23":"期待","24":"孤独","25":"怖い","26":"感謝","27":"申し訳ない","28":"後悔","29":"恥ずかしい","30":"がっかり"},"zh-Hans":{"1":"生气","2":"崩溃","3":"幸福","4":"伤心","5":"担心","6":"开心","7":"心动","8":"淡然","9":"烦闷","10":"自豪","11":"疲惫","12":"郁闷","13":"平静","14":"闹心","15":"疼痛","16":"感动","17":"畅快","18":"劳累","19":"空虚","20":"无聊","21":"嫉妒","22":"焦虑","23":"期待","24":"孤独","25":"害怕","26":"感恩","27":"愧疚","28":"后悔","29":"丢脸","30":"失望"},"zh-Hant":{"1":"生氣","2":"崩潰","3":"幸福","4":"悲傷","5":"擔心","6":"開心","7":"心動","8":"淡然","9":"煩悶","10":"成就感","11":"疲憊","12":"憂鬱","13":"平靜","14":"煩躁","15":"疼痛","16":"感動","17":"暢快","18":"勞累","19":"空虛","20":"無聊","21":"嫉妒","22":"焦慮","23":"期待","24":"孤獨","25":"害怕","26":"感恩","27":"愧疚","28":"後悔","29":"丟臉","30":"失望"}};
+  var GOOD = [3, 6, 7, 10, 13, 16, 17, 23, 26];
+  var NAME_MAX = 20, TEXT_MAX = 200;
+  var TEXT = {
+    ko: { brand: "모지또", page: "칵테일 주문", title: "{n} 님이\n칵테일을 주문했어요", hours: "{h}시간 남음", minutes: "{h}분 남음",
+      original: "원문 보기", translated: "한국어 번역", pick: "칵테일 고르기", name: "내 이름", say: "{n}에게 한마디 (최대 200자)", make: "칵테일 만들어 주기", close: "닫기",
+      to: "{n}에게", glass: "{c} 한 잔", mine: "나도 모지또에서 칵테일 주문하기", newTitle: "모지또가 처음이라면", intro: "칵테일로 표현하는 오늘의 기분",
+      privacy: "개인정보처리방침", terms: "이용약관", learn: "모지또 알아보기", retry: "다시 열기",
+      gone: ["열 수 없는 주문이에요", "링크가 잘렸거나 주문이 지워졌을 수 있어요."], over: ["이미 끝난 주문이에요", "주문은 하루 동안 칵테일을 받을 수 있어요."],
+      offline: ["주문을 불러오지 못했어요", "연결을 확인하고 잠시 뒤 다시 열어 주세요."],
+      badText: "심한 말이나 연락처, 링크는 쓸 수 없어요", badName: "쓸 수 없는 이름이에요. 다른 이름을 적어 주세요", full: "이 주문은 칵테일을 더 받을 수 없어요", again: "잠시 뒤 다시 시도해 줄래요?",
+      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요.\n신고가 들어오면 확인해서 규칙을 어긴 내용은 내릴 수 있어요" },
+    en: { brand: "Mojitto", page: "Cocktail Order", title: "{n}\nordered a cocktail", hours: "{h} hours left", hour: "1 hour left", minutes: "{h} min left",
+      original: "See original", translated: "English translation", pick: "Pick a cocktail", name: "Your name", say: "A word for {n} (up to 200 characters)", make: "Make a cocktail", close: "Close",
+      to: "For {n}", glass: "A glass of\n{c}", mine: "Order a cocktail on Mojitto too", newTitle: "New to Mojitto?", intro: "Daily emotions with cocktails!",
+      privacy: "Privacy Policy", terms: "Terms of Use", learn: "Learn about Mojitto", retry: "Try again",
+      gone: ["This order can’t be opened", "The link may be cut off, or the order may have been deleted."], over: ["This order is already closed", "Orders take cocktails for one day."],
+      offline: ["Couldn’t load the order", "Check your connection and try again in a moment."],
+      badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?",
+      rules: "Abuse, harassment and sexual content aren’t allowed.\nIf something is reported, we review it and may remove anything that breaks the rules." },
+    ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
+      original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
+      to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
+      privacy: "個人情報処理方針", terms: "利用規約", learn: "モジットについて", retry: "もう一度開く",
+      gone: ["開けないオーダーです", "リンクが途中で切れているか、オーダーが削除された可能性があります。"], over: ["もう終わったオーダーです", "オーダーがカクテルを受け取れるのは一日です。"],
+      offline: ["オーダーを読み込めませんでした", "接続を確認して、少ししてからもう一度開いてください。"],
+      badText: "ひどい言葉や連絡先、リンクは書けません", badName: "使えない名前です。別の名前を入力してください", full: "このオーダーはこれ以上カクテルを受け取れません", again: "少し待ってから、もう一度お試しください",
+      rules: "悪口・いやがらせ・性的な内容は禁止です。\n通報があったら確認し、ルールに違反した内容は削除することがあります" },
+    "zh-Hans": { brand: "魔吉多", page: "鸡尾酒点单", title: "{n}\n点了一杯鸡尾酒", hours: "还剩 {h} 小时", minutes: "还剩 {h} 分钟",
+      original: "查看原文", translated: "简体中文翻译", pick: "选一杯鸡尾酒", name: "我的名字", say: "给 {n} 的一句话（最多 200 字）", make: "为对方调一杯鸡尾酒", close: "关闭",
+      to: "给 {n}", glass: "一杯{c}", mine: "我也在魔吉多点一杯鸡尾酒", newTitle: "第一次用魔吉多？", intro: "用鸡尾酒表达今天的心情",
+      privacy: "个人信息处理方针", terms: "使用条款", learn: "了解魔吉多", retry: "重新打开",
+      gone: ["无法打开这张点单", "链接可能不完整，或者点单已被删除。"], over: ["这张点单已经结束了", "点单可以在一天内收到鸡尾酒。"],
+      offline: ["没能加载点单", "请检查网络，稍后再打开。"],
+      badText: "不能写过激的话、联系方式或链接", badName: "这个名字不能用，请换一个", full: "这张点单不能再收鸡尾酒了", again: "请稍后再试一下好吗？",
+      rules: "不允许辱骂、骚扰和色情内容。\n收到举报后我们会核实，并可能删除违反规则的内容" },
+    "zh-Hant": { brand: "魔吉多", page: "雞尾酒點單", title: "{n}\n點了一杯雞尾酒", hours: "還剩 {h} 小時", minutes: "還剩 {h} 分鐘",
+      original: "查看原文", translated: "繁體中文翻譯", pick: "選一杯雞尾酒", name: "我的名字", say: "給 {n} 的一句話（最多 200 字）", make: "為對方調一杯雞尾酒", close: "關閉",
+      to: "給 {n}", glass: "一杯{c}", mine: "我也在魔吉多點一杯雞尾酒", newTitle: "第一次用魔吉多？", intro: "用雞尾酒表現出今天的心情",
+      privacy: "個人資料處理方針", terms: "使用條款", learn: "認識魔吉多", retry: "重新開啟",
+      gone: ["無法開啟這張點單", "連結可能不完整，或者點單已被刪除。"], over: ["這張點單已經結束了", "點單可以在一天內收到雞尾酒。"],
+      offline: ["無法載入點單", "請檢查網路，稍後再開啟。"],
+      badText: "不能寫過激的話、聯絡方式或連結", badName: "這個名字不能用，請換一個", full: "這張點單不能再收雞尾酒了", again: "請稍後再試一次好嗎？",
+      rules: "不允許辱罵、騷擾和色情內容。\n收到檢舉後我們會查證，並可能刪除違反規則的內容" }
+  };
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), query = new URLSearchParams(location.search);
+
+  // 받는 사람 브라우저 언어(초대장·선물과 같은 규칙) — 모르는 언어는 영어. 내 맥(localhost)에서만 ?lang= 으로 고른다
+  function pickLang() {
+    if (local && TEXT[query.get("lang")]) return query.get("lang");
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ko"];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      if (l.indexOf("ko") === 0) return "ko";
+      if (l.indexOf("ja") === 0) return "ja";
+      if (l.indexOf("zh") === 0) return !/hans/.test(l) && /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
+      if (l.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+  var lang = pickLang(), T = TEXT[lang];
+  // 틀에 이름 등을 끼운다 — 한 번씩만(이름에 든 '{n}' 같은 글자는 그대로)
+  function fill(tpl, values) { return tpl.replace(/\{(\w)\}/g, function (k, key) { return values[key]; }); }
+  function chars(text) { return Array.from(text); }
+
+  document.documentElement.lang = lang;
+  document.title = T.page + " | " + T.brand;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = T[el.getAttribute("data-t")]; });
+  // 주의사항은 문장마다 한 줄 — 문장마다 칸을 따로 두어야 줄 길이를 문장별로 고르게 맞출 수 있다
+  Array.prototype.forEach.call(document.querySelectorAll(".rules"), function (el) {
+    el.textContent = "";
+    T.rules.split("\n").forEach(function (line) { var row = document.createElement("span"); row.textContent = line; el.appendChild(row); });
+  });
+  $("close").setAttribute("aria-label", T.close);
+  $("retry").onclick = function () { location.reload(); };
+
+  // 소문자로 내린다 — 서버가 그렇게 대조한다(어떤 앱은 주소를 대문자로 바꿔 보낸다). 대·소문자로 저장 이름이 갈리면 한 브라우저가 두 잔이 된다
+  var token = ((/^#([A-Za-z0-9]{20})$/.exec(location.hash) || [])[1] || "").toLowerCase();
+  var order = null, cocktail = null, busy = false, showOriginal = false;
+
+  // 이 브라우저가 이 주문에 만든 것 — 열쇠가 같으면 다시 보내도 한 잔이다. 저장을 막은 브라우저에서는 이 화면이 떠 있는 동안만 기억한다
+  // 저장된 것이 늘 먼저다 — 같은 브라우저의 다른 탭이 그새 만들었으면 그 열쇠로 보낸다(두 잔이 되지 않게)
+  var saved = null;
+  function mine() {
+    var kept = null;
+    try { kept = JSON.parse(localStorage.getItem("mojitto-order:" + token)); } catch (e) {}
+    if (kept && kept.key) saved = kept;
+    if (!saved) {
+      var bytes = crypto.getRandomValues(new Uint8Array(16));
+      saved = { key: Array.from(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("") };
+    }
+    return saved;
+  }
+  function keep() { try { localStorage.setItem("mojitto-order:" + token, JSON.stringify(saved)); } catch (e) {} }
+
+  function call(name, body, ms) {
+    // 제한 시간을 못 거는 옛 브라우저는 없이 부른다(칵테일 선물 화면과 같다)
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { ctrl && ctrl.abort(); }, ms);
+    return fetch(API + name, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), credentials: "omit", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (json) { return { status: r.status, body: json }; }); })
+      .catch(function () { return { status: 0, body: {} }; })
+      .then(function (got) { clearTimeout(timer); return got; });
+  }
+
+  function gone(kind) {
+    $("goneTitle").textContent = T[kind][0]; $("goneText").textContent = T[kind][1];
+    $("retry").hidden = kind !== "offline"; // 앱 안 브라우저는 새로 고침이 숨어 있다
+    $("page").hidden = true; $("gone").hidden = false;
+    document.body.classList.remove("picking");
+  }
+
+  var toastTimer = 0;
+  // 휴대폰은 키보드가 올라와도 아래에 붙인 것을 밀어 올리지 않는다 — 가려진 만큼 띠를 올린다
+  var view = window.visualViewport;
+  function liftToast() {
+    var covered = view ? Math.max(0, window.innerHeight - view.height - view.offsetTop) : 0;
+    $("toast").style.marginBottom = covered ? covered + "px" : "";
+  }
+  if (view) { view.addEventListener("resize", liftToast); view.addEventListener("scroll", liftToast); }
+  function toast(text) {
+    $("toast").textContent = text; $("toast").hidden = false; liftToast();
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("toast").hidden = true; }, 3500);
+  }
+
+  function nameOf(id) { return (window.__GIFT_COCKTAILS || {})[id]; }
+  function paintGlass(svg, one) { svg.querySelector("use").setAttribute("href", "#glass-" + one[1]); svg.style.setProperty("--drink", "#" + one[2]); }
+
+  // ── 주문한 사람의 모지또(레일 위 · 만들어 준 뒤 장면) — 이름은 앱 MascotItem 과 같고 그림은 초대장·선물과 같은 폴더다.
+  //    부위마다 하나. 그림이 없는 이름(이 쪽이 모르는 새 옷)은 벗기고, 눈·입이면 기본 얼굴로 돌린다 → 새 옷이 생겨도 그림만 넣으면 된다 ──
+  function dress(worn) {
+    var bySlot = {}, made = [];
+    (Array.isArray(worn) ? worn : []).slice(0, 8).forEach(function (n) {
+      var m = /^(EYE|MOUTH|HEAD|BODY)_[A-Z0-9]+$/.exec(String(n));
+      if (m && !bySlot[m[1]]) bySlot[m[1]] = m[0];
+    });
+    [$("owner"), $("ownerDone")].forEach(function (box) {
+      box.textContent = "";
+      [["BASE"], [bySlot.EYE || "EYE_BASIC", "EYE_BASIC"], [bySlot.MOUTH || "MOUTH_BASIC", "MOUTH_BASIC"], [bySlot.HEAD], [bySlot.BODY]].forEach(function (layer) {
+        if (!layer[0]) return;
+        var im = document.createElement("img"), src = "../invite/mojitto/" + layer[0] + ".png", tried = 0;
+        im.alt = ""; im.src = src;
+        // 못 받으면 한 번 더 받아 본다(잠깐 끊긴 통신) — 그래도 없으면 모르는 옷이다
+        im.onerror = function () {
+          if (!tried++) return setTimeout(function () { im.src = src; }, 400);
+          im.onerror = null;
+          if (layer[1] && layer[1] !== layer[0]) im.src = "../invite/mojitto/" + layer[1] + ".png"; else im.remove();
+        };
+        box.append(im); made.push(im);
+      });
+    });
+    // 옷이 다 그려질 때까지(길어도 1.5초) — 맨몸으로 섰다가 옷이 툭 생기지 않게. 다 그려졌으면 제목을 그 꼭대기 위에 붙인다
+    var drawn = Promise.all(made.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; })).then(function () {
+      $("title").style.setProperty("--head", headOf($("owner").children));
+    });
+    return Promise.race([drawn, new Promise(function (ok) { setTimeout(ok, 1500); })]);
+  }
+  // 입은 모습의 보이는 꼭대기 — 그림 판 높이에 대한 몫(맨몸 0.36 · 높은 모자 0.04). 쉬는 자세로 내려앉은 6 을 더한다. 못 재면 0(판 꼭대기 — 제목이 가장 멀다)
+  function headOf(layers) {
+    try {
+      var W = 135, H = 109, c = document.createElement("canvas"), g;
+      c.width = W; c.height = H; g = c.getContext("2d", { willReadFrequently: true });
+      Array.prototype.forEach.call(layers, function (im) { if (im.naturalWidth) g.drawImage(im, 0, 0, W, H); });
+      var px = g.getImageData(0, 0, W, H).data;
+      for (var i = 3; i < px.length; i += 4) if (px[i] > 16) return (Math.floor(i / 4 / W) * 4 + 6) / 436;
+    } catch (e) {}
+    return 0;
+  }
+
+  // ── 주문서 ──
+  function renderTime() {
+    var left = Math.floor((order.openUntil - Date.now()) / 60000), hours = Math.floor(left / 60);
+    if (left < 0) return !busy && $("done").hidden && confirmOver();
+    var ordered = new Date(order.orderedAt), day = new Intl.DateTimeFormat(lang, { weekday: "short" }).format(ordered);
+    $("time").textContent = (ordered.getMonth() + 1) + "/" + ordered.getDate() + " (" + day + ") · " +
+      (hours === 1 && T.hour ? T.hour : fill(hours ? T.hours : T.minutes, { h: hours || Math.max(1, left) }));
+  }
+  // 이 기기 시계로는 끝났다 — 끝났는지는 서버가 정한다(시계가 빠른 기기에서 살아 있는 주문이 끝난 것으로 보이지 않게). 한 번만 묻는다
+  var asked = false;
+  function confirmOver() {
+    if (asked) return;
+    asked = true;
+    $("time").textContent = fill(T.minutes, { h: 1 });
+    peek().then(function (got) {
+      if (busy || !$("done").hidden) return;
+      if (got.status === 410) gone("over"); else if (got.status === 404) gone("gone");
+    });
+  }
+  function renderText() {
+    var moved = order.translation && order.translation !== order.text;
+    $("text").textContent = moved && !showOriginal ? order.translation : order.text;
+    $("text").hidden = !order.text;
+    $("swap").hidden = !moved; $("swap").textContent = showOriginal ? T.translated : T.original;
+  }
+  function renderOrder() {
+    var who = { n: order.name };
+    $("title").textContent = fill(T.title, who);
+    order.emotions.forEach(function (one) {
+      var label = EMOTIONS[lang][one.id];
+      if (!label) return; // 이 쪽이 모르는 새 감정
+      var span = document.createElement("span"), img = document.createElement("img"), count = document.createElement("i");
+      img.src = "e/" + one.id + ".png"; img.alt = ""; count.textContent = one.count;
+      span.append(img, label, count); $("emotions").append(span);
+    });
+    $("emotions").hidden = !$("emotions").children.length;
+    $("name").placeholder = T.name; $("name").setAttribute("aria-label", T.name);
+    $("say").placeholder = fill(T.say, who); $("say").setAttribute("aria-label", $("say").placeholder);
+    renderText(); renderTime();
+    setInterval(renderTime, 30000);
+  }
+  $("swap").onclick = function () { showOriginal = !showOriginal; renderText(); };
+
+  // ── 칵테일 고르기 — 주문한 기분에 어울리는 잔이 먼저 온다(앱과 같은 규칙) ──
+  function matchedMood() {
+    var all = 0, good = 0;
+    order.emotions.forEach(function (one) { all += one.count; if (GOOD.indexOf(one.id) >= 0) good += one.count; });
+    if (!all) return null;
+    var percent = Math.round(good * 100 / all);
+    return percent <= 25 ? "D" : percent <= 50 ? "C" : percent <= 75 ? "B" : "A";
+  }
+  function buildList() {
+    var mood = matchedMood(), fits = function (one) { return one[3] === mood; };
+    CATALOG.filter(fits).concat(CATALOG.filter(function (one) { return !fits(one); })).forEach(function (one) {
+      var words = nameOf(one[0]);
+      if (!words) return;
+      var row = document.createElement("button"), text = document.createElement("span"), title = document.createElement("b"), story = document.createElement("span");
+      row.type = "button"; row.className = "pick"; row.setAttribute("aria-pressed", "false");
+      row.innerHTML = '<svg viewBox="0 0 71 116" aria-hidden="true"><use /></svg>';
+      paintGlass(row.firstChild, one);
+      title.textContent = words[0]; story.textContent = words[1];
+      text.append(title, story); row.append(text);
+      row.onclick = function () {
+        cocktail = one;
+        Array.prototype.forEach.call($("list").children, function (el) { el.setAttribute("aria-pressed", String(el === row)); });
+        $("picked").textContent = words[0]; $("open").classList.add("on");
+        $("pickedGlass").removeAttribute("hidden"); paintGlass($("pickedGlass"), one);
+        syncSend(); closeSheet();
+      };
+      $("list").append(row);
+    });
+  }
+  // 휴대폰의 '뒤로'는 시트만 닫는다 — 쪽을 떠나면 쓰던 글이 사라진다
+  function openSheet() {
+    if (document.body.classList.contains("picking")) return;
+    document.activeElement && document.activeElement.blur();
+    history.pushState({ sheet: true }, "");
+    document.body.classList.add("picking"); $("page").inert = true; $("close").focus({ preventScroll: true });
+  }
+  // 닫기가 겹쳐 와도 '뒤로'는 한 번만 — 두 번이면 쪽을 떠나 쓰던 글이 사라진다
+  var closing = false;
+  function closeSheet() { if (document.body.classList.contains("picking") && !closing) { closing = true; history.back(); } }
+  window.addEventListener("popstate", function () {
+    var was = document.body.classList.contains("picking");
+    closing = false; document.body.classList.remove("picking"); $("page").inert = false;
+    if (was && !$("page").hidden) $("open").focus({ preventScroll: true }); // 화면 읽기·키보드가 연 자리로 돌아온다
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  $("open").onclick = openSheet; $("close").onclick = closeSheet; $("dim").onclick = closeSheet;
+
+  // ── 만들어 주기 ──
+  function limit(el, max) {
+    el.addEventListener("input", function (e) {
+      // 조합 중인 글자(한글·일본어·중국어)는 자르지 않는다 — 끝난 뒤 다시 온다
+      if (!e.isComposing && chars(el.value).length > max) el.value = chars(el.value).slice(0, max).join("");
+      syncSend();
+    });
+    el.addEventListener("compositionend", function () { if (chars(el.value).length > max) el.value = chars(el.value).slice(0, max).join(""); syncSend(); });
+  }
+  limit($("name"), NAME_MAX); limit($("say"), TEXT_MAX);
+  function ready() { return !!cocktail && !!$("name").value.trim(); }
+  function syncSend() { $("send").setAttribute("aria-disabled", String(busy || !ready())); }
+  $("name").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("say").focus(); } });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    if (!cocktail) return openSheet();
+    if (!ready()) return $("name").focus();
+    busy = true; syncSend();
+    var me = mine(), one = cocktail; keep(); // 보내기 전에 열쇠를 남긴다 — 답이 끊겨도 다시 보내면 같은 잔이다
+    var body = { token: token, guestKey: me.key, name: chars($("name").value.trim()).slice(0, NAME_MAX).join(""), cocktailId: one[0], text: chars($("say").value.trim()).slice(0, TEXT_MAX).join("") };
+    send(body).then(function (got) {
+      busy = false; syncSend();
+      var code = got.body.error || "";
+      if (got.status === 200 && got.body.made) {
+        // 답이 끊겨 다시 보낸 것이면 앞서 간 잔이 그대로다 — 서버가 알려 준 그 잔을 보인다(지금 고른 잔이 아니라)
+        var sent = CATALOG.filter(function (c) { return c[0] === got.body.cocktailId; })[0] || one;
+        me.made = sent[0]; saved = me; keep(); return showDone(sent);
+      }
+      if (got.status === 404) return gone("gone");
+      if (got.status === 410) return gone("over");
+      if (code === "TEXT_NOT_ALLOWED") return toast(T.badText);
+      if (code.indexOf("NAME_") === 0) { toast(T.badName); return $("name").focus(); }
+      toast(code === "ORDER_FULL" ? T.full : T.again); // 못 보냈을 때도 '다시 열어 주세요'가 아니다 — 다시 열면 쓴 글이 사라진다
+    });
+  });
+
+  // ── 만들어 준 뒤 — 벽 색은 칵테일 선물과 같은 계산(잔 색 계열, 보이는 밝기는 늘 같게) ──
+  function hueOf(hex) {
+    var v = [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255; }), r = v[0], g = v[1], b = v[2];
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+    if (!d) return [0, 0];
+    return [((mx === r ? (g - b) / d : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360, Math.min(0.85, d / (1 - Math.abs(2 * l - 1)))];
+  }
+  function tone(h, s, y) {
+    h = (h + 360) % 360;
+    var lo = 0.04, hi = 0.8, rgb;
+    for (var i = 0; i < 18; i++) {
+      var l = (lo + hi) / 2, c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+      rgb = (h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]).map(function (v) { return v + m; });
+      var f = rgb.map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      if (0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] > y) hi = l; else lo = l;
+    }
+    return "rgb(" + rgb.map(function (v) { return Math.round(v * 255); }).join(",") + ")";
+  }
+  function showDone(one) {
+    var hs = hueOf(one[2]), h = hs[0], s = hs[1], root = document.documentElement.style;
+    [[0, 0.42, 0.085], [0, 0.62, 0.17], [28, 0.5, 0.12], [-24, 0.45, 0.09], [10, 0.42, 0.13]].forEach(function (w, i) { root.setProperty("--w" + i, tone(h + w[0], s * w[1], w[2])); });
+    $("toWhom").textContent = fill(T.to, { n: order.name });
+    $("oneGlass").textContent = fill(T.glass, { c: nameOf(one[0])[0] });
+    paintGlass($("doneGlass"), one);
+    $("make").hidden = true; $("done").hidden = false;
+    window.scrollTo(0, 0); $("oneGlass").focus({ preventScroll: true });
+  }
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) $("mine").href = $("appStore").href;
+  else if (/Android/.test(ua)) $("mine").href = $("play").href;
+
+  // ── 열기 — 주문서와 그 언어의 칵테일 이름이 둘 다 와야 한다 ──
+  // 내 맥(localhost)에서만 ?mock=1 로 서버 없이 본다(&wear=HEAD_CROWN,BODY_SCARF 로 모지또 옷) · ?api= 로 시험 서버를 본다
+  var mock = local && query.get("mock");
+  if (local && query.get("api")) API = query.get("api");
+  function send(body) {
+    $("toast").hidden = true;
+    return mock ? new Promise(function (ok) { setTimeout(function () { ok({ status: Number(query.get("status") || 200), body: { made: !query.get("status"), error: query.get("error") } }); }, 400); }) : call("makeOrderGlassByLink", body, 20000);
+  }
+  function peek() {
+    if (!mock) return call("peekOrder", { token: token, lang: lang }, 12000);
+    var now = Date.now();
+    return Promise.resolve({ status: 200, body: { name: query.get("name") || "빅터", garnish: (query.get("wear") || "").split(",").filter(Boolean), emotions: [{ id: 4, count: 5 }, { id: 11, count: 3 }, { id: 5, count: 2 }], orderedAt: now - 1800000, openUntil: now + 84600000,
+      text: "면접에서 또 떨어졌어요. 이번엔 될 줄 알았는데 집에 오는 길이 길더라고요.", translation: lang === "ko" ? null : "I didn’t get the job again. I really thought this was the one, and the way home felt long." } });
+  }
+  if (mock) token = token || "MOCKMOCKMOCKMOCKMOCK";
+  if (!token || !window.fetch) return gone("gone");
+  var names = new Promise(function (ok) {
+    var js = document.createElement("script");
+    js.src = "../gift/l/" + lang + ".js"; js.onload = js.onerror = ok;
+    document.head.append(js);
+  });
+  Promise.all([peek(), names]).then(function (all) {
+    var got = all[0];
+    if (got.status === 404) return gone("gone");
+    if (got.status === 410) return gone("over");
+    if (got.status !== 200 || !window.__GIFT_COCKTAILS) return gone("offline");
+    order = got.body;
+    renderOrder(); buildList();
+    var dressed = dress(order.garnish);
+    var made = mine().made, one = CATALOG.filter(function (c) { return c[0] === made; })[0];
+    if (one) { $("page").classList.remove("wait"); return showDone(one); } // 이미 만들어 준 주문 — 뽑혀 나올 주문서가 없다
+    dressed.then(enter);
+  }).catch(function () { gone("offline"); });
+  // 주문서는 화면이 앞에 있을 때 뽑혀 나온다 — 다른 탭에서 열렸으면 돌아온 순간에(앱도 화면이 앞에 올 때까지 기다린다)
+  function enter() {
+    if (document.visibilityState === "hidden") return document.addEventListener("visibilitychange", enter, { once: true });
+    $("page").classList.replace("wait", "enter");
+  }
+})();
+</script>
+</body>
+</html>
