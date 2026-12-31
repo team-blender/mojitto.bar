@@ -39,6 +39,9 @@
   button, input, textarea { font: inherit; color: inherit; border: 0; background: none; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* 스크립트가 초점만 옮겨 두는 자리(만들어 준 뒤의 '○○ 한 잔' 제목 · 고르기 창) — 누르는 것이 아니라서 테두리를 그리지 않는다.
+     새로고침하면 손댄 적 없이 초점이 옮겨져 브라우저가 제목에 흰 테두리를 그렸다(빅터 2026-12-31 · 화면 읽기가 읽는 자리는 그대로) */
+  [tabindex="-1"]:focus-visible { outline: none; }
   .page { max-width: 480px; margin: 0 auto; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .logo { height: 60px; display: grid; place-items: center; }
   .logo img { height: 18px; display: block; }
