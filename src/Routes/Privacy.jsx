@@ -4,22 +4,23 @@ import Container from "../Components/Container";
 import Cursor from "../Components/Cursor";
 import SiteHeader from "../Components/Header";
 import useInEffect from "../Hooks/useInEffect";
-import { POLICY_2026_12_29_EFFECTIVE_AT, POLICY_2027_01_17_EFFECTIVE_AT } from "../Assets/Data/policySchedule";
-import ORDER_NOTICE from "../Assets/Policy/notice-2026-12-29.json";
+import { POLICY_2027_01_08_EFFECTIVE_AT, POLICY_2027_01_17_EFFECTIVE_AT } from "../Assets/Data/policySchedule";
+import LINK_NOTICE from "../Assets/Policy/notice-2027-01-08.json";
 import META_NOTICE from "../Assets/Policy/notice-2027-01-17.json";
 import metaKo from "../Assets/Policy/privacy-2027-01-17.ko.html?raw";
 import metaEn from "../Assets/Policy/privacy-2027-01-17.en.html?raw";
+import linkKo from "../Assets/Policy/privacy-2027-01-08.ko.html?raw";
+import linkEn from "../Assets/Policy/privacy-2027-01-08.en.html?raw";
 import orderKo from "../Assets/Policy/privacy-2026-12-29.ko.html?raw";
 import orderEn from "../Assets/Policy/privacy-2026-12-29.en.html?raw";
-import giftKo from "../Assets/Policy/privacy-2026-12-17.ko.html?raw";
-import giftEn from "../Assets/Policy/privacy-2026-12-17.en.html?raw";
 
 // 라이브 앱(골드 화면·라운지 로그인 화면)이 https://mojitto.bar/#/privacy 로 여는 쪽.
 //
-// ~ 2026-12-28: 공고 상자 둘(12-29 칵테일 주문 · 1-17 메타 광고) → 12-29 판 한·영 → 1-17 판 한·영 → 지금 방침(2026-12-17 판) 한·영.
-// 2026-12-29 0시(한국 시각) ~ 2027-01-16: 공고 상자(1-17 메타 광고) → 1-17 판 한·영 → 지금 방침(2026-12-29 판) 한·영.
+// ~ 2027-01-07: 공고 상자 둘(1-8 주문서 링크 · 1-17 메타 광고) → 1-8 판 한·영 → 1-17 판 한·영 → 지금 방침(2026-12-29 판) 한·영.
+// 2027-01-08 0시(한국 시각) ~ 2027-01-16: 공고 상자(1-17 메타 광고) → 1-17 판 한·영 → 지금 방침(2027-01-08 판) 한·영.
 // 2027-01-17 0시(한국 시각)부터: 1-17 판 한·영만. 바뀌는 순간은 policySchedule.js 한 곳에서 정한다.
-// (앞 개정: 2026-12-09 공고 → 2026-12-17 시행(칵테일 선물) · 2026-11-14 공고 → 2026-11-22 시행(Cheers 댓글). 옛 판은 /privacy/<시행일>/ 정적 쪽)
+// (앞 개정: 2026-12-21 공고 → 2026-12-29 시행(칵테일 주문) · 2026-12-09 공고 → 2026-12-17 시행(칵테일 선물) · 2026-11-14 공고 → 2026-11-22 시행(Cheers 댓글).
+//  옛 판은 /privacy/<시행일>/ 정적 쪽)
 // 새 방침 글은 원고에서 만든 조각(src/Assets/Policy)을 그대로 넣는다 — 글을 여기서 고치지 않는다.
 
 const META = {
@@ -28,17 +29,17 @@ const META = {
   titleKo: "1월 17일부터 방침에 메타 광고 성과 측정 항목이 더해져요",
   titleEn: "Measuring our ads on Meta is added to the Privacy Policy from January 17",
 };
-const ORDER = {
-  key: "2026-12-29", ko: { __html: orderKo }, en: { __html: orderEn }, notice: ORDER_NOTICE,
-  dateKo: "2026년 12월 29일", dateEn: "December 29, 2026",
-  untilKo: "2027년 1월 16일", spanEn: "December 29, 2026 – January 16, 2027",
-  titleKo: "12월 29일부터 방침에 칵테일 주문 항목이 더해져요",
-  titleEn: "Cocktail Order is added to the Privacy Policy from December 29",
+const LINK = {
+  key: "2027-01-08", ko: { __html: linkKo }, en: { __html: linkEn }, notice: LINK_NOTICE,
+  dateKo: "2027년 1월 8일", dateEn: "January 8, 2027",
+  untilKo: "2027년 1월 16일", spanEn: "January 8 – 16, 2027",
+  titleKo: "1월 8일부터 방침에 주문서 링크 항목이 더해져요",
+  titleEn: "Order links are added to the Privacy Policy from January 8",
 };
-const GIFT = {
-  key: "2026-12-17", ko: { __html: giftKo }, en: { __html: giftEn },
-  dateKo: "2026년 12월 17일",
-  untilKo: "2026년 12월 28일", spanEn: "December 17 – 28, 2026",
+const ORDER = {
+  key: "2026-12-29", ko: { __html: orderKo }, en: { __html: orderEn },
+  dateKo: "2026년 12월 29일",
+  untilKo: "2027년 1월 7일", spanEn: "December 29, 2026 – January 7, 2027",
 };
 const MAIL = "mojitto.bar@gmail.com";
 
@@ -313,10 +314,10 @@ const CurrentPolicy = ({ rev }) => (
 );
 
 const MojitoPrivacy = () => {
-  const orderInEffect = useInEffect(POLICY_2026_12_29_EFFECTIVE_AT);
+  const linkInEffect = useInEffect(POLICY_2027_01_08_EFFECTIVE_AT);
   const metaInEffect = useInEffect(POLICY_2027_01_17_EFFECTIVE_AT);
-  const upcoming = metaInEffect ? [] : orderInEffect ? [META] : [ORDER, META];
-  const current = metaInEffect ? META : orderInEffect ? ORDER : GIFT;
+  const upcoming = metaInEffect ? [] : linkInEffect ? [META] : [LINK, META];
+  const current = metaInEffect ? META : linkInEffect ? LINK : ORDER;
 
   useEffect(() => {
     document.title = "개인정보처리방침 | 모지또";
