@@ -149,14 +149,29 @@
 
   /* 칵테일 고르기 시트 */
   .dim { position: fixed; inset: 0; z-index: 2; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; max-width: 480px; margin: 0 auto; height: 88vh; height: 88dvh; display: flex; flex-direction: column; background: var(--g7); border-radius: 30px 30px 0 0; overflow: hidden;
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; max-width: 480px; margin: 0 auto; height: 88vh; height: 88dvh; display: flex; flex-direction: column; background: var(--g7); border-radius: 30px 30px 0 0; overflow: hidden; outline: none;
     transform: translateY(102%); visibility: hidden; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.32s; }
   .picking .dim { opacity: 1; pointer-events: auto; }
   .picking .sheet { transform: none; visibility: visible; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .sheet h2 { padding: 26px 60px 14px 26px; font-size: 20px; line-height: 1.3; }
-  .x { position: absolute; right: 16px; top: 14px; width: 46px; height: 46px; display: grid; place-items: center; }
+  /* 머리줄은 목록 위에 떠 있고 목록이 그 밑으로 흐른다 — 앱 시트와 같은 자리: 제목 아래(50)까지 덮고 첫 줄이 시작하는 66 에서 다 사라진다.
+     흐림을 못 그리는 브라우저에서는 색만 옅어진다 */
+  /* 🚨 .head 에 overflow: hidden 을 주지 말 것 — 둥근 모서리로 잘라 내는 상자 안에서는 크롬이 뒤 목록을 못 읽어 흐림이 통째로 안 그려진다(색 덮개만 남는다).
+     모서리는 시트가 잘라 주고, 흐림 겹은 자기 둥근 모서리를 따로 갖는다 */
+  .head { position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 66px; border-radius: 30px 30px 0 0; }
+  .head i { position: absolute; inset: 0; display: none; border-radius: inherit; }
+  .sheet h2 { position: relative; height: 66px; padding: 26px 60px 14px 26px; font-size: 20px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: linear-gradient(rgba(30, 30, 30, 1) 50px, rgba(30, 30, 30, 0.984) 52px, rgba(30, 30, 30, 0.896) 54px, rgba(30, 30, 30, 0.725) 56px, rgba(30, 30, 30, 0.5) 58px, rgba(30, 30, 30, 0.275) 60px, rgba(30, 30, 30, 0.104) 62px, rgba(30, 30, 30, 0.016) 64px, rgba(30, 30, 30, 0) 66px); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .head i { display: block; }
+    .sheet h2 { background: linear-gradient(rgba(30, 30, 30, 0.94) 50px, rgba(30, 30, 30, 0.925) 52px, rgba(30, 30, 30, 0.843) 54px, rgba(30, 30, 30, 0.681) 56px, rgba(30, 30, 30, 0.47) 58px, rgba(30, 30, 30, 0.259) 60px, rgba(30, 30, 30, 0.097) 62px, rgba(30, 30, 30, 0.015) 64px, rgba(30, 30, 30, 0) 66px); }
+    .head i:nth-child(1) { -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 51.75px, rgba(0, 0, 0, 0.984) 53.5312px, rgba(0, 0, 0, 0.896) 55.3125px, rgba(0, 0, 0, 0.725) 57.0938px, rgba(0, 0, 0, 0.5) 58.875px, rgba(0, 0, 0, 0.275) 60.6562px, rgba(0, 0, 0, 0.104) 62.4375px, rgba(0, 0, 0, 0.016) 64.2188px, rgba(0, 0, 0, 0) 66px); mask-image: linear-gradient(rgba(0, 0, 0, 1) 51.75px, rgba(0, 0, 0, 0.984) 53.5312px, rgba(0, 0, 0, 0.896) 55.3125px, rgba(0, 0, 0, 0.725) 57.0938px, rgba(0, 0, 0, 0.5) 58.875px, rgba(0, 0, 0, 0.275) 60.6562px, rgba(0, 0, 0, 0.104) 62.4375px, rgba(0, 0, 0, 0.016) 64.2188px, rgba(0, 0, 0, 0) 66px); }
+    .head i:nth-child(2) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 42.25px, rgba(0, 0, 0, 0.984) 44.0312px, rgba(0, 0, 0, 0.896) 45.8125px, rgba(0, 0, 0, 0.725) 47.5938px, rgba(0, 0, 0, 0.5) 49.375px, rgba(0, 0, 0, 0.275) 51.1562px, rgba(0, 0, 0, 0.104) 52.9375px, rgba(0, 0, 0, 0.016) 54.7188px, rgba(0, 0, 0, 0) 56.5px); mask-image: linear-gradient(rgba(0, 0, 0, 1) 42.25px, rgba(0, 0, 0, 0.984) 44.0312px, rgba(0, 0, 0, 0.896) 45.8125px, rgba(0, 0, 0, 0.725) 47.5938px, rgba(0, 0, 0, 0.5) 49.375px, rgba(0, 0, 0, 0.275) 51.1562px, rgba(0, 0, 0, 0.104) 52.9375px, rgba(0, 0, 0, 0.016) 54.7188px, rgba(0, 0, 0, 0) 56.5px); }
+    .head i:nth-child(3) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 32.75px, rgba(0, 0, 0, 0.984) 34.5312px, rgba(0, 0, 0, 0.896) 36.3125px, rgba(0, 0, 0, 0.725) 38.0938px, rgba(0, 0, 0, 0.5) 39.875px, rgba(0, 0, 0, 0.275) 41.6562px, rgba(0, 0, 0, 0.104) 43.4375px, rgba(0, 0, 0, 0.016) 45.2188px, rgba(0, 0, 0, 0) 47px); mask-image: linear-gradient(rgba(0, 0, 0, 1) 32.75px, rgba(0, 0, 0, 0.984) 34.5312px, rgba(0, 0, 0, 0.896) 36.3125px, rgba(0, 0, 0, 0.725) 38.0938px, rgba(0, 0, 0, 0.5) 39.875px, rgba(0, 0, 0, 0.275) 41.6562px, rgba(0, 0, 0, 0.104) 43.4375px, rgba(0, 0, 0, 0.016) 45.2188px, rgba(0, 0, 0, 0) 47px); }
+    .head i:nth-child(4) { -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 23.25px, rgba(0, 0, 0, 0.984) 25.0312px, rgba(0, 0, 0, 0.896) 26.8125px, rgba(0, 0, 0, 0.725) 28.5938px, rgba(0, 0, 0, 0.5) 30.375px, rgba(0, 0, 0, 0.275) 32.1562px, rgba(0, 0, 0, 0.104) 33.9375px, rgba(0, 0, 0, 0.016) 35.7188px, rgba(0, 0, 0, 0) 37.5px); mask-image: linear-gradient(rgba(0, 0, 0, 1) 23.25px, rgba(0, 0, 0, 0.984) 25.0312px, rgba(0, 0, 0, 0.896) 26.8125px, rgba(0, 0, 0, 0.725) 28.5938px, rgba(0, 0, 0, 0.5) 30.375px, rgba(0, 0, 0, 0.275) 32.1562px, rgba(0, 0, 0, 0.104) 33.9375px, rgba(0, 0, 0, 0.016) 35.7188px, rgba(0, 0, 0, 0) 37.5px); }
+  }
+  .x { position: absolute; right: 16px; top: 14px; z-index: 2; width: 46px; height: 46px; display: grid; place-items: center; }
   .x svg { width: 26px; height: 26px; }
-  .list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 66px 16px calc(32px + env(safe-area-inset-bottom, 0px)); scroll-padding-top: 66px; }
   .pick { width: 100%; margin-bottom: 10px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid transparent; border-radius: 10px; background: var(--g6); text-align: left; }
   .pick[aria-pressed="true"] { border-color: #fff; }
   .pick svg { flex: none; width: 36px; height: 59px; }
@@ -267,8 +282,8 @@
 </div>
 
 <div class="dim" id="dim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <h2 id="sheetTitle" data-t="pick"></h2>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+  <div class="head"><i></i><i></i><i></i><i></i><h2 id="sheetTitle" data-t="pick"></h2></div>
   <button class="x" id="close" type="button"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4.4 21.6 21.6 4.4M21.6 21.6 4.4 4.4" stroke="#fff" stroke-width="2" stroke-linecap="round" /></svg></button>
   <div class="list" id="list"></div>
 </div>
@@ -293,7 +308,7 @@
       gone: ["열 수 없는 주문이에요", "링크가 잘렸거나 주문이 지워졌을 수 있어요."], over: ["이미 끝난 주문이에요", "주문은 하루 동안 칵테일을 받을 수 있어요."],
       offline: ["주문을 불러오지 못했어요", "연결을 확인하고 잠시 뒤 다시 열어 주세요."],
       badText: "심한 말이나 연락처, 링크는 쓸 수 없어요", badName: "쓸 수 없는 이름이에요. 다른 이름을 적어 주세요", full: "이 주문은 칵테일을 더 받을 수 없어요", again: "잠시 뒤 다시 시도해 줄래요?",
-      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요.\n신고가 들어오면 확인해서 규칙을 어긴 내용은 내릴 수 있어요" },
+      rules: "욕설·괴롭힘·성적인 내용은 허용하지 않아요.\n신고에 따라 작성한 내용이 내려갈 수 있어요" },
     en: { brand: "Mojitto", page: "Cocktail Order", title: "{n}\nordered a cocktail", hours: "{h} hours left", hour: "1 hour left", minutes: "{h} min left",
       original: "See original", translated: "English translation", pick: "Pick a cocktail", name: "Your name", say: "A word for {n} (up to 200 characters)", make: "Make a cocktail", close: "Close",
       to: "For {n}", glass: "A glass of\n{c}", mine: "Order a cocktail on Mojitto too", newTitle: "New to Mojitto?", intro: "Daily emotions with cocktails!",
@@ -301,7 +316,7 @@
       gone: ["This order can’t be opened", "The link may be cut off, or the order may have been deleted."], over: ["This order is already closed", "Orders take cocktails for one day."],
       offline: ["Couldn’t load the order", "Check your connection and try again in a moment."],
       badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?",
-      rules: "Abuse, harassment and sexual content aren’t allowed.\nIf something is reported, we review it and may remove anything that breaks the rules." },
+      rules: "Abuse, harassment and sexual content aren’t allowed.\nWhat you write may be taken down if it’s reported." },
     ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
       original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
       to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
@@ -309,7 +324,7 @@
       gone: ["開けないオーダーです", "リンクが途中で切れているか、オーダーが削除された可能性があります。"], over: ["もう終わったオーダーです", "オーダーがカクテルを受け取れるのは一日です。"],
       offline: ["オーダーを読み込めませんでした", "接続を確認して、少ししてからもう一度開いてください。"],
       badText: "ひどい言葉や連絡先、リンクは書けません", badName: "使えない名前です。別の名前を入力してください", full: "このオーダーはこれ以上カクテルを受け取れません", again: "少し待ってから、もう一度お試しください",
-      rules: "悪口・いやがらせ・性的な内容は禁止です。\n通報があったら確認し、ルールに違反した内容は削除することがあります" },
+      rules: "悪口・いやがらせ・性的な内容は禁止です。\n通報により、書いた内容が削除されることがあります" },
     "zh-Hans": { brand: "魔吉多", page: "鸡尾酒点单", title: "{n}\n点了一杯鸡尾酒", hours: "还剩 {h} 小时", minutes: "还剩 {h} 分钟",
       original: "查看原文", translated: "简体中文翻译", pick: "选一杯鸡尾酒", name: "我的名字", say: "给 {n} 的一句话（最多 200 字）", make: "为对方调一杯鸡尾酒", close: "关闭",
       to: "给 {n}", glass: "一杯{c}", mine: "我也在魔吉多点一杯鸡尾酒", newTitle: "第一次用魔吉多？", intro: "用鸡尾酒表达今天的心情",
@@ -317,7 +332,7 @@
       gone: ["无法打开这张点单", "链接可能不完整，或者点单已被删除。"], over: ["这张点单已经结束了", "点单可以在一天内收到鸡尾酒。"],
       offline: ["没能加载点单", "请检查网络，稍后再打开。"],
       badText: "不能写过激的话、联系方式或链接", badName: "这个名字不能用，请换一个", full: "这张点单不能再收鸡尾酒了", again: "请稍后再试一下好吗？",
-      rules: "不允许辱骂、骚扰和色情内容。\n收到举报后我们会核实，并可能删除违反规则的内容" },
+      rules: "不允许辱骂、骚扰和色情内容。\n收到举报后，你写的内容可能会被删除" },
     "zh-Hant": { brand: "魔吉多", page: "雞尾酒點單", title: "{n}\n點了一杯雞尾酒", hours: "還剩 {h} 小時", minutes: "還剩 {h} 分鐘",
       original: "查看原文", translated: "繁體中文翻譯", pick: "選一杯雞尾酒", name: "我的名字", say: "給 {n} 的一句話（最多 200 字）", make: "為對方調一杯雞尾酒", close: "關閉",
       to: "給 {n}", glass: "一杯{c}", mine: "我也在魔吉多點一杯雞尾酒", newTitle: "第一次用魔吉多？", intro: "用雞尾酒表現出今天的心情",
@@ -325,7 +340,7 @@
       gone: ["無法開啟這張點單", "連結可能不完整，或者點單已被刪除。"], over: ["這張點單已經結束了", "點單可以在一天內收到雞尾酒。"],
       offline: ["無法載入點單", "請檢查網路，稍後再開啟。"],
       badText: "不能寫過激的話、聯絡方式或連結", badName: "這個名字不能用，請換一個", full: "這張點單不能再收雞尾酒了", again: "請稍後再試一次好嗎？",
-      rules: "不允許辱罵、騷擾和色情內容。\n收到檢舉後我們會查證，並可能刪除違反規則的內容" }
+      rules: "不允許辱罵、騷擾和色情內容。\n收到檢舉後，你寫的內容可能會被刪除" }
   };
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), query = new URLSearchParams(location.search);
 
@@ -527,7 +542,8 @@
     if (document.body.classList.contains("picking")) return;
     document.activeElement && document.activeElement.blur();
     history.pushState({ sheet: true }, "");
-    document.body.classList.add("picking"); $("page").inert = true; $("close").focus({ preventScroll: true });
+    // 초점은 시트가 받는다 — 닫기 단추가 받으면 글을 쓰다 연 사람에게 흰 초점 테두리가 X 에 쳐졌다(키보드로는 Tab 한 번에 닫기 단추)
+    document.body.classList.add("picking"); $("page").inert = true; $("sheet").focus({ preventScroll: true });
   }
   // 닫기가 겹쳐 와도 '뒤로'는 한 번만 — 두 번이면 쪽을 떠나 쓰던 글이 사라진다
   var closing = false;
