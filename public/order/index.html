@@ -304,7 +304,7 @@
   var GOOD = [3, 6, 7, 10, 13, 16, 17, 23, 26];
   var NAME_MAX = 20, TEXT_MAX = 200;
   var TEXT = {
-    ko: { brand: "모지또", page: "칵테일 주문", title: "{n} 님이\n칵테일을 주문했어요", hours: "{h}시간 남음", minutes: "{h}분 남음",
+    ko: { brand: "모지또", page: "칵테일 주문", title: "{n} 님이\n칵테일을 주문했어요", titleAnon: "익명의 손님이\n칵테일을 주문했어요", hours: "{h}시간 남음", minutes: "{h}분 남음",
       original: "원문 보기", translated: "한국어 번역", pick: "칵테일 고르기", name: "내 이름", say: "{n}에게 한마디 (최대 200자)", make: "칵테일 만들어 주기", close: "닫기",
       to: "{n}에게", glass: "{c} 한 잔", mine: "나도 모지또에서 칵테일 주문하기", newTitle: "모지또가 처음이라면", intro: "칵테일로 표현하는 오늘의 기분",
       privacy: "개인정보처리방침", terms: "이용약관", learn: "모지또 알아보기", retry: "다시 열기",
@@ -320,9 +320,9 @@
       offline: ["Couldn’t load the order", "Check your connection and try again in a moment."],
       badText: "No harsh words, contact info or links, please", badName: "That name can’t be used. Please try another one", full: "This order can’t take any more cocktails", again: "Could you try again in a moment?",
       rules: "Abuse, harassment and sexual content aren’t allowed.\nWhat you write may be taken down if it’s reported." },
-    ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
-      original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
-      to: "{n}さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
+    ja: { brand: "モジット", page: "カクテルオーダー", title: "{n}さんが\nカクテルをオーダーしました", titleAnon: "匿名のお客さんが\nカクテルをオーダーしました", hours: "残り{h}時間", minutes: "残り{h}分",
+      original: "原文を見る", translated: "日本語訳", pick: "カクテルを選ぶ", name: "自分の名前", say: "{n}さんにひとこと（200文字まで）", sayAnon: "匿名のお客さんにひとこと（200文字まで）", make: "カクテルを作ってあげる", close: "閉じる",
+      to: "{n}さんへ", toAnon: "匿名のお客さんへ", glass: "{c}を一杯", mine: "自分もモジットでカクテルをオーダーする", newTitle: "モジットがはじめてなら", intro: "カクテルで表す今日の気分",
       privacy: "個人情報処理方針", terms: "利用規約", learn: "モジットについて", retry: "もう一度開く",
       gone: ["開けないオーダーです", "リンクが途中で切れているか、オーダーが削除された可能性があります。"], over: ["もう終わったオーダーです", "オーダーがカクテルを受け取れるのは一日です。"],
       offline: ["オーダーを読み込めませんでした", "接続を確認して、少ししてからもう一度開いてください。"],
@@ -363,6 +363,9 @@
   var lang = pickLang(), T = TEXT[lang];
   // 틀에 이름 등을 끼운다 — 한 번씩만(이름에 든 '{n}' 같은 글자는 그대로)
   function fill(tpl, values) { return tpl.replace(/\{(\w)\}/g, function (k, key) { return values[key]; }); }
+  // 익명 주문이면 이름 자리에 '익명의 손님'이 온다 — 높임말('님'·'さん')을 붙이지 않는 문장이 따로 있으면 그것을 쓴다
+  //  (빅터 2027-01-02 '웹페이지에서도 익명의 손님 님이라고 뜨네'). 서버가 peekOrder 에 anonymous 를 실어 준다.
+  function textFor(key) { return (order && order.anonymous && T[key + "Anon"]) || T[key]; }
   function chars(text) { return Array.from(text); }
 
   document.documentElement.lang = lang;
@@ -495,7 +498,7 @@
   }
   function renderOrder() {
     var who = { n: order.name };
-    $("title").textContent = fill(T.title, who);
+    $("title").textContent = fill(textFor("title"), who);
     order.emotions.forEach(function (one) {
       var label = EMOTIONS[lang][one.id];
       if (!label) return; // 이 쪽이 모르는 새 감정
@@ -505,7 +508,7 @@
     });
     $("emotions").hidden = !$("emotions").children.length;
     $("name").placeholder = T.name; $("name").setAttribute("aria-label", T.name);
-    $("say").placeholder = fill(T.say, who); $("say").setAttribute("aria-label", $("say").placeholder);
+    $("say").placeholder = fill(textFor("say"), who); $("say").setAttribute("aria-label", $("say").placeholder);
     renderText(); renderTime();
     setInterval(renderTime, 30000);
   }
@@ -618,7 +621,7 @@
   function showDone(one) {
     var hs = hueOf(one[2]), h = hs[0], s = hs[1], root = document.documentElement.style;
     [[0, 0.42, 0.085], [0, 0.62, 0.17], [28, 0.5, 0.12], [-24, 0.45, 0.09], [10, 0.42, 0.13]].forEach(function (w, i) { root.setProperty("--w" + i, tone(h + w[0], s * w[1], w[2])); });
-    $("toWhom").textContent = fill(T.to, { n: order.name });
+    $("toWhom").textContent = fill(textFor("to"), { n: order.name });
     $("oneGlass").textContent = fill(T.glass, { c: nameOf(one[0])[0] });
     paintGlass($("doneGlass"), one);
     $("make").hidden = true; $("done").hidden = false;
@@ -629,7 +632,7 @@
   else if (/Android/.test(ua)) $("mine").href = $("play").href;
 
   // ── 열기 — 주문서와 그 언어의 칵테일 이름이 둘 다 와야 한다 ──
-  // 내 맥(localhost)에서만 ?mock=1 로 서버 없이 본다(&wear=HEAD_CROWN,BODY_SCARF 로 모지또 옷) · ?api= 로 시험 서버를 본다
+  // 내 맥(localhost)에서만 ?mock=1 로 서버 없이 본다(&wear=HEAD_CROWN,BODY_SCARF 로 모지또 옷 · &anon=1 로 익명 주문) · ?api= 로 시험 서버를 본다
   var mock = local && query.get("mock");
   if (local && query.get("api")) API = query.get("api");
   function send(body) {
@@ -639,7 +642,7 @@
   function peek() {
     if (!mock) return call("peekOrder", { token: token, lang: lang }, 12000);
     var now = Date.now();
-    return Promise.resolve({ status: 200, body: { name: query.get("name") || "빅터", garnish: (query.get("wear") || "").split(",").filter(Boolean), emotions: [{ id: 4, count: 5 }, { id: 11, count: 3 }, { id: 5, count: 2 }], orderedAt: now - 1800000, openUntil: now + 84600000,
+    return Promise.resolve({ status: 200, body: { name: query.get("name") || (query.get("anon") ? { ko: "익명의 손님", en: "Anonymous Guest", ja: "匿名のお客さん", "zh-Hans": "匿名客人", "zh-Hant": "匿名客人" }[lang] : "빅터"), anonymous: !!query.get("anon"), garnish: (query.get("wear") || "").split(",").filter(Boolean), emotions: [{ id: 4, count: 5 }, { id: 11, count: 3 }, { id: 5, count: 2 }], orderedAt: now - 1800000, openUntil: now + 84600000,
       text: "면접에서 또 떨어졌어요. 이번엔 될 줄 알았는데 집에 오는 길이 길더라고요.", translation: lang === "ko" ? null : "I didn’t get the job again. I really thought this was the one, and the way home felt long." } });
   }
   if (mock) token = token || "MOCKMOCKMOCKMOCKMOCK";
